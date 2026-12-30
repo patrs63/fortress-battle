@@ -139,6 +139,7 @@ select { font: inherit; color: var(--ink); border: 3px solid var(--ink); border-
 .weapon.used { background: #b9a588; color: #57432f; } .weapon.used canvas { opacity: .35; }
 .weapon .lock { display: none; position: absolute; top: 9px; left: 50%; margin-left: -12px; width: 24px; height: 26px; }
 .weapon.used .lock { display: block; }
+.pips { position: absolute; left: 6px; top: 6px; display: flex; flex-direction: column; gap: 3px; } .pips[hidden] { display: none; } .pips i { width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 50%; background: #fffaf0; } .pips i.on { background: var(--red); }
 #aimbox { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; } #anglebox { min-width: 0; } #anglebox > :not(small) { flex: none; }
 #anglebox { display: flex; align-items: center; gap: 8px; font-size: 17px; text-shadow: 0 1px 0 var(--ink); }
 #anglebox output { font-weight: 800; font-size: 21px; min-width: 3.1em; text-align: center; font-variant-numeric: tabular-nums; }
@@ -197,6 +198,7 @@ dialog .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; just
 
 @media (max-width: 1000px), (max-height: 560px) {
   #deck { gap: 10px; padding-top: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .pips { left: 4px; top: 4px; gap: 2px; } .pips i { width: 8px; height: 8px; }
   .weapon { width: 58px; font-size: 12px; } .weapon canvas { width: 38px; height: 32px; } .weapon .lock { top: 5px; margin-left: -10px; width: 20px; height: 22px; } #weapons { gap: 6px; }
   #fire { min-width: 104px; min-height: 54px; font-size: 17px; padding: 6px 10px 10px; } .tool { width: 40px; height: 40px; } .tool svg { width: 22px; height: 22px; } #tools { gap: 5px; }
   #anglebox small { display: none; } #anglebox { font-size: 15px; } #anglebox output { font-size: 18px; } #anglebox .btn { min-height: 30px; width: 38px; } #aimbox { gap: 4px; } #power { height: 18px; }
@@ -314,7 +316,7 @@ dialog .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; just
   </ol>
   <ul>
     <li>Boulders can crash in the air. A large one beats a medium one, and a medium one beats a small one.</li>
-    <li>You can't use the same size twice in a row. Small is precise, medium splits into three, large hits hardest but strays the most.</li>
+    <li>You can't use the same size twice in a row, unless a card allows it. Small is precise, medium splits into three, large hits hardest but strays the most.</li>
     <li>Before rounds 1, 4, 7 and 10 you choose one of two power cards. Point at a card, or tap it, to read what it does.</li>
     <li>Sometimes a badge floats in the middle. Gold gives your shot 35% more damage, green repairs 60. The first boulder to touch it gets it.</li>
     <li>If both fortresses fall together, the higher score wins. Hits in a row multiply your score, up to four times.</li>
@@ -393,7 +395,7 @@ const DRAFT_ROUNDS = [1, 4, 7, 10], HAND_SIZE = 4;
 /* ---- the 36 power cards ------------------------------------------------------
    cat: s, m, l = changes your small, medium or large shots; f = changes your fortress.
    n holds the card's numbers. To re-balance a card, change its number here and nowhere else. */
-const smallHit = (mul, add) => Math.round(WEAPONS.s.dmg * mul) + add, pieceHit = add => WEAPONS.m.dmg + add, pct = v => Math.round(v * 100) + '%';
+const smallHit = (mul, add) => Math.round(WEAPONS.s.dmg * mul) + add, pieceHit = add => WEAPONS.m.dmg + add, pct = v => Math.round(v * 100) + '%', COUNT = ['no', 'one', 'two', 'three', 'four', 'five'];
 const CARDS = {
   granite:    { el: 'earth', cat: 's', name: 'Granite Core',      n: { add: 40, clash: 42 },    text: n => `Small shots deal ${smallHit(1, n.add)}. Nothing can stop them in the air, and they smash boulders that come close.` },
   drill:      { el: 'earth', cat: 's', name: 'Drill Shot',        n: { keep: 0.8 },             text: n => `Small shots bore through the fortress and hit every part in their path, losing ${pct(1 - n.keep)} each time.` },
@@ -403,7 +405,7 @@ const CARDS = {
   curtain:    { el: 'earth', cat: 'm', name: 'Stone Curtain',     n: { tough: 3, childTough: 2, clash: 18 }, text: () => 'Medium stones are bigger and tougher in the air, so they win more clashes.' },
   mountain:   { el: 'earth', cat: 'l', name: "Mountain's Weight", n: { clash: 34 },             text: () => 'Nothing can stop your large shots in the air.' },
   aftershock: { el: 'earth', cat: 'l', name: 'Aftershock',        n: { dmg: 50, reach: 250 },   text: n => `A large shot that lands near the enemy fortress still shakes the nearest part for ${n.dmg}.` },
-  footing:    { el: 'earth', cat: 'l', name: 'Sure Footing',      n: { factor: 0.5 },           text: () => 'Large shots stray only half as much.' },
+  relentless: { el: 'earth', cat: 'l', name: 'Relentless Siege',  n: { run: 3 },                text: n => `Fire large boulders up to ${COUNT[n.run]} rounds in a row.` },
   stoneskin:  { el: 'earth', cat: 'f', name: 'Stone Skin',        n: { cut: 0.13 },             text: n => `Your fortress takes ${pct(n.cut)} less damage from everything.` },
   ramparts:   { el: 'earth', cat: 'f', name: 'Ramparts',          n: { add: 125 },              text: n => `Your gate and outer wall each gain ${n.add} health.` },
   bulwark:    { el: 'earth', cat: 'f', name: 'Bulwark',           n: {},                        text: () => 'A stone wall guards your fortress. It stops one boulder, then crumbles.' },
@@ -418,7 +420,7 @@ const CARDS = {
   iceberg:    { el: 'water', cat: 'l', name: 'Iceberg',           n: { clash: 36, add: 40 },    text: n => `Nothing can stop your large shots in the air. Each boulder they smash adds ${n.add} damage.` },
   flood:      { el: 'water', cat: 'l', name: 'Flood',             n: { dmg: 17 },               text: n => `A direct large hit also deals ${n.dmg} to every lower part.` },
   spring:     { el: 'water', cat: 'f', name: 'Healing Spring',    n: { heal: 24 },              text: n => `Your fortress repairs ${n.heal} health at the start of every round.` },
-  mist:       { el: 'water', cat: 'f', name: 'Mist Veil',         n: { err: 0.02 },             text: () => 'Mist hides your fortress, so enemy shots stray more.' },
+  permafrost: { el: 'water', cat: 'f', name: 'Permafrost',        n: { cap: 160 },              text: n => `No single hit on your fortress can do more than ${n.cap} damage.` },   // keep it between 150 and 164, or go to 175 and more
   iceshield:  { el: 'water', cat: 'f', name: 'Ice Shield',        n: { cut: 0.22 },             text: n => `Each round, the first direct hit on your fortress deals ${pct(n.cut)} less.` },
 
   wildfire:   { el: 'fire', cat: 's', name: 'Wildfire',           n: { burn: 88, rounds: 3 },   text: n => `A direct small hit sets the part on fire: ${n.burn} damage a round for ${n.rounds} rounds.` },
@@ -466,7 +468,7 @@ const stream = (seed, round, purpose) => dice(seed, round * 8 + purpose);   // 0
 function newState(seed, elements, drafts = DRAFT_ROUNDS) {
   const each = fn => [fn(), fn()], S = {
     seed, el: [...elements], drafts, round: 1, phase: 'draft',            // 'draft', 'aim' or 'over'
-    hp: each(() => PARTS.map(p => p.hp)), max: each(() => PARTS.map(p => p.hp)), hand: each(() => []), last: [null, null],
+    hp: each(() => PARTS.map(p => p.hp)), max: each(() => PARTS.map(p => p.hp)), hand: each(() => []), last: [null, null], largeRun: [0, 0],           // largeRun: large shots fired in a row
     burn: each(() => PARTS.map(() => BURNS.map(() => 0))),                 // rounds left, per part and burn card
     chill: [0, 0], chillNext: [0, 0], ice: [0, 0], wall: [0, 0], phoenix: [0, 0],   // phoenix: 1 waiting, 2 used
     pickup: null, score: [0, 0], streak: [0, 0], best: [0, 0], shots: [0, 0], hits: [0, 0], dealt: [0, 0], clashes: [0, 0], badges: [0, 0],
@@ -551,12 +553,16 @@ function giveCard(S, side, id) {
   if (id === 'iceshield' && S.phase === 'aim') S.ice[side] = 1;
 }
 
+// Nobody fires the same size twice in a row, except as Relentless Siege allows. Everything that needs to
+// know asks here: the checks on inputs, the buttons, the default choice and the computer player.
+const mayFire = (S, side, w) => S.last[side] !== w || (w === 'l' && holds(S, side, 'relentless') && S.largeRun[side] < N('relentless').run);
+
 /* An input is ['p', card] in a draft, and [weapon, angle, power] or ['-'] (time ran out) when aiming. */
 function isLegal(S, side, m) {
   if (S.over || !Array.isArray(m)) return false;
   if (S.phase === 'draft') return m.length === 2 && m[0] === 'p' && offersFor(S, side).includes(m[1]);
   if (m[0] === '-') return m.length === 1;
-  return m.length === 3 && Object.hasOwn(WEAPONS, m[0]) && S.last[side] !== m[0] &&
+  return m.length === 3 && Object.hasOwn(WEAPONS, m[0]) && mayFire(S, side, m[0]) &&
     Number.isInteger(m[1]) && m[1] >= ANGLE_MIN && m[1] <= ANGLE_MAX && Number.isInteger(m[2]) && m[2] >= 0 && m[2] <= 1000;
 }
 
@@ -635,6 +641,7 @@ function playRound(before, moves, opt = {}) {
     const enemy = side !== p.o, hp = S.hp[side], beside = [i - 1, i + 1].filter(j => j >= 0 && j < PARTS.length && hp[j] > 0);
     let raw = p.dmg * boost[p.o];
     if (enemy && S.ice[side]) { raw *= 1 - N('iceshield').cut; S.ice[side] = 0; sink.push({ k: 'card', id: 'iceshield', side, part: i }); }
+    if (enemy && holds(S, side, 'permafrost') && raw > N('permafrost').cap) { raw = N('permafrost').cap; sink.push({ k: 'card', id: 'permafrost', side, part: i }); }
     if (enemy && holds(S, side, 'firewall')) raw = Math.max(N('firewall').least, raw - N('firewall').cut);
     const spare = Math.round(holds(S, side, 'stoneskin') ? raw * (1 - N('stoneskin').cut) : raw) - hp[i];
     const lost = hurt(S, side, i, raw, sink, 'direct');
@@ -765,11 +772,10 @@ function playRound(before, moves, opt = {}) {
     if (m[0] === '-') continue;
     if (m[0] === 's' && holds(S, o, 'whiteheat')) { const i = strongest(S, o); if (i >= 0) { hurt(S, o, i, N('whiteheat').self, sink, 'whiteheat'); flush(); } }
     let err = WEAPONS[m[0]].err;
-    if (m[0] === 'l' && holds(S, o, 'footing')) err *= N('footing').factor;
-    if (holds(S, 1 - o, 'mist')) err += N('mist').err;
     if (S.chill[o]) err += N('numbing').err;
     const luck = opt.luck ? opt.luck[o] : stream(S.seed, S.round, 1 + o)() * 2 - 1, speed = (SPEED_MIN + SPEED_PER_POWER * m[2]) * (1 + err * luck);
     live.push(launch(o, m[0], false, true, -SIDE_DIR[o] * LAUNCH_X, LAUNCH_Y, milli(SIDE_DIR[o] * speed * cosDeg(m[1] / 10)), milli(-speed * sinDeg(m[1] / 10)), null));
+    if (m[0] === 'l' && before.last[o] === 'l') log({ k: 'siege', o, x: -SIDE_DIR[o] * LAUNCH_X, y: LAUNCH_Y - 70 });
     if (m[0] === 'm' && holds(S, o, 'flak')) charge[o] = true;
     if (m[0] === 's' && holds(S, o, 'trail')) { trails[o] = []; if (record) trails[o].t = []; }
   }
@@ -815,7 +821,7 @@ function playRound(before, moves, opt = {}) {
 
   for (const o of [0, 1]) {
     if (moves[o][0] === '-') { S.streak[o] = 0; continue; }
-    S.last[o] = moves[o][0]; S.shots[o]++; S.dealt[o] += gain[o];
+    S.last[o] = moves[o][0]; S.largeRun[o] = moves[o][0] === 'l' ? S.largeRun[o] + 1 : 0; S.shots[o]++; S.dealt[o] += gain[o];
     if (gain[o] > 0) { S.hits[o]++; S.streak[o]++; S.best[o] = Math.max(S.best[o], S.streak[o]); S.score[o] += gain[o] * Math.min(S.streak[o], 4); } else S.streak[o] = 0;
   }
   S.pickup = null; S.chill = [0, 0]; S.ice = [0, 0];
@@ -838,7 +844,7 @@ function replay(G) {
 
 function fingerprint(text) { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return h >>> 0; }
 // Two players with different rules are told to refresh; two with different states have found a bug.
-const RULES_ID = fingerprint([sinExact, dice, stream, boxOf, newState, isDraft, strongest, hurt, heal, judge, startRound, offersFor, giveCard, isLegal, playStep, gapToBox, boulder, playRound].join() +
+const RULES_ID = fingerprint([sinExact, dice, stream, boxOf, newState, isDraft, strongest, hurt, heal, judge, startRound, offersFor, giveCard, mayFire, isLegal, playStep, gapToBox, boulder, playRound].join() +
   JSON.stringify([MID, GROUND, GRAVITY, STEP, SPEED_MIN, SPEED_PER_POWER, ANGLE_MIN, ANGLE_MAX, LAUNCH_X, LAUNCH_Y, REAR, FRONT, EDGE, MAX_TIME, WEAPONS, SPLASH_SHARE, PARTS, BULWARK, PICKUP_CHANCE, PICKUP_R, PICKUP_HEIGHTS, POWER_UP, REPAIR, DRAFT_ROUNDS, HAND_SIZE, BURNS, CARD_IDS.map(id => [id, CARDS[id].el, CARDS[id].cat, CARDS[id].n])]));
 const stateHash = S => fingerprint(JSON.stringify(S));
 
@@ -871,7 +877,9 @@ function computerInput(S, side, memory, noise = LEVELS.normal, rnd = Math.random
   const cards = cat => S.hand[side].filter(id => CARDS[id].cat === cat).length;
   let w = 'l';
   if (!memory.large) w = cards('s') === cards('m') ? (cards('s') && rnd() < 0.5 ? 's' : 'm') : cards('s') > cards('m') ? 's' : 'm';
-  if (S.last[side] === w) w = w === 'l' ? 'm' : 'l';
+  // With Relentless Siege and nothing for the other sizes, keep the large ones coming.
+  if (S.last[side] === 'l' && holds(S, side, 'relentless') && !cards('s') && !cards('m') && mayFire(S, side, 'l')) { w = 'l'; memory.large = true; }
+  if (!mayFire(S, side, w)) w = w === 'l' ? 'm' : 'l';
   const hp = S.hp[1 - side], standing = PARTS.map((_, i) => i).filter(i => hp[i] > 0), first = s => s.parts.find(i => hp[i] > 0), any = list => list[Math.floor(rnd() * list.length)];
   let shot = null;
   if (S.pickup && rnd() < 0.35) for (let n = 0; n < 30 && !shot; n++) { const s = any(aimTable.byBadge[PICKUP_HEIGHTS.indexOf(S.pickup.y)]); if (s && first(s) !== undefined) shot = s; }
@@ -1104,6 +1112,7 @@ function drawPart(c, faction, i, stage, scale, cards) {
   s.translate(side, pad);
   PART_ART[faction][P.id](s, w, h, F, rnd);
   if (cards.includes('stoneskin')) for (let y = h - 13, k = 0; y > h * 0.5; y -= 27, k++) for (let x = k % 2 ? -4 : 4; x < w - 6; x += 21) { poly(s, [[x, y], [x + 9, y - 5], [x + 18, y], [x + 18, y + 9], [x + 9, y + 14], [x, y + 9]].map(([a, b]) => [Math.min(w, Math.max(0, a)), b]), 'rgba(170,168,158,.82)', F.ink, 1.8); }
+  if (cards.includes('permafrost')) for (let y = h - 14, k = 0; y > h * 0.4; y -= 25, k++) for (let x = k % 2 ? -7 : 2; x < w - 5; x += 19) { const at = q => q.map(([a, b]) => [Math.min(w, Math.max(0, a)), b]); poly(s, at([[x, y - 3], [x + 5, y - 10], [x + 17, y - 10], [x + 17, y + 6], [x + 12, y + 12], [x, y + 12]]), 'rgba(222,247,255,.62)', '#1d527d', 1.8); stroke(s, at([[x + 3, y + 6], [x + 3, y - 1], [x + 7, y - 6]]), '#fff', 2); }
   if (cards.includes('ramparts') && i >= 4) { stones(s, -4, -14, w + 8, 16, ['#9c9484', '#b3aa98', '#8a8272'], F.ink, F.ink, rnd, 13); for (let k = 0; k < 3; k++) box(s, -4 + k * (w + 8) / 3 + 1, -26, (w + 8) / 3 - 5, 13, 1, '#b3aa98', F.ink, 2.6); }
   if (stage) {
     const cut = dice(i * 101 + 7, 4), jag = (x, y, z) => Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4, q = z * (0.65 + cut() * 0.6); return [x + Math.cos(a) * q, y + Math.sin(a) * q]; });
@@ -1140,7 +1149,7 @@ function drawWall(c, standing) {
 // ---- catapult --------------------------------------------------------------
 // Drawn with its wheels on y = 0, facing right. `arm` is degrees from upright (negative leans back).
 const ARM_REST = -52, ARM_COCKED = -84, ARM_RELEASE = 22, ARM_LENGTH = 54;
-function drawCatapult(c, faction, arm, ammo) {
+function drawCatapult(c, faction, arm, ammo, siege = false) {
   const F = FACTIONS[faction], wood = F.wood, a = arm * Math.PI / 180, px = -20, py = -30;
   const wheel = (x, r) => {
     disc(c, x, -r, r, wood, F.ink); disc(c, x, -r, r - 4.5, F.pale, F.ink, 2);
@@ -1151,6 +1160,7 @@ function drawCatapult(c, faction, arm, ammo) {
   stroke(c, [[-44, -14], [px, py - 8], [8, -14]], F.ink, 10); stroke(c, [[-44, -14], [px, py - 8], [8, -14]], F.dark, 5);
   c.save(); c.translate(px, py); c.rotate(a);
   box(c, -9, 6, 18, 18, 3, faction === 'water' ? F.light : faction === 'fire' ? F.pale : '#9a8a72', F.ink);   // counterweight
+  if (siege) box(c, -11, 22, 22, 15, 3, '#7f7360', F.ink);                 // Relentless Siege: a second one
   poly(c, [[-5, 12], [-3, -ARM_LENGTH + 6], [3, -ARM_LENGTH + 6], [5, 12]], wood, F.ink);
   if (ammo) drawAmmo(c, faction, 0, -ARM_LENGTH - ammo * 0.5, ammo, 0);
   c.beginPath(); c.arc(0, -ARM_LENGTH - 1, 10, 0.15, Math.PI - 0.15); c.closePath(); c.fillStyle = F.main; c.fill(); c.strokeStyle = F.ink; c.lineWidth = 3; c.stroke();
@@ -1160,6 +1170,7 @@ function drawCatapult(c, faction, arm, ammo) {
   stroke(c, [[-38, -13], [px, py], [-2, -13]], F.ink, 10); stroke(c, [[-38, -13], [px, py], [-2, -13]], wood, 5);
   disc(c, px, py, 5.5, F.pale, F.ink, 2.6);
   wheel(-40, 13); wheel(6, 13);
+  if (siege) for (const [x, y] of [[36, -9], [58, -9], [47, -26]]) drawAmmo(c, faction, x, y, 10, x);     // and boulders at the ready
 }
 // Where the ammunition sits on the arm, relative to the catapult's own origin.
 const armTip = arm => { const a = arm * Math.PI / 180; return [-20 + Math.sin(a) * (ARM_LENGTH + 4), -30 - Math.cos(a) * (ARM_LENGTH + 4)]; };
@@ -1333,7 +1344,7 @@ const ICONS = {                                                      // each dra
   curtain(c) { for (const [x, y] of [[32, 13], [16, 38], [48, 38]]) { disc(c, x, y, 14.500, 'rgba(255,255,255,.35)', '#fff', 2.4); A('earth', c, x, y, 9.500, x); } stroke(c, [[32, 56], [32, 61]], '#fff', 3); },
   mountain(c) { A('earth', c, 32, 33, 25, 0); drawMark(c, 'earth', 32, 32, 34, '#fbeecb', INK, 2.4); },
   aftershock(c) { soil(c); stroke(c, [[32, 46], [27, 53], [35, 60]], INK, 4); A('earth', c, 32, 38, 10); for (const r of [18, 25]) { c.beginPath(); c.arc(32, 44, r, Math.PI * 1.15, Math.PI * 1.85); c.strokeStyle = '#fff'; c.lineWidth = 3.4; c.stroke(); } },
-  footing(c) { disc(c, 32, 32, 26, '#fbeecb', INK); disc(c, 32, 32, 18, '#b63d32', INK, 2.4); disc(c, 32, 32, 11, '#fbeecb', INK, 2.4); A('earth', c, 32, 32, 6.500); },
+  relentless(c) { for (const [x, y] of [[13, 24], [32, 24], [51, 24]]) A('earth', c, x, y, 9.500, x); arrow(c, [6, 49], [59, 49], '#ffd98a', 7); },
   stoneskin(c) { c.save(); c.clip(SHIELD); stones(c, 0, 0, 64, 64, grey, INK, null, dice(4, 4), 16); c.restore(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(SHIELD); },
   ramparts(c) { stones(c, 6, 34, 52, 25, CLAY, INK, INK, dice(3, 3), 12); for (const x of [6, 26, 46]) box(c, x, 23, 12, 12, 1, '#b98a58', INK, 2.6); arrow(c, [32, 21], [32, 3], '#8fd06a', 5); },
   bulwark(c) { soil(c); stones(c, 21, 7, 22, 40, grey, INK, INK, dice(6, 6), 11); box(c, 18, 4, 28, 7, 2, '#c6bdab', INK, 2.6); A('earth', c, 53, 20, 7); stroke(c, [[45, 12], [48, 15]], '#fff', 3); },
@@ -1347,7 +1358,7 @@ const ICONS = {                                                      // each dra
   iceberg(c) { poly(c, [[8, 42], [18, 20], [28, 25], [38, 5], [56, 42]], '#f4fcff', INK); poly(c, [[38, 5], [56, 42], [36, 42], [33, 24]], '#a9dcec'); waves(c, 42, '#1d527d'); poly(c, [[14, 47], [50, 47], [40, 59], [24, 59]], 'rgba(120,194,220,.55)'); },
   flood(c) { miniTower(c, 18, 14, 28, 40, ['#a9dcec', '#78c2dc', '#cdecf5'], '#12304a'); waves(c, 38, 'rgba(29,82,125,.85)'); stroke(c, [[8, 50], [18, 50]], '#78c2dc', 3); stroke(c, [[36, 54], [50, 54]], '#78c2dc', 3); },
   spring(c) { box(c, 8, 46, 48, 13, 5, '#a9dcec', INK); for (const [x, y] of [[14, 22], [50, 22], [23, 12], [41, 12]]) stroke(c, [[32, 46], [32 + (x - 32) * .45, y - 2], [x, y + 14]], '#78c2dc', 4.500); plus(c, 32, 21, 11, '#8fd06a'); },
-  mist(c) { miniTower(c, 22, 14, 20, 40, ['#a9dcec', '#78c2dc', '#cdecf5'], '#12304a'); for (const [x, y, r] of [[12, 44, 10], [27, 48, 12], [44, 47, 11], [54, 40, 8], [40, 33, 8], [22, 35, 7]]) disc(c, x, y, r, 'rgba(255,255,255,.86)'); },
+  permafrost(c) { miniTower(c, 21, 20, 22, 36, ['#a9dcec', '#78c2dc', '#cdecf5'], '#12304a'); poly(c, [[7, 15], [15, 7], [57, 7], [57, 50], [49, 58], [7, 58]], 'rgba(205,240,252,.62)', INK, 3.4); poly(c, [[7, 15], [15, 7], [57, 7], [49, 15]], 'rgba(255,255,255,.75)', INK, 2.6); stroke(c, [[49, 15], [49, 58]], INK, 2.6); stroke(c, [[14, 24], [14, 40]], '#fff', 3.4); stroke(c, [[14, 47], [14, 50]], '#fff', 3.4); },
   iceshield(c) { fillPath(c, SHIELD, '#a9dcec', INK, 4); c.save(); c.clip(SHIELD); poly(c, [[9, 5], [34, 5], [20, 60], [9, 60]], '#f4fcff'); poly(c, [[44, 0], [51, 0], [34, 64], [27, 64]], 'rgba(255,255,255,.75)'); c.restore(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(SHIELD); snowflake(c, 32, 30, 11, '#1d527d', 2.8); },
   wildfire(c) { miniTower(c, 16, 34, 32, 25, BASALT, INK); drawFlame(c, 32, 45, 46, .4); },
   trail(c) { for (let k = 0; k < 6; k++) { const a = Math.PI * (1.02 + k * .115), z = 15 + k * 2.4; drawFlame(c, 36 + Math.cos(a) * 28, 56 + Math.sin(a) * 38, z, k); } A('fire', c, 53, 27, 8); },
@@ -1375,7 +1386,6 @@ function drawShot(c, faction, q, x, y, dir, t, cards, k) {
   if (q.back) { c.save(); c.translate(x, y); c.rotate(Math.cos(dir) < 0 ? Math.PI : 0); drawMark(c, 'water', -r * .3, r * .7, r * 4.6, 'rgba(120,194,220,.9)', '#12304a', 2.4); c.restore(); }
   if (has('tidal') && q.w === 'm') { c.beginPath(); c.arc(x, y, r * 1.75, dir - 1.1, dir + 1.1); c.strokeStyle = '#12304a'; c.lineWidth = 6.500 * k; c.lineCap = 'round'; c.stroke(); c.strokeStyle = '#cdecf5'; c.lineWidth = 3.4 * k; c.stroke(); }
   if (q.w === 's' && has('wildfire') || q.w === 'm' && q.child && has('firestorm') || q.w === 'l' && has('inferno')) { c.save(); c.translate(x, y); c.rotate(dir - Math.PI / 2 + Math.PI); drawFlame(c, 0, r * .9, r * 3.6, t); c.restore(); }
-  if (q.w === 'l' && has('footing')) { c.save(); c.translate(x, y); c.rotate(dir); for (const d of [-1, 1]) poly(c, [[-r * .5, d * r * .5], [-r * 1.8, d * r * 1.1], [-r * 1.4, d * r * .3]], '#e0c69b', F.ink, 2.4 * k); c.restore(); }
   if (q.w === 'l' && has('aftershock') || q.w === 'm' && q.child && has('rolling')) for (const d of [1.35, 1.7]) { c.beginPath(); c.arc(x, y, r * d, dir + 2.5, dir + 3.8); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.2 * k; c.stroke(); }
   if (q.w === 'l' && has('flood') || q.w === 'm' && q.child && has('stream')) for (const z of [1.5, 2.2, 2.8]) disc(c, x - Math.cos(dir) * r * z, y - Math.sin(dir) * r * z + Math.sin(t * 20 + z) * 2, r * (.62 - z * .15), 'rgba(140,210,235,.85)', F.ink, 1.4 * k);
   if (q.w === 'l' && has('blast')) starburst(c, x, y, r * 1.6, 9, .72, '#ffb14a', F.ink, t * 5);
@@ -1395,13 +1405,17 @@ function drawShot(c, faction, q, x, y, dir, t, cards, k) {
 
 /* Fortress cards that move or glow, and the state of each part. Drawn over the fortress,
    in left-side coordinates (the caller mirrors the canvas for the right side). */
-function drawWards(c, S, side, hp, t) {
+function drawWards(c, S, side, hp, t, flash = 0) {
   const has = id => holds(S, side, id), X = i => MID - REAR + PARTS[i].x, top = i => GROUND - PARTS[i].h;
   if (has('spring')) { const x = WALL_X + 8; for (const d of [-1, 1]) for (const q of [.5, 1]) stroke(c, [[x, GROUND - 14], [x + d * 7 * q, GROUND - 40 - 9 * q - Math.sin(t * 6 + q) * 3], [x + d * 15 * q, GROUND - 14]], '#8fd8ee', 3); box(c, x - 18, GROUND - 15, 36, 14, 5, '#a9dcec', '#12304a'); }
   PARTS.forEach((p, i) => S.burn[side][i].forEach((n, k) => { if (n > 0 && hp[i] > 0) for (let j = 0; j < 2; j++) drawFlame(c, X(i) + p.w * (.28 + .44 * ((j + k) % 2)), top(i) + p.h * (.16 + k * .3 + j * .14) + 14, (k ? 24 : 34) + Math.sin(t * 7 + i + j) * 3, t + i + j); }));
   if (has('firewall')) for (let x = MID - REAR - 6, k = 0; x < MID - FRONT + 16; x += 21, k++) drawFlame(c, x, GROUND + 5, 24 + Math.sin(t * 5 + k * 2) * 5, t * .8 + k);
   if (has('vengeance')) for (const i of [0, 4]) if (hp[i] > 0) { drawFlame(c, X(i) + PARTS[i].w / 2, top(i) - 2, 30, t + i); }
-  if (has('mist')) for (let k = 0; k < 11; k++) { const q = (t * .05 + k / 11) % 1; disc(c, MID - REAR - 30 + q * 380, GROUND - 24 - (k % 3) * 34 + Math.sin(t + k) * 7, 26 + (k % 4) * 7, `rgba(240,250,255,${.42 * Math.sin(q * Math.PI)})`); }
+  if (has('permafrost')) {                                                 // the plating itself is part of the fortress picture; this is its marker, and the flash when it stops a hit
+    const y = top(2) - 128 + Math.sin(t * 2) * 4;
+    disc(c, X(2) + PARTS[2].w / 2, y, 19, '#1d527d', '#12304a'); disc(c, X(2) + PARTS[2].w / 2, y, 15, null, '#78c2dc', 2); snowflake(c, X(2) + PARTS[2].w / 2, y, 11, '#f4fcff', 2.6);
+    if (flash > 0) PARTS.forEach((p, i) => { if (hp[i] > 0) box(c, X(i) - 3, top(i) - 3, p.w + 6, p.h + 3, 5, `rgba(235,252,255,${0.8 * flash})`, `rgba(255,255,255,${flash})`, 5); });
+  }
   if (S.ice[side]) { const pts = [[58, 622], [58, 478], [104, 404], [152, 322], [252, 322], [302, 386], [346, 446], [384, 508], [384, 622]].map(([x, y], i) => [x + Math.sin(t * 1.5 + i) * 1.5, y]); poly(c, pts, 'rgba(190,238,255,.2)', 'rgba(235,251,255,.95)', 3.4); stroke(c, [[76, 498], [112, 440]], 'rgba(255,255,255,.9)', 4); stroke(c, [[176, 342], [216, 342]], 'rgba(255,255,255,.9)', 4); }
   if (S.phoenix[side]) { c.save(); c.translate(MID - REAR + 132 - 21, top(2) - 118 + Math.sin(t * 2) * 4); c.scale(.66, .66); if (S.phoenix[side] === 1) { c.shadowColor = '#ffd25e'; c.shadowBlur = 18; fillPath(c, BIRD, '#f4a52e', '#260d10', 3.4); } else { c.globalAlpha = .45; fillPath(c, BIRD, '#6b5a54', '#260d10', 3.4); } c.restore(); }
   if (S.chill[side]) { snowflake(c, 446, GROUND - 74, 15, '#12304a', 5.500); snowflake(c, 446, GROUND - 74, 15, '#cdf3ff', 2.6); }
@@ -1442,7 +1456,7 @@ const answered = side => game.G.in[side].length > game.shown;          // has th
 const canAct = () => settled() && !game.curtain && !answered(game.seat) && (game.mode !== 'online' || net.connected);
 const canAim = () => canAct() && game.S.phase === 'aim';
 const nameOf = side => game.G.n[side];
-const usable = (side, w) => game.S.last[side] !== w;
+const usable = (side, w) => mayFire(game.S, side, w);
 
 function startMatch(G) {
   const S = replay(G), n = Math.min(G.in[0].length, G.in[1].length);
@@ -1613,7 +1627,7 @@ function cycleZoom() { const i = ZOOMS.indexOf(zoomName()); setZoom(ZOOMS[(i + 2
 const minScale = () => Math.max(1, 0.62 / camera.scale);                   // keeps boulders, arrow and badge readable when zoomed out
 
 // ---- effects -----------------------------------------------------------------
-const fx = [], named = {};
+const fx = [], named = {}, frost = [-9999, -9999];                         // frost: when each side's Permafrost last stopped a hit
 let shake = 0;
 const rand = (a, b) => a + Math.random() * (b - a);
 const partX = (side, i) => MID + BOXES[side][i].x + BOXES[side][i].w / 2, partTop = i => GROUND - PARTS[i].h;
@@ -1664,6 +1678,8 @@ function playEvent(e, play) {
   const { G } = game, x = MID + (e.x ?? 0), y = e.y, el = e.o === undefined ? 'earth' : G.f[e.o], hand = e.o === undefined ? [] : play.hands[e.o];
   if (e.k === 'hurt') { if (e.why === 'direct') { play.dealt[1 - e.side] += e.amount; floatText('-' + e.amount, play.at?.x ?? partX(e.side, e.part), (play.at?.y ?? partTop(e.part)) - 20, '#fff', 32); return showChange(e, true); } return showChange(e); }
   if (e.k === 'heal') return showChange(e);
+  if (e.k === 'siege') return floatText(CARDS.relentless.name, x, y, '#d9efb0', 27);
+  if (e.k === 'card' && e.id === 'permafrost') { frost[e.side] = performance.now(); sound.play('freeze'); return floatText(`${CARDS.permafrost.name}: ${N('permafrost').cap}`, partX(e.side, e.part), partTop(e.part) - 34, '#d3f4ff', 27); }
   if (e.k === 'card') return callCard(e.id, partX(e.side, e.part), partTop(e.part) - 34);
   if (e.k === 'ignite') return callCard(e.id, partX(e.side, e.part), partTop(e.part) - 34);
   if (e.k === 'split') { sound.play('split'); ring(x, y, 34, '#fff', 0.35); if (hand.includes('rockslide')) callCard('rockslide', x, y - 34); }
@@ -1684,7 +1700,7 @@ function playEvent(e, play) {
 // ---- drawing -----------------------------------------------------------------
 const forts = [{ key: '' }, { key: '' }];
 function fortSprite(side, faction, hp, S) {
-  const looks = S ? S.hand[side].filter(id => id === 'stoneskin' || id === 'ramparts') : [], max = S ? S.max[side] : fullHp;
+  const looks = S ? S.hand[side].filter(id => ['stoneskin', 'ramparts', 'permafrost'].includes(id)) : [], max = S ? S.max[side] : fullHp;
   const f = forts[side], key = faction + looks + hp.map((h, i) => damageStage(h, max[i])).join('');
   if (f.key !== key) {
     const c = sheet(380, 380, camera.art); c.translate(-40, -262);
@@ -1703,8 +1719,8 @@ function drawSide(side, faction, hp, S, t, arm, ammo) {
   }
   ctx.drawImage(fortSprite(side, faction, hp, S), 40, 262, 380, 380);
   if (S?.hand[side].includes('bulwark')) drawWall(ctx, S.wall[side] && game.play?.wall !== side);
-  ctx.save(); ctx.translate(MID - LAUNCH_X, GROUND); drawCatapult(ctx, faction, arm, ammo); ctx.restore();
-  if (S) drawWards(ctx, S, side, hp, t);
+  ctx.save(); ctx.translate(MID - LAUNCH_X, GROUND); drawCatapult(ctx, faction, arm, ammo, !!S?.hand[side].includes('relentless')); ctx.restore();
+  if (S) drawWards(ctx, S, side, hp, t, Math.max(0, 1 - (performance.now() - frost[side]) / 600));
   ctx.restore();
 }
 function drawAim(side, angle, level, locked) {
@@ -2388,10 +2404,10 @@ const plates = [0, 1].map(side => {
 const weaponEls = Object.keys(WEAPONS).map((w, i) => {
   const b = make('button', 'weapon');
   b.setAttribute('role', 'radio');
-  b.innerHTML = `<canvas width="104" height="88" aria-hidden="true"></canvas><span></span><svg class="lock" viewBox="0 0 24 26" aria-hidden="true"><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#2a1b14" stroke-width="3.400"/><rect x="3.500" y="11" width="17" height="13" rx="3" fill="#f4b02e" stroke="#2a1b14" stroke-width="2.600"/></svg><i class="n"></i>`;
+  b.innerHTML = `<canvas width="104" height="88" aria-hidden="true"></canvas><span></span><svg class="lock" viewBox="0 0 24 26" aria-hidden="true"><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#2a1b14" stroke-width="3.400"/><rect x="3.500" y="11" width="17" height="13" rx="3" fill="#f4b02e" stroke="#2a1b14" stroke-width="2.600"/></svg><i class="n"></i>${w === 'l' ? '<span class="pips" hidden></span>' : ''}`;
   b.onclick = () => pickWeapon(w);
   $('weapons').append(b);
-  return { b, w, i, label: b.querySelector('span'), canvas: b.querySelector('canvas'), n: b.querySelector('.n'), key: '' };
+  return { b, w, i, label: b.querySelector('span'), canvas: b.querySelector('canvas'), n: b.querySelector('.n'), pips: b.querySelector('.pips'), key: '' };
 });
 function drawWeaponIcon(el, faction, cards) {
   const key = faction + cards;
@@ -2424,10 +2440,16 @@ function refreshHud() {
   setText($('statusText'), over ? 'Battle over' : net.problem === 'version' && game.mode === 'online' ? 'Refresh this page' : away ? `${nameOf(other)} lost connection` : play ? 'Fire!' : S.phase === 'draft' ? 'Choose a card' : answered(side) ? (slow ? `${nameOf(other)} isn't responding` : `Waiting for ${nameOf(other) === 'Computer' ? 'the computer' : nameOf(other)}`) : game.mode === 'local' ? `${nameOf(side)}, aim` : 'Lock in your shot');
   $('status').classList.toggle('mine', act);
   for (const el of weaponEls) {
-    const used = S.last[side] === el.w, chosen = game.weapon[side] === el.w && !used, cards = S.hand[side].filter(id => CARDS[id].cat === el.w);
+    const used = !usable(side, el.w), chosen = game.weapon[side] === el.w && !used, cards = S.hand[side].filter(id => CARDS[id].cat === el.w);
     drawWeaponIcon(el, G.f[side], cards);
     el.b.classList.toggle('used', used); el.b.disabled = !act || used; el.b.setAttribute('aria-checked', String(chosen));
     el.b.title = used ? 'You fired this size last time' : `${WEAPONS[el.w].name} (${el.i + 1})${cards.length ? ': ' + cards.map(id => CARDS[id].name).join(', ') : ''}`;
+    if (el.pips) {                                                         // Relentless Siege: how many of the large shots in a row are gone
+      const run = N('relentless').run, show = S.hand[side].includes('relentless') && !used;
+      el.pips.hidden = !show;
+      if (show && el.pips.dataset.n !== String(S.largeRun[side])) { el.pips.dataset.n = S.largeRun[side]; el.pips.replaceChildren(...Array.from({ length: run }, (_, i) => make('i', i < S.largeRun[side] ? 'on' : ''))); }
+      if (S.hand[side].includes('relentless')) el.b.title += `. Relentless Siege: large up to ${run} times in a row`;
+    }
     setText(el.label, used ? 'Just used' : WEAPONS[el.w].name); setText(el.n, cards.length ? '+' + cards.length : '');
   }
   const locked = live && S.phase === 'aim' && answered(side);

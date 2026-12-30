@@ -47,7 +47,7 @@ In online matches with a time limit, you don't fire that round if your time runs
 
 ## Ammunition
 
-You can't fire the same size two rounds in a row.
+You can't fire the same size two rounds in a row, unless you hold the Relentless Siege card.
 
 | Size | Damage | Accuracy | What it is good for |
 | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Each element has 12 cards. You end up with at most four, so no two matches play 
 | **Stone Curtain** | Medium shots | Medium stones are bigger and tougher in the air, so they win more clashes. |
 | **Mountain's Weight** | Large shots | Nothing can stop your large shots in the air. |
 | **Aftershock** | Large shots | A large shot that lands near the enemy fortress still shakes the nearest part for 50. |
-| **Sure Footing** | Large shots | Large shots stray only half as much. |
+| **Relentless Siege** | Large shots | Fire large boulders up to three rounds in a row. |
 | **Stone Skin** | Fortress | Your fortress takes 13% less damage from everything. |
 | **Ramparts** | Fortress | Your gate and outer wall each gain 125 health. |
 | **Bulwark** | Fortress | A stone wall guards your fortress. It stops one boulder, then crumbles. |
@@ -94,7 +94,7 @@ Each element has 12 cards. You end up with at most four, so no two matches play 
 | **Iceberg** | Large shots | Nothing can stop your large shots in the air. Each boulder they smash adds 40 damage. |
 | **Flood** | Large shots | A direct large hit also deals 17 to every lower part. |
 | **Healing Spring** | Fortress | Your fortress repairs 24 health at the start of every round. |
-| **Mist Veil** | Fortress | Mist hides your fortress, so enemy shots stray more. |
+| **Permafrost** | Fortress | No single hit on your fortress can do more than 160 damage. |
 | **Ice Shield** | Fortress | Each round, the first direct hit on your fortress deals 22% less. |
 
 </details>
@@ -159,6 +159,8 @@ In an online match you can refresh the page at any time and carry on where you w
 ## How it is built
 
 The whole game is one HTML file. It has no server of its own, and no image or sound files, because code draws all the graphics and makes all the sounds. Both browsers run the same simulation and exchange only the players' choices, so both always reach the same result.
+
+For developers: this release has rules version `264444930` and golden match hash `3827139643`. The golden match is a fixed test match, and any change to the rules changes its hash.
 
 ## Copyright and license
 
