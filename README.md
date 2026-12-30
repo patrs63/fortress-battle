@@ -28,7 +28,7 @@ Free to play. No account and nothing to install.
 
 ## How a match works
 
-1. Each player picks an element: **Earth**, **Water** or **Fire**. Both can pick the same one.
+1. Each player picks an element: **Earth**, **Water**, **Fire** or **Air**. Both can pick the same one.
 2. Before rounds 1, 4, 7 and 10, each player is offered two power cards and keeps one. A card works for the rest of the match.
 3. Both players aim at the same time. You choose your ammunition, your angle and your power. Letting go locks in the shot, and you can't take it back.
 4. When both shots are locked in, both catapults fire together.
@@ -119,6 +119,26 @@ Each element has 12 cards. You end up with at most four, so no two matches play 
 
 </details>
 
+<details>
+<summary><b>Air: 12 cards</b></summary>
+
+| Card | Changes | What it does |
+| --- | --- | --- |
+| **Twin Gust** | Small shots | A small shot is two boulders at once, 120 damage each. They share the bonuses of your other small cards. |
+| **Skyfall** | Small shots | Small shots hit harder the longer they fly: 52 more damage for every second in the air, up to 160. |
+| **Updraft** | Small shots | Small shots deal 190. Enemy boulders that come close are tossed up and fly too far. |
+| **Charged Air** | Medium shots | Every fifth direct hit by your medium pieces calls lightning: 100 damage to the strongest enemy part. |
+| **Chain Spark** | Medium shots | Medium pieces also deal 40% of their damage to the part right behind the one they hit. |
+| **Headwind** | Medium shots | Enemy boulders that come close to your medium shot lose half their speed and fall short. |
+| **Whirlwind** | Large shots | A direct large hit leaves a whirlwind. For two rounds it deals 60 a round and moves one part toward the rear each time. |
+| **Debris Storm** | Large shots | A direct large hit also deals 40 to one other part, picked at random. |
+| **Lightning Rod** | Large shots | The first time your large shot meets an enemy boulder, lightning deals 75 to the strongest enemy part. |
+| **Wind Chimes** | Fortress | When your fortress takes a direct hit, your next shot deals 28% more. If you don't fire that round, the boost is lost. |
+| **Lucky Gust** | Fortress | Every enemy direct hit on your fortress has a 50% chance to deal 25% less. |
+| **Sentinel Kite** | Fortress | A kite guards your front wall. It stops small and medium boulders until it tears, and rises again every round. |
+
+</details>
+
 ## Controls
 
 | Action | Computer | Phone or tablet |
@@ -160,7 +180,7 @@ In an online match you can refresh the page at any time and carry on where you w
 
 The whole game is one HTML file. It has no server of its own, and no image or sound files, because code draws all the graphics and makes all the sounds. Both browsers run the same simulation and exchange only the players' choices, so both always reach the same result.
 
-For developers: this release has rules version `264444930` and golden match hash `3827139643`. The golden match is a fixed test match, and any change to the rules changes its hash.
+For developers: this release has rules version `353397495`. Two fixed test matches, the golden matches, end with the hashes `1476185905` (Earth against Water) and `549904131` (Air against Air). Any change to the rules changes them.
 
 ## Copyright and license
 
