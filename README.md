@@ -180,8 +180,6 @@ In an online match you can refresh the page at any time and carry on where you w
 
 The whole game is one HTML file. It has no server of its own, and no image or sound files, because code draws all the graphics and makes all the sounds. Both browsers run the same simulation and exchange only the players' choices, so both always reach the same result.
 
-For developers: this release has rules version `353397495`. Two fixed test matches, the golden matches, end with the hashes `1476185905` (Earth against Water) and `549904131` (Air against Air). Any change to the rules changes them.
-
 ## Copyright and license
 
 **Copyright © 2026 Patrisious Haddad. All rights reserved.**
