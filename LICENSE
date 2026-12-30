@@ -1,0 +1,190 @@
+FORTRESS BATTLE LICENSE
+
+Copyright (c) 2026 Patrisious Haddad. All rights reserved.
+Version 1.0, December 30, 2026
+
+In short: play the game for free and share the link, but do not copy, host,
+change or sell it without a paid license. This summary is only a help for the
+reader. The terms below are what counts.
+
+
+1. DEFINITIONS
+
+"The Game" means Fortress Battle: its source code, artwork, sounds, texts,
+card designs, name, logo and documentation, as found in this repository and
+at https://patrs63.github.io/fortress-battle/ (the "Official Address"). The
+Game does not include the third-party software listed in section 8.
+
+"The Owner" means Patrisious Haddad.
+
+"You" means any person or organization that plays, views, downloads or uses
+the Game. By doing so, you accept these terms. If you do not accept them, do
+not use the Game.
+
+
+2. WHAT YOU MAY DO FOR FREE
+
+You may:
+
+  a. play the Game at the Official Address, alone or with others;
+  b. share the link to the Official Address, including invite links;
+  c. share your own screenshots and videos of the Game, as long as you do
+     not charge for them and you mention the name of the Game;
+  d. let your browser keep the temporary copy that it needs to show the Game.
+
+These permissions are personal. You cannot pass them on or sell them, and the
+Owner may withdraw them.
+
+
+3. WHAT YOU MAY NOT DO
+
+Unless the Owner has given you written permission first, you may not:
+
+  a. copy the Game or any part of it, or upload, host, mirror, embed or
+     distribute it anywhere else;
+  b. change the Game, translate it, or make another work based on it;
+  c. use its source code, artwork, sounds, texts or card designs in any other
+     game, product or project;
+  d. sell, rent, sublicense or give away the Game, charge for access to it,
+     or earn money from it through advertising, sponsorship or bundling;
+  e. remove, hide or change any copyright or license notice;
+  f. present the Game as your own work, or use its name or logo in a way that
+     suggests that another product comes from the Owner or is approved by the
+     Owner.
+
+Anything that section 2 does not allow needs permission.
+
+
+4. PAID LICENSES
+
+If you want to do any of the things listed in section 3, write to
+patrs6333@gmail.com before you start. Say who you are, what you want to use,
+where, for how long, and whether you will earn money with it.
+
+You have permission only when the Owner has agreed in writing to the use and
+its price. An email from the Owner is enough. No answer means no permission.
+
+
+5. THE GITHUB REPOSITORY
+
+This repository is public so that the Game can be published as a website. It
+is not open source software.
+
+GitHub's Terms of Service allow other GitHub users to view public
+repositories and to fork them within GitHub. This license does not take that
+away. The Owner gives no permission beyond it.
+
+
+6. OWNERSHIP
+
+The Owner claims copyright and all other rights in the Game to the fullest
+extent that the law allows. Except for the permissions in section 2, all
+rights stay with the Owner. Nothing in this license transfers ownership.
+
+
+7. FEEDBACK
+
+If you send the Owner an idea, a suggestion or a bug report about the Game,
+the Owner may use it freely and without paying you.
+
+
+8. THIRD-PARTY SOFTWARE
+
+The file index.html contains two libraries that belong to their own authors:
+
+  - Trystero 0.27.0, Copyright (c) 2021 Dan Motzenbecker
+    https://github.com/dmotz/trystero
+
+  - noble-secp256k1 3.2.0, Copyright (c) 2019 Paul Miller
+    https://github.com/paulmillr/noble-secp256k1
+
+They are used under the MIT License. Their license texts are printed at the
+end of this file. The limits in this license do not apply to them.
+
+
+9. END OF PERMISSION
+
+If you break any of these terms, your permission to use the Game ends at
+once. You must then stop using it and delete every copy that you have. The
+Owner may also take legal action and ask for payment for the use that was
+made.
+
+
+10. NO WARRANTY
+
+The Game is provided "as is" and "as available", without any warranty. The
+Owner does not promise that it is free of errors, always online or fit for a
+particular purpose. As far as the law allows, the Owner is not liable for any
+damage that comes from using the Game or from not being able to use it.
+
+
+11. GENERAL
+
+If a court finds that a part of this license is not valid, the other parts
+stay in force. If the Owner does not act against a violation right away, the
+Owner does not lose the right to do so later. This license does not limit
+rights that the law gives you and that cannot be excluded.
+
+The Owner may publish a new version of this license. It then applies to
+versions of the Game that are published after it.
+
+
+12. CONTACT
+
+Patrisious Haddad
+patrs6333@gmail.com
+
+
+===============================================================================
+LICENSES OF THE THIRD-PARTY SOFTWARE
+===============================================================================
+
+--- Trystero ------------------------------------------------------------------
+
+Copyright (c) 2021 Dan Motzenbecker
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+
+--- noble-secp256k1 -----------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) 2019 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
