@@ -43,6 +43,8 @@ If both fortresses fall in the same round, the higher score wins. If the scores 
 - **Gold:** that shot does 35% more damage.
 - **Green:** your fortress repairs 60 health.
 
+**Far Sight** shows the exact path of your shot while you aim, and which part of the fortress it would hit. Both players have it from round 1, and it is ready again three rounds after you use it. Your opponent's shot can still knock yours off course.
+
 In online matches with a time limit, you don't fire that round if your time runs out. If it runs out while you choose a card, you get the first one.
 
 ## Ammunition
@@ -94,7 +96,7 @@ Each element has 12 cards. You end up with at most four, so no two matches play 
 | **Iceberg** | Large shots | Nothing can stop your large shots in the air. Each boulder they smash adds 40 damage. |
 | **Flood** | Large shots | A direct large hit also deals 17 to every lower part. |
 | **Healing Spring** | Fortress | Your fortress repairs 24 health at the start of every round. |
-| **Permafrost** | Fortress | No single hit on your fortress can do more than 160 damage. |
+| **Permafrost** | Fortress | No single hit on your fortress can do more than 175 damage. |
 | **Ice Shield** | Fortress | Each round, the first direct hit on your fortress deals 22% less. |
 
 </details>
@@ -146,9 +148,10 @@ Each element has 12 cards. You end up with at most four, so no two matches play 
 | Aim | Move the mouse, or use the arrow keys (hold Shift for small steps) | Drag on the battlefield |
 | Fire | Hold the left mouse button or Space, then let go | Hold the "Hold to fire" button, then let go |
 | Choose ammunition | Click it, or press 1, 2 or 3 | Tap it |
+| Far Sight | E | Tap the eye with the dotted arc |
 | Cancel a shot | Esc or right-click | Not available |
 | Zoom | Mouse wheel, Z, + or - | Pinch with two fingers, or tap the magnifier |
-| Look at the other fortress | L, when zoomed in | Tap the eye, when zoomed in |
+| Look at the other fortress | L, when zoomed in | Tap the plain eye, when zoomed in |
 | Read a card | Point at it | Tap it |
 | Sound on or off | M | On the title screen |
 
