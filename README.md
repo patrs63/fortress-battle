@@ -215,7 +215,6 @@ The game includes two open source libraries. They belong to their authors and st
 - [noble-secp256k1](https://github.com/paulmillr/noble-secp256k1) 3.2.0, © 2019 Paul Miller
 
 Their full license texts are at the end of the [LICENSE](LICENSE) file.
-
 ## Contact
 
 Patrisious Haddad, [patrs6333@gmail.com](mailto:patrs6333@gmail.com)
