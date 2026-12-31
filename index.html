@@ -1327,7 +1327,7 @@ function drawPart(c, faction, i, stage, scale, cards) {
 const PART_ORDER = [2, 1, 3, 0, 4, 5];                              // the keep stands behind the others
 // Draws a whole left-side fortress in world coordinates.
 function drawFortress(c, faction, hp, max, scale, cards = []) {
-  if (dress) return drawSchnitzel(c, hp, max, scale, cards);
+  if (dress) return drawFood(c, hp, max, scale, cards);
   for (const i of PART_ORDER) drawPart(c, faction, i, damageStage(hp[i], max[i]), scale, cards);
 }
 const WALL_X = MID - REAR + BULWARK.x;
@@ -1372,7 +1372,7 @@ const armTip = arm => { const a = arm * Math.PI / 180; return [-20 + Math.sin(a)
 
 // ---- ammunition and pickups ------------------------------------------------
 function drawAmmo(c, faction, x, y, r, spin) {
-  if (dress) return drawEggplant(c, x, y, r, spin);
+  if (dress) return LOOKS[dress].shot(c, x, y, r, spin);
   const F = FACTIONS[faction], lw = Math.max(1.6, Math.min(3, r * 0.24));
   c.save(); c.translate(x, y);
   if (faction === 'earth') {
@@ -1700,11 +1700,13 @@ function drawSentinel(c, x, y, hx, hy, t, torn) {
 }
 
 /* ---- another look --------------------------------------------------------------
-   A second little secret, for looks only and only online: whoever goes by a certain name lives in a castle of
-   schnitzel and throws eggplants. Element, cards and rules stay as they are. The name is kept only as a number.
+   More little secrets, for looks only and only online: whoever goes by a certain name lives in a castle of
+   schnitzel and throws eggplants, or in one of hot dog buns and throws sausages. Element, cards and rules stay
+   as they are. The names are kept only as numbers.
    `dress` says how the side being drawn right now is dressed. */
 let dress = '';
-const dressOf = name => typeof name === 'string' && fingerprint(name.trim().toLowerCase()) === 3523523984 ? 'schnitzel' : '';
+const DRESSES = { 3523523984: 'schnitzel', 694696710: 'hotdog' };
+const dressOf = name => typeof name === 'string' ? DRESSES[fingerprint(name.trim().toLowerCase())] ?? '' : '';
 const SCH = { ink: '#3f1d07', crust: '#b9701f', gold: '#e6a035', pale: '#f8d588', dark: '#8a4c12', meat: '#fdf1da', meatShade: '#ecd3ae', fry: '#ffd65c', fryDark: '#e2a42a', ketchup: '#d02f22', mayo: '#fff6df', lemon: '#ffe14a', rind: '#f0b91d', green: '#6fae3b', greenDark: '#467d25' };
 // A breaded cutlet standing on end: bumpy golden crust with crumbs, inside the box 0,0,w,h.
 function cutlet(c, w, h, rnd) {
@@ -1738,18 +1740,19 @@ const TOWERS = {
   gate(c, w, h, r) { cutlet(c, w, h, r); lemon(c, w / 2, 9, w / 2 + 5, true); pane(c, w / 2, 50, 20, 46); salad(c, w, h, r); },
 };
 // Bites instead of cracks: the crust is gone and the white meat shows.
-function bite(s, x, y, r, rnd) {
+function bite(s, x, y, r, rnd, P) {
   const marks = z => { const p = new Path2D(); for (let k = 0; k < 7; k++) { const a = k * 0.9 + x; p.moveTo(x + Math.cos(a) * r * 0.62 + z, y + Math.sin(a) * r * 0.62); p.arc(x + Math.cos(a) * r * 0.62, y + Math.sin(a) * r * 0.62, r * 0.5 + z, 0, 7); } p.moveTo(x + r * 0.7 + z, y); p.arc(x, y, r * 0.7 + z, 0, 7); return p; };
-  s.globalCompositeOperation = 'source-atop'; s.fillStyle = SCH.ink; s.fill(marks(10.5)); s.fillStyle = SCH.meat; s.fill(marks(8)); s.save(); s.clip(marks(8)); for (let k = 0; k < 16; k++) { const a = rnd() * 7; stroke(s, [[x + Math.cos(a) * r * 0.9, y + Math.sin(a) * r * 0.9], [x + Math.cos(a) * (r + 9), y + Math.sin(a) * (r + 9)]], SCH.meatShade, 2); } s.restore();
-  s.fillStyle = SCH.ink; s.fill(marks(2.4)); s.globalCompositeOperation = 'destination-out'; s.fill(marks(0)); s.globalCompositeOperation = 'source-over';
+  s.globalCompositeOperation = 'source-atop'; s.fillStyle = P.ink; s.fill(marks(10.5)); s.fillStyle = P.meat; s.fill(marks(8)); s.save(); s.clip(marks(8)); for (let k = 0; k < 16; k++) { const a = rnd() * 7; stroke(s, [[x + Math.cos(a) * r * 0.9, y + Math.sin(a) * r * 0.9], [x + Math.cos(a) * (r + 9), y + Math.sin(a) * (r + 9)]], P.meatShade, 2); } s.restore();
+  s.fillStyle = P.ink; s.fill(marks(2.4)); s.globalCompositeOperation = 'destination-out'; s.fill(marks(0)); s.globalCompositeOperation = 'source-over';
 }
 function leftovers(c, w, rnd) { poly(c, [[-3, 0], ...Array.from({ length: 7 }, (_, k) => [w * k / 6, -6 - rnd() * 13 * Math.sin(Math.PI * (k + 0.5) / 7)]), [w + 3, 0]], SCH.crust, SCH.ink); for (let k = 0; k < w / 9; k++) { const x = rnd() * w, y = -2 - rnd() * 9; if (k % 3 === 0) { c.save(); c.translate(x, y); c.rotate(rnd() * 3); box(c, -9, -3, 18, 6, 1, SCH.fry, SCH.ink, 2); c.restore(); } else poly(c, [[x - 6, y + 2], [x - 3, y - 6], [x + 5, y - 5], [x + 7, y + 2]], k % 3 === 1 ? SCH.meat : SCH.gold, SCH.ink, 2.2); } leaf(c, w * 0.7, 1, 9, 0.3); }
-function drawSchnitzel(c, hp, max, scale, cards = []) {
+function drawFood(c, hp, max, scale, cards = []) {
+  const L = LOOKS[dress];
   for (const i of PART_ORDER) {
     const P = PARTS[i], w = P.w, h = P.h, stage = damageStage(hp[i], max[i]), X = MID - REAR + P.x, Y = GROUND - h, pad = 92, side = 18, rnd = dice(i * 31 + 7, 3), cut = dice(i * 101 + 7, 4);
-    if (stage === 4) { c.save(); c.translate(X, GROUND); leftovers(c, w, dice(i * 13 + 5, 9)); c.restore(); continue; }
-    const s = sheet(w + side * 2, h + pad + 6, scale); s.translate(side, pad); TOWERS[P.id](s, w, h, rnd); cladding(s, i, w, h, SCH, rnd, cards);
-    if (stage) { if (stage === 3) { s.globalCompositeOperation = 'source-atop'; s.fillStyle = 'rgba(70,30,5,.2)'; s.fillRect(-side, -pad, w + side * 2, h + pad * 2); s.globalCompositeOperation = 'source-over'; } const spots = [[w + 1, h * 0.34, 11], [-1, h * 0.62, 12], [w - 2, h * 0.74, 13], [2, h * 0.24, 10]]; spots.slice(0, [0, 1, 2, 4][stage]).forEach(([x, y, r]) => bite(s, x, y, r + (stage - 1) * 1.6, cut)); }
+    if (stage === 4) { c.save(); c.translate(X, GROUND); L.rubble(c, w, dice(i * 13 + 5, 9)); c.restore(); continue; }
+    const s = sheet(w + side * 2, h + pad + 6, scale); s.translate(side, pad); L.towers[P.id](s, w, h, rnd); cladding(s, i, w, h, L.colors, rnd, cards);
+    if (stage) { if (stage === 3) { s.globalCompositeOperation = 'source-atop'; s.fillStyle = 'rgba(70,30,5,.2)'; s.fillRect(-side, -pad, w + side * 2, h + pad * 2); s.globalCompositeOperation = 'source-over'; } const spots = [[w + 1, h * 0.34, 11], [-1, h * 0.62, 12], [w - 2, h * 0.74, 13], [2, h * 0.24, 10]]; spots.slice(0, [0, 1, 2, 4][stage]).forEach(([x, y, r]) => bite(s, x, y, r + (stage - 1) * 1.6, cut, L.colors)); }
     c.drawImage(s.canvas, X - side, Y - pad, w + side * 2, h + pad + 6);
   }
 }
@@ -1763,6 +1766,51 @@ function drawEggplant(c, x, y, r, spin) {
   c.fillStyle = '#6fae3b'; c.fill(EGG_CAP); c.strokeStyle = '#1f3d0d'; c.lineWidth = lw * 0.85; c.stroke(EGG_CAP); stroke(c, [[-3.500, -8.800], [0.500, -10]], '#b5dd7d', 1.300);
   c.restore();
 }
+
+// ---- hot dogs
+const DOG = { ink: '#43200a', meat: '#fff4dc', meatShade: '#efd7a8', bun: '#e9b566', sausage: '#c94f2a', mustard: '#ffd21f', ketchup: '#d3301f', pickle: '#8db644', pickleDark: '#4f7a1e' };
+const squiggle = (c, x, y0, y1, amp, col, w) => { const pts = []; for (let y = y0, k = 0; y <= y1; y += 7, k++) pts.push([x + (k % 2 ? amp : -amp), y]); c.lineJoin = 'round'; stroke(c, pts, DOG.ink, w + 3); stroke(c, pts, col, w); };
+function pickleSlice(c, x, y, r) { disc(c, x, y, r, DOG.pickle, DOG.ink, 2.6); disc(c, x, y, r * 0.78, '#c6dd83'); for (let k = 0; k < 6; k++) { const a = k * 1.047; stroke(c, [[x + Math.cos(a) * r * 0.24, y + Math.sin(a) * r * 0.24], [x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.5]], DOG.pickleDark, Math.max(1.4, r * 0.13)); } }
+const bunSlit = (c, x, y, w, h) => { const p = new Path2D(`M${x - w / 2} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w / 2} ${y + w / 2}V${y + h}Z`); c.strokeStyle = DOG.ink; c.lineWidth = 5.500; c.lineJoin = 'round'; c.stroke(p); c.strokeStyle = '#fff0cc'; c.lineWidth = 2.2; c.stroke(p); c.fillStyle = '#5a2a0b'; c.fill(p); c.fillStyle = '#ffcf5e'; c.fillRect(x - w / 2 + 0.500, y + h * 0.45, w - 1, h * 0.55); };
+// One tower: a bun standing on end (this is the part that can be hit) with a sausage that sticks out on top.
+function hotdog(c, w, h, rnd, { tip, sauce, pickles = 0, size = 0.42 }) {
+  const x = w / 2, sw = w * size;
+  if (pickles) for (let k = 0; k < pickles; k++) pickleSlice(c, 5 + (w - 10) * k / (pickles - 1), 3, 8.500);
+  const p = new Path2D(`M1 ${h}V20C1 6 7 1 ${w * 0.24} 1C${w * 0.38} 1 ${w * 0.42} 5 ${x} 8C${w * 0.58} 5 ${w * 0.62} 1 ${w * 0.76} 1C${w - 7} 1 ${w - 1} 6 ${w - 1} 20V${h}Z`), g = c.createLinearGradient(0, 0, w, 0); [[0, '#b9772c'], [0.14, '#e2a551'], [0.34, '#f8d79a'], [0.5, '#c98a42'], [0.66, '#f5cf8c'], [0.86, '#dd9c48'], [1, '#a9661f']].forEach(q => g.addColorStop(...q));
+  c.fillStyle = g; c.fill(p); c.save(); c.clip(p); for (let i = 0; i < h / 9; i++) { c.beginPath(); c.ellipse(rnd() * w, 14 + rnd() * h, 3 + rnd() * 6, 2 + rnd() * 4, rnd() * 3, 0, 7); c.fillStyle = i % 2 ? 'rgba(255,240,200,.35)' : 'rgba(150,88,26,.2)'; c.fill(); } stroke(c, [[5.500, 20], [5.500, h - 20]], 'rgba(255,247,222,.75)', 2.6); c.restore();
+  c.strokeStyle = DOG.ink; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(p);
+  const l = x - sw / 2, s = new Path2D(`M${l} ${h - 3}V${-tip + sw / 2}A${sw / 2} ${sw / 2} 0 0 1 ${l + sw} ${-tip + sw / 2}V${h - 3}Z`), q = c.createLinearGradient(l, 0, l + sw, 0); [[0, '#8c2e12'], [0.28, '#dd6a40'], [0.42, '#f6a47c'], [0.62, '#cf552f'], [1, '#7f2910']].forEach(z => q.addColorStop(...z));
+  disc(c, x, -tip - 1.500, 3.6, '#a63d1c', DOG.ink, 2.4); c.fillStyle = q; c.fill(s); c.strokeStyle = DOG.ink; c.lineWidth = 3; c.stroke(s);
+  sauce.forEach((col, k) => squiggle(c, x + (sauce.length > 1 ? (k ? sw * 0.2 : -sw * 0.2) : 0), -tip + sw * 0.5, h - 24, sw * (sauce.length > 1 ? 0.13 : 0.25), col, Math.max(3, sw * (sauce.length > 1 ? 0.13 : 0.2))));
+}
+// Red and white checkered paper around the foot.
+function tray(c, w, h) { for (let r = 0; r < 2; r++) for (let x = -4, k = 0; x < w + 3; x += 7.500, k++) { c.fillStyle = (k + r) % 2 ? '#fff' : '#d8392a'; c.fillRect(x, h - 13 + r * 7.500, Math.min(7.500, w + 4 - x), 7.500); } box(c, -4, h - 13, w + 8, 15.500, 1, null, DOG.ink, 2.6); }
+const BUNS = {
+  rear(c, w, h, r) { hotdog(c, w, h, r, { tip: 6, sauce: [DOG.mustard], pickles: 3 }); for (const x of [7.500, w - 7.500]) bunSlit(c, x, 50, 5, 20); tray(c, w, h); },
+  hall(c, w, h, r) { hotdog(c, w, h, r, { tip: 26, sauce: [DOG.ketchup] }); for (const y of [44, 104]) for (const x of [8, w - 8]) bunSlit(c, x, y, 5.500, 24); tray(c, w, h); },
+  keep(c, w, h, r) { pick(c, w / 2, -30, 40, true); hotdog(c, w, h, r, { tip: 34, sauce: [DOG.mustard, DOG.ketchup], size: 0.4 }); for (const y of [104, 160]) for (const x of [11, w - 11]) bunSlit(c, x, y, 8, 32); pickleSlice(c, w / 2, 62, 21); pane(c, w / 2, h - 62, 26, 50); tray(c, w, h); },
+  inner(c, w, h, r) { hotdog(c, w, h, r, { tip: 28, sauce: [DOG.mustard] }); for (const y of [48, 112]) for (const x of [8, w - 8]) bunSlit(c, x, y, 5.500, 26); tray(c, w, h); },
+  outer(c, w, h, r) { hotdog(c, w, h, r, { tip: 6, sauce: [DOG.ketchup], pickles: 3 }); for (const x of [7.500, w - 7.500]) bunSlit(c, x, 60, 5, 24); tray(c, w, h); },
+  gate(c, w, h, r) { hotdog(c, w, h, r, { tip: 14, sauce: [DOG.mustard] }); pane(c, w / 2, h - 52, 18, 40); tray(c, w, h); },
+};
+function crumbs(c, w, rnd) {
+  poly(c, [[-3, 0], ...Array.from({ length: 7 }, (_, k) => [w * k / 6, -6 - rnd() * 13 * Math.sin(Math.PI * (k + 0.5) / 7)]), [w + 3, 0]], DOG.bun, DOG.ink);
+  for (let k = 0; k < w / 10; k++) { const x = rnd() * w, y = -3 - rnd() * 9; if (k % 3 === 0) { c.save(); c.translate(x, y); c.rotate(rnd() * 3); box(c, -8, -4, 16, 8, 4, DOG.sausage, DOG.ink, 2.2); c.restore(); } else if (k % 3 === 1) pickleSlice(c, x, y, 5); else poly(c, [[x - 6, y + 2], [x - 3, y - 6], [x + 5, y - 5], [x + 7, y + 2]], DOG.meat, DOG.ink, 2.2); }
+}
+// The sausage: a little curved, grilled, with a line of mustard. r is the radius the game uses for hits.
+function drawSausage(c, x, y, r, spin) {
+  c.save(); c.translate(x, y); c.rotate(spin); c.scale(r / 10, r / 10); c.lineCap = 'round'; c.lineJoin = 'round';
+  const line = (dy, w, col, from = -10.5) => { c.beginPath(); c.moveTo(from, 3.5 + dy); c.quadraticCurveTo(0, -7 + dy, -from, 3.5 + dy); c.lineWidth = w; c.strokeStyle = col; c.stroke(); }, ink = Math.max(1.5, 26 / r);
+  for (const d of [-1, 1]) disc(c, d * 16.2, 7, 2.2, '#a63d1c', '#3a1206', ink * 0.8);
+  line(0, 10.5 + ink * 2, '#3a1206'); line(0, 10.5, '#a53a19'); line(-0.9, 8, '#d15a33'); line(-3, 2, '#f9b795', -8);
+  for (const [a, b] of [[-8.5, 0.6], [-1.2, -2.6], [6.4, -0.4]]) stroke(c, [[a, b + 3.4], [a + 2.6, b - 2.2]], 'rgba(74,22,6,.75)', 1.9);
+  const m = []; for (let k = 0; k <= 8; k++) { const t = k / 8, q = -9.5 + 19 * t; m.push([q, 3.2 - 10 * 2 * t * (1 - t) - 0.4 + (k % 2 ? 1.9 : -1.9)]); } stroke(c, m, '#7a4a00', 3.6); stroke(c, m, DOG.mustard, 2.2);
+  c.restore();
+}
+const LOOKS = {
+  schnitzel: { colors: SCH, towers: TOWERS, rubble: leftovers, shot: drawEggplant, bits: 'eggplant' },
+  hotdog: { colors: DOG, towers: BUNS, rubble: crumbs, shot: drawSausage, bits: 'sausage' },
+};
 
 /* ============================================================================
    3. GAME
@@ -2023,7 +2071,8 @@ let shake = 0;
 const rand = (a, b) => a + Math.random() * (b - a);
 const partX = (side, i) => MID + BOXES[side][i].x + BOXES[side][i].w / 2, partTop = i => GROUND - PARTS[i].h;
 const dressing = side => game.G ? game.dress[side] : '';
-const BITS = { schnitzel: { ink: '#3f1d07', cols: ['#e6a035', '#f8d588', '#fdf1da'], puff: '#f3dca6' }, eggplant: { ink: '#1b0a29', cols: ['#5f2b86', '#8d4fb8', '#6fae3b'], puff: '#e3d0f2' } };
+const BITS = { schnitzel: { ink: '#3f1d07', cols: ['#e6a035', '#f8d588', '#fdf1da'], puff: '#f3dca6' }, eggplant: { ink: '#1b0a29', cols: ['#5f2b86', '#8d4fb8', '#6fae3b'], puff: '#e3d0f2' },
+  hotdog: { ink: '#43200a', cols: ['#e9b566', '#fff4dc', '#d8392a'], puff: '#f6dfb0' }, sausage: { ink: '#3a1206', cols: ['#c94f2a', '#ffd21f', '#8c2e12'], puff: '#f3cdb4' } };
 function burst(x, y, faction, n, force) {
   const own = BITS[faction], F = own ?? FACTIONS[faction], cols = own?.cols ?? { earth: ['#a67545', '#e0c69b', '#6d4a29'], water: ['#f4fcff', '#78c2dc', '#cdecf5'], fire: ['#ffd25e', '#e27638', '#b63d32'], air: ['#f5f0e1', '#c9b8e8', '#e0b040'] }[faction];
   if (calm.matches) n = Math.ceil(n / 3);
@@ -2077,7 +2126,7 @@ function showChange(e, big) {
   refreshBars();
 }
 function playEvent(e, play) {
-  const { G } = game, x = MID + (e.x ?? 0), y = e.y, el = e.o === undefined ? 'earth' : G.f[e.o], hand = e.o === undefined ? [] : play.hands[e.o], bits = e.o !== undefined && dressing(e.o) ? 'eggplant' : el;
+  const { G } = game, x = MID + (e.x ?? 0), y = e.y, el = e.o === undefined ? 'earth' : G.f[e.o], hand = e.o === undefined ? [] : play.hands[e.o], bits = (e.o !== undefined && LOOKS[dressing(e.o)]?.bits) || el;
   if (e.k === 'hurt') { if (e.why === 'direct') { play.dealt[1 - e.side] += e.amount; floatText('-' + e.amount, play.at?.x ?? partX(e.side, e.part), (play.at?.y ?? partTop(e.part)) - 20, '#fff', 32); return showChange(e, true); } return showChange(e); }
   if (e.k === 'heal') return showChange(e);
   if (e.k === 'toss') { callCard('updraft', x, y - 34); sound.play('airy'); ring(x, y, 46, '#eadfff'); return breeze(x, y, 9, true); }
