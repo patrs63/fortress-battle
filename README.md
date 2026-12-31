@@ -4,6 +4,8 @@ A two-player artillery duel that runs in your browser. Pick an element, aim in s
 
 ### ▶ [Play Fortress Battle](https://patrs63.github.io/fortress-battle/)
 
+https://github.com/user-attachments/assets/0a391c2c-23a4-400c-8ef7-505cdbf771ad
+
 Free to play. No account and nothing to install.
 
 **© 2026 Patrisious Haddad. All rights reserved.** This is not open source software. See [Copyright and license](#copyright-and-license) before you copy or reuse anything.
