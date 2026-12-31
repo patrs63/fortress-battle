@@ -1,6 +1,6 @@
 # Fortress Battle
 
-A two-player artillery duel that runs in your browser. Pick an element, aim in secret, and bring down the other fortress before yours falls.
+An artillery duel for two or four players that runs in your browser. Pick an element, aim in secret, and bring down the other fortress before yours falls.
 
 ### ▶ [Play Fortress Battle](https://patrs63.github.io/fortress-battle/)
 
@@ -14,6 +14,8 @@ Free to play. No account and nothing to install.
 
 - [Ways to play](#ways-to-play)
 - [How a match works](#how-a-match-works)
+- [A gift from the gods?](#a-gift-from-the-gods)
+- [Two against two](#two-against-two)
 - [Ammunition](#ammunition)
 - [Power cards](#power-cards)
 - [Controls](#controls)
@@ -24,7 +26,7 @@ Free to play. No account and nothing to install.
 
 ## Ways to play
 
-- **Play a friend online.** Create a room and send your friend the link or the six-character code. The player who makes the room sets the turn time: 30, 45 or 60 seconds, or no limit.
+- **Play with friends online.** Create a room and send your friends the link or the six-character code. The player who makes the room chooses 1 vs 1 or 2 vs 2 and sets the turn time: 30, 45 or 60 seconds, or no limit.
 - **Play the computer.** Choose Easy, Normal or Hard.
 - **Two players, one screen.** The game covers the screen before you pass it on, so neither player sees the other one aim.
 
@@ -48,6 +50,37 @@ If both fortresses fall in the same round, the higher score wins. If the scores 
 **Far Sight** shows the exact path of your shot while you aim, and which part of the fortress it would hit. Both players have it from round 1, and it is ready again three rounds after you use it. Your opponent's shot can still knock yours off course.
 
 In online matches with a time limit, you don't fire that round if your time runs out. If it runs out while you choose a card, you get the first one.
+
+## A gift from the gods?
+
+In every 1 vs 1 match, three rounds bring a twist that counts for both players and only for that round. You see all three before the first card, and the strip of rounds at the top reminds you when the next one comes.
+
+| Twist | What happens |
+| --- | --- |
+| **Double Volley** | Everyone fires two shots. The second needs another size than the first. |
+| **Low Gravity** | Boulders fly much farther. Use less power. |
+| **Giant Boulders** | Every boulder is twice as big. |
+| **Fog** | No zoom, no look at the other fortress and no Far Sight while you aim. |
+| **Explosive Clashes** | Boulders that meet explode and shower both fortresses with rubble. |
+| **Crosswind** | A steady wind pushes every boulder sideways. It helps one player and works against the other. |
+| **Rubber Ground** | Boulders bounce once off the ground. |
+| **Bounty** | Three badges hang in the sky instead of one. |
+| **Fury** | All impact damage is doubled. |
+
+There are no twists in 2 vs 2.
+
+## Two against two
+
+Two players share one fortress, and each of them has a catapult.
+
+- **The fortress has twice the health:** 2,600. If the two teammates chose different elements, they get a fortress that mixes both. There is one for each of the six pairs.
+- **All four aim in secret and fire together.** Everyone has their own element, their own cards and their own Far Sight.
+- **Fortress cards help the whole team,** because they protect the shared fortress. A team never gets the same fortress card twice.
+- **Teammates' boulders never hit each other in the air.** Rings around the boulders show the team: blue for the left, red for the right.
+- **Empty seats can be filled with bots,** from one to three. If somebody loses connection, a bot plays for them after 20 seconds. They take over again in the next step after they are back.
+- **The player who made the room is the host.** The match pauses while the host is away, and it ends if the host leaves.
+
+Some cards have different numbers in 2 vs 2. The cards in the game always show the numbers of the mode you are playing.
 
 ## Ammunition
 
@@ -167,8 +200,8 @@ While you hold, the power climbs to full and then falls again. A very short tap 
 | --- | --- |
 | Can't reach the servers that introduce players | Check your internet connection, and open the game from the link above. |
 | Still looking | Check the code, and make sure your friend has the game open. |
-| This room already has two players | If you were one of them, wait a few seconds. If not, ask for a new code. |
-| You have different versions of the game | Both of you, refresh the page. |
+| This room is full | If you were one of the players, wait a few seconds. If not, ask for a new code. |
+| You have different versions of the game | Everybody, refresh the page. |
 | The connection keeps failing | Try another network, such as a phone hotspot, or turn off your VPN. |
 
 In an online match you can refresh the page at any time and carry on where you were. If online play still doesn't work, press "Copy details" on the room screen and send the text to [patrs6333@gmail.com](mailto:patrs6333@gmail.com).
@@ -177,13 +210,13 @@ In an online match you can refresh the page at any time and carry on where you w
 
 - The game has no accounts, ads or tracking.
 - Your name and settings are saved only in your own browser. An online match is also kept there until you close the tab.
-- The two players' browsers connect directly to each other where possible, so technically each one can see the other's IP address. Play with people you know.
+- Players' browsers connect directly to each other where possible, so technically each one can see the other's IP address. In 2 vs 2, everybody connects to the player who made the room. Play with people you know.
 - Public relay servers introduce the players to each other. If a direct connection isn't possible, the match goes through those relays, encrypted.
 - GitHub hosts the page and has its own privacy policy.
 
 ## How it is built
 
-The whole game is one HTML file. It has no server of its own, and no image or sound files, because code draws all the graphics and makes all the sounds. Both browsers run the same simulation and exchange only the players' choices, so both always reach the same result.
+The whole game is one HTML file. It has no server of its own, and no image or sound files, because code draws all the graphics and makes all the sounds. All browsers run the same simulation and exchange only the players' choices, so they always reach the same result.
 
 ## Copyright and license
 
