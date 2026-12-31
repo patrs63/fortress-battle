@@ -1356,7 +1356,7 @@ function drawCatapult(c, faction, arm, ammo, siege = false) {
   else box(c, -9, 6, 18, 18, 3, faction === 'water' ? F.light : faction === 'fire' ? F.pale : '#9a8a72', F.ink);   // counterweight
   if (siege) box(c, -11, 22, 22, 15, 3, '#7f7360', F.ink);                 // Relentless Siege: a second one
   poly(c, [[-5, 12], [-3, -ARM_LENGTH + 6], [3, -ARM_LENGTH + 6], [5, 12]], wood, F.ink);
-  if (ammo) drawAmmo(c, faction, 0, -ARM_LENGTH - ammo * 0.5, ammo, 0);
+  if (ammo) drawAmmo(c, faction, 0, -ARM_LENGTH - ammo * 0.5, ammo, LOOKS[dress]?.points ? -Math.PI / 2 : 0);
   c.beginPath(); c.arc(0, -ARM_LENGTH - 1, 10, 0.15, Math.PI - 0.15); c.closePath(); c.fillStyle = F.main; c.fill(); c.strokeStyle = F.ink; c.lineWidth = 3; c.stroke();
   stroke(c, [[-4, -14], [4, -10]], F.pale, 3); stroke(c, [[-4, -20], [4, -16]], F.pale, 3);
   c.restore();
@@ -1372,7 +1372,7 @@ const armTip = arm => { const a = arm * Math.PI / 180; return [-20 + Math.sin(a)
 
 // ---- ammunition and pickups ------------------------------------------------
 function drawAmmo(c, faction, x, y, r, spin) {
-  if (dress) return LOOKS[dress].shot(c, x, y, r, spin);
+  if (dress) return LOOKS[dress].shot(c, x, y, r, spin, faction);
   const F = FACTIONS[faction], lw = Math.max(1.6, Math.min(3, r * 0.24));
   c.save(); c.translate(x, y);
   if (faction === 'earth') {
@@ -1630,7 +1630,7 @@ function drawShot(c, faction, q, x, y, dir, t, cards, k) {
   if (dress) {                                                           // the card still shows, behind the eggplant
     if (q.w === 'l' && has('magma') || q.w === 's' && has('whiteheat')) disc(c, x, y, r * 1.9, 'rgba(255,170,60,.45)', 'rgba(255,225,140,.8)', 1.8 * k);
     if (q.w === 'l' && (has('iceberg') || has('glacier')) || q.w === 'm' && q.child && has('shards')) starburst(c, x, y, r * 1.75, 9, .6, '#cdecf5', F.ink, t * 3);
-    drawAmmo(c, faction, x, y, r, t * 7);
+    drawAmmo(c, faction, x, y, r, LOOKS[dress].points ? dir : t * 7);     // a syringe flies needle first
   } else if (q.w === 's' && has('granite')) greyRock(c, x, y, r * 1.1);
   else if (q.w === 'l' && has('magma')) lavaBall(c, x, y, r);
   else if (q.w === 'l' && (has('iceberg') || has('glacier'))) { c.save(); c.translate(x, y); c.rotate(t * 3); starburst(c, 0, 0, r * 1.2, 6, .82, '#cdecf5', F.ink); starburst(c, -r * .2, -r * .2, r * .6, 6, .8, '#fff', null); c.restore(); }
@@ -1701,11 +1701,11 @@ function drawSentinel(c, x, y, hx, hy, t, torn) {
 
 /* ---- another look --------------------------------------------------------------
    More little secrets, for looks only and only online: whoever goes by a certain name lives in a castle of
-   schnitzel and throws eggplants, or in one of hot dog buns and throws sausages. Element, cards and rules stay
+   schnitzel and throws eggplants, in one of hot dog buns and throws sausages, or in one of burgers and throws syringes. Element, cards and rules stay
    as they are. The names are kept only as numbers.
    `dress` says how the side being drawn right now is dressed. */
 let dress = '';
-const DRESSES = { 3523523984: 'schnitzel', 694696710: 'hotdog' };
+const DRESSES = { [GOD.name]: 'holy', 3523523984: 'schnitzel', 694696710: 'hotdog', 479063117: 'burger' };
 const dressOf = name => typeof name === 'string' ? DRESSES[fingerprint(name.trim().toLowerCase())] ?? '' : '';
 const SCH = { ink: '#3f1d07', crust: '#b9701f', gold: '#e6a035', pale: '#f8d588', dark: '#8a4c12', meat: '#fdf1da', meatShade: '#ecd3ae', fry: '#ffd65c', fryDark: '#e2a42a', ketchup: '#d02f22', mayo: '#fff6df', lemon: '#ffe14a', rind: '#f0b91d', green: '#6fae3b', greenDark: '#467d25' };
 // A breaded cutlet standing on end: bumpy golden crust with crumbs, inside the box 0,0,w,h.
@@ -1752,7 +1752,7 @@ function drawFood(c, hp, max, scale, cards = []) {
     const P = PARTS[i], w = P.w, h = P.h, stage = damageStage(hp[i], max[i]), X = MID - REAR + P.x, Y = GROUND - h, pad = 92, side = 18, rnd = dice(i * 31 + 7, 3), cut = dice(i * 101 + 7, 4);
     if (stage === 4) { c.save(); c.translate(X, GROUND); L.rubble(c, w, dice(i * 13 + 5, 9)); c.restore(); continue; }
     const s = sheet(w + side * 2, h + pad + 6, scale); s.translate(side, pad); L.towers[P.id](s, w, h, rnd); cladding(s, i, w, h, L.colors, rnd, cards);
-    if (stage) { if (stage === 3) { s.globalCompositeOperation = 'source-atop'; s.fillStyle = 'rgba(70,30,5,.2)'; s.fillRect(-side, -pad, w + side * 2, h + pad * 2); s.globalCompositeOperation = 'source-over'; } const spots = [[w + 1, h * 0.34, 11], [-1, h * 0.62, 12], [w - 2, h * 0.74, 13], [2, h * 0.24, 10]]; spots.slice(0, [0, 1, 2, 4][stage]).forEach(([x, y, r]) => bite(s, x, y, r + (stage - 1) * 1.6, cut, L.colors)); }
+    if (stage) { if (stage === 3) { s.globalCompositeOperation = 'source-atop'; s.fillStyle = 'rgba(70,30,5,.2)'; s.fillRect(-side, -pad, w + side * 2, h + pad * 2); s.globalCompositeOperation = 'source-over'; } const spots = [[w + 1, h * 0.34, 11], [-1, h * 0.62, 12], [w - 2, h * 0.74, 13], [2, h * 0.24, 10]]; if (L.cracks) L.cracks(s, w, h, stage, cut); else spots.slice(0, [0, 1, 2, 4][stage]).forEach(([x, y, r]) => bite(s, x, y, r + (stage - 1) * 1.6, cut, L.colors)); }
     c.drawImage(s.canvas, X - side, Y - pad, w + side * 2, h + pad + 6);
   }
 }
@@ -1807,7 +1807,145 @@ function drawSausage(c, x, y, r, spin) {
   const m = []; for (let k = 0; k <= 8; k++) { const t = k / 8, q = -9.5 + 19 * t; m.push([q, 3.2 - 10 * 2 * t * (1 - t) - 0.4 + (k % 2 ? 1.9 : -1.9)]); } stroke(c, m, '#7a4a00', 3.6); stroke(c, m, DOG.mustard, 2.2);
   c.restore();
 }
+// ---- the god: a citadel of light
+const HOLY = { ink: '#5e4110', soft: '#b3924c', gold: '#f2c238', light: '#fff2b0', dark: '#bd8413', shade: '#c3cfe6' };
+const goldFill = (c, x0, x1) => { const g = c.createLinearGradient(x0, 0, x1, 0); [[0, '#b97f10'], [0.25, '#ffd955'], [0.45, '#fff6c4'], [0.7, '#efb92c'], [1, '#a86f0c']].forEach(q => g.addColorStop(...q)); return g; };
+function marble(c, w, h, ink) {
+  const g = c.createLinearGradient(0, 0, w, 0); [[0, '#bccae4'], [0.2, '#f1f5fd'], [0.48, '#ffffff'], [0.78, '#f7f0df'], [1, '#c7bfd2']].forEach(q => g.addColorStop(...q));
+  box(c, 0, 6, w, h - 6, 2, g, ink, 3); for (let x = w * 0.16; x < w * 0.95; x += Math.max(8, w * 0.17)) stroke(c, [[x, 14], [x, h - 4]], 'rgba(130,150,195,.24)', 2); for (let y = 40; y < h - 10; y += 34) stroke(c, [[3, y], [w - 3, y]], 'rgba(130,150,195,.22)', 1.8);
+}
+const trim = (c, w, y, ink, z = 6) => box(c, -3, y, w + 6, z, 2, goldFill(c, -3, w + 3), ink, 2.2);
+// A tall window with light behind it.
+function shine(c, x, y, w, h, ink) {
+  const p = new Path2D(`M${x - w / 2} ${y + h}V${y + w * 0.7}Q${x - w / 2} ${y + w * 0.2} ${x} ${y - w * 0.12}Q${x + w / 2} ${y + w * 0.2} ${x + w / 2} ${y + w * 0.7}V${y + h}Z`), g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#fffdf0'); g.addColorStop(1, '#ffcf45');
+  c.lineJoin = 'round'; c.save(); c.shadowColor = '#ffe27a'; c.shadowBlur = w * 1.6; c.fillStyle = g; c.fill(p); c.restore(); c.strokeStyle = ink; c.lineWidth = 5; c.stroke(p); c.strokeStyle = HOLY.gold; c.lineWidth = 2.2; c.stroke(p); c.fillStyle = g; c.fill(p); stroke(c, [[x, y + w * 0.2], [x, y + h]], 'rgba(150,100,10,.55)', 1.6);
+}
+const spikes = (x, y, r, n, inner, turn = 0) => Array.from({ length: n * 2 }, (_, i) => { const a = i * Math.PI / n + turn, q = i % 2 ? r * inner : r; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; });
+const star = (c, x, y, r, ink) => poly(c, spikes(x, y, r, 8, 0.42), '#fffbe2', ink, Math.max(1.3, r * 0.15));
+function dome(c, x, y, w, h, ink) {
+  const p = new Path2D(`M${x - w / 2} ${y}C${x - w * 0.56} ${y - h * 0.85} ${x - w * 0.2} ${y - h} ${x} ${y - h * 1.12}C${x + w * 0.2} ${y - h} ${x + w * 0.56} ${y - h * 0.85} ${x + w / 2} ${y}Z`); c.fillStyle = goldFill(c, x - w / 2, x + w / 2); c.fill(p); c.save(); c.clip(p);
+  for (const q of [-0.3, 0, 0.3]) { c.beginPath(); c.moveTo(x + q * w, y); c.quadraticCurveTo(x + q * w * 1.05, y - h * 0.6, x, y - h * 1.1); c.strokeStyle = 'rgba(130,80,5,.42)'; c.lineWidth = 2; c.stroke(); } c.restore(); c.strokeStyle = ink; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(p); star(c, x, y - h * 1.12 - w * 0.1, Math.max(6, w * 0.13), ink);
+}
+function spire(c, x, y, w, h, ink) { const p = new Path2D(`M${x - w / 2} ${y}Q${x - w * 0.1} ${y - h * 0.38} ${x} ${y - h}Q${x + w * 0.1} ${y - h * 0.38} ${x + w / 2} ${y}Z`); c.fillStyle = goldFill(c, x - w / 2, x + w / 2); c.fill(p); c.strokeStyle = ink; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(p); star(c, x, y - h - 3, Math.max(6, w * 0.13), ink); }
+function sunburst(c, x, y, r, ink) { starburst(c, x, y, r, 16, 0.76, HOLY.gold, ink); disc(c, x, y, r * 0.66, '#fffbe6', ink, 2.4); starburst(c, x, y, r * 0.52, 8, 0.45, HOLY.gold, HOLY.dark, 0.4); disc(c, x, y, r * 0.16, '#fff', HOLY.dark, 1.6); }
+const puffs = (c, w, h, rnd, z = 10) => { for (let x = -3; x < w + 5; x += z * 1.3) { const q = z * (0.8 + rnd() * 0.7); disc(c, x, h, q + 1.2, 'rgba(170,185,220,.35)'); disc(c, x, h - 1, q, '#fff'); } };
+const portal = (c, x, y, w, h, ink) => { shine(c, x, y, w, h, ink); for (const d of [-1, 1]) disc(c, x + d * w * 0.14, y + h * 0.62, 1.9, HOLY.dark); };
+const TEMPLE = {
+  rear(c, w, h, r) { const k = HOLY.ink; dome(c, w / 2, 9, w - 2, 24, k); marble(c, w, h, k); trim(c, w, 4, k, 8); shine(c, w / 2, 34, 13, 34, k); trim(c, w, 80, k); shine(c, w / 2, 94, 11, 22, k); puffs(c, w, h, r); },
+  hall(c, w, h, r) { const k = HOLY.ink; dome(c, w / 2, 9, w - 2, 32, k); marble(c, w, h, k); trim(c, w, 4, k, 8); for (const y of [36, 104]) shine(c, w / 2, y, 16, 46, k); trim(c, w, 91, k); trim(c, w, 160, k); shine(c, w / 2, 173, 10, 16, k); puffs(c, w, h, r); },
+  keep(c, w, h, r) { const k = HOLY.ink; dome(c, w / 2, 9, w - 4, 44, k); marble(c, w, h, k); trim(c, w, 4, k, 9); sunburst(c, w / 2, 58, 29, k); trim(c, w, 94, k); for (const x of [w * 0.27, w * 0.73]) shine(c, x, 112, 15, 58, k); trim(c, w, 182, k); portal(c, w / 2, 202, 30, 70, k); puffs(c, w, h, r); },
+  inner(c, w, h, r) { const k = HOLY.ink; dome(c, w / 2, 9, w - 2, 34, k); marble(c, w, h, k); trim(c, w, 4, k, 8); for (const y of [38, 112]) shine(c, w / 2, y, 16, 50, k); trim(c, w, 97, k); trim(c, w, 172, k); shine(c, w / 2, 186, 11, 22, k); puffs(c, w, h, r); },
+  outer(c, w, h, r) { const k = HOLY.ink; spire(c, w / 2, 9, w - 2, 44, k); marble(c, w, h, k); trim(c, w, 4, k, 8); shine(c, w / 2, 38, 14, 40, k); trim(c, w, 90, k); shine(c, w / 2, 106, 12, 34, k); puffs(c, w, h, r); },
+  gate(c, w, h, r) { const k = HOLY.ink; dome(c, w / 2, 9, w - 2, 20, k); marble(c, w, h, k); trim(c, w, 4, k, 8); portal(c, w / 2, 42, 20, 52, k); puffs(c, w, h, r); },
+};
+function lightCracks(s, w, h, stage, cut) {                                  // light leaks out where the marble breaks
+  s.globalCompositeOperation = 'source-atop';
+  for (let k = 0; k < stage * 2; k++) { let x = cut() * w, y = h * (0.12 + cut() * 0.75); const pts = [[x, y]]; for (let q = 0; q < 4; q++) pts.push([x += (cut() - 0.5) * 20, y += 7 + cut() * 9]); stroke(s, pts, HOLY.ink, 5); stroke(s, pts, '#ffd84a', 2.4); }
+  if (stage > 1) for (let k = 0; k < stage; k++) { const x = k % 2 ? w : 0, y = h * (0.2 + 0.25 * k), z = 8 + cut() * 8, q = [[x - z, y], [x - z * 0.3, y - z], [x + z * 0.6, y - z * 0.7], [x + z, y + z * 0.4], [x, y + z]]; poly(s, q, null, HOLY.ink, 7); s.globalCompositeOperation = 'destination-out'; poly(s, q, '#000'); s.globalCompositeOperation = 'source-atop'; }
+  if (stage === 3) { s.fillStyle = 'rgba(70,70,100,.26)'; s.fillRect(-20, -100, w + 40, h + 200); } s.globalCompositeOperation = 'source-over';
+}
+function ruins(c, w, rnd) { poly(c, [[-3, 0], ...Array.from({ length: 7 }, (_, k) => [w * k / 6, -6 - rnd() * 13 * Math.sin(Math.PI * (k + 0.5) / 7)]), [w + 3, 0]], '#dfe5f2', HOLY.ink); for (let k = 0; k < w / 9; k++) { const x = rnd() * w, y = -3 - rnd() * 9; poly(c, [[x - 6, y + 2], [x - 4, y - 6], [x + 4, y - 6], [x + 7, y + 1]], k % 3 ? '#fff' : HOLY.gold, HOLY.ink, 2.2); } }
+
+/* The giant part: the same six towers, twice as wide and twice as high, behind the real ones. Nothing can hit it. */
+const GRAND = { x: -38, w: 600, top: 300, h: 1010 };                          // where its picture sits, in left-side coordinates
+function drawGrand(c, stage) {
+  const k = HOLY.soft, T = { rear: ['spire', 96, 2, 2], hall: ['dome', 62, 3, 2], keep: ['dome', 104, 0, 0], inner: ['dome', 66, 3, 2], outer: ['spire', 112, 2, 2], gate: ['spire', 74, 1, 1] };
+  for (const i of PART_ORDER) {
+    const P = PARTS[i], w = P.w * 2, h = P.h * 2, [roof, rh, rows, cols] = T[P.id], rnd = dice(i * 17 + 3, 6); c.save(); c.translate(P.x * 2, 560 - h);
+    if (roof === 'dome') dome(c, w / 2, 12, w - 6, rh, k); else spire(c, w / 2, 12, w - 4, rh, k); marble(c, w, h, k); trim(c, w, 4, k, 12);
+    if (P.id === 'keep') { sunburst(c, w / 2, 104, 56, k); trim(c, w, 178, k, 9); for (const y of [204, 356]) for (const x of [0.2, 0.5, 0.8]) shine(c, w * x, y, 25, 112, k); trim(c, w, 334, k, 9); trim(c, w, 486, k, 9); }
+    else for (let r = 0; r < rows; r++) { const H = (h - 40) / rows, y = 30 + r * H; for (let q = 0; q < cols; q++) shine(c, w * (cols > 1 ? 0.28 + q * 0.44 : 0.5), y + 8, cols > 1 ? 19 : 28, H - 42, k); trim(c, w, y + H - 16, k, 8); }
+    if (stage) lightCracks(c, w, h, stage, rnd); c.restore();
+  }
+  c.globalCompositeOperation = 'source-atop'; const g = c.createLinearGradient(0, -160, 0, 560); g.addColorStop(0, 'rgba(255,252,236,.05)'); g.addColorStop(0.5, 'rgba(255,251,234,.2)'); g.addColorStop(1, 'rgba(255,253,244,.62)'); c.fillStyle = g; c.fillRect(-60, -320, 760, 900); c.globalCompositeOperation = 'source-over';      // hazy, so the real towers stand out
+}
+// One wing of light, hinged at 0,0 and spreading to the right.
+function drawWing(c) {
+  for (const [n, len, wide, from, to, col] of [[10, 345, 27, -1.28, 0.1, '#e9effc'], [9, 240, 25, -1.3, 0.06, '#f7f8fd'], [8, 145, 22, -1.34, 0, '#ffffff']]) for (let k = n - 1; k >= 0; k--) {
+    const a = from + (to - from) * k / (n - 1), l = len * (1 - 0.42 * Math.pow(k / (n - 1), 1.3)); c.save(); c.rotate(a);
+    c.beginPath(); c.moveTo(0, -7); c.bezierCurveTo(l * 0.35, -wide * 0.9, l * 0.86, -wide * 1.05, l, -2); c.bezierCurveTo(l * 0.98, wide * 0.75, l * 0.4, wide * 0.95, 0, 9); c.closePath(); c.fillStyle = col; c.fill(); c.strokeStyle = 'rgba(178,146,76,.8)'; c.lineWidth = 2.2; c.lineJoin = 'round'; c.stroke();
+    stroke(c, [[l * 0.3, 0], [l * 0.9, -1]], 'rgba(178,146,76,.35)', 1.5); c.restore();
+  }
+}
+/* Everything behind and around the real towers: a beam from the sky, slow rays, wings, the giant citadel, its halo and clouds.
+   pic holds the two ready-made pictures, light is 1 for a healthy castle and 0 for a fallen one. */
+function drawGlory(c, pic, light, t) {
+  const x = GRAND.x + 264, top = GROUND - 560, still = matchMedia('(prefers-reduced-motion: reduce)').matches, s = still ? 1 : t;
+  if (light > 0) {
+    const beam = c.createLinearGradient(0, -900, 0, GROUND); beam.addColorStop(0, 'rgba(255,248,210,0)'); beam.addColorStop(0.45, `rgba(255,246,200,${0.34 * light})`); beam.addColorStop(1, `rgba(255,240,170,${0.42 * light})`); poly(c, [[x - 110, -900], [x + 110, -900], [x + 300, GROUND], [x - 300, GROUND]], beam);
+    const ray = c.createRadialGradient(x, top + 40, 60, x, top + 40, 760); ray.addColorStop(0, `rgba(255,243,180,${0.42 * light})`); ray.addColorStop(1, 'rgba(255,240,170,0)');
+    for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9 + s * 0.05, d = k % 2 ? 0.05 : 0.09; if (Math.sin(a) < 0.42) poly(c, [[x, top + 40], [x + Math.cos(a - d) * 780, top + 40 + Math.sin(a - d) * 780], [x + Math.cos(a + d) * 780, top + 40 + Math.sin(a + d) * 780]], ray); }
+    for (const d of [1, -1]) { c.save(); c.translate(x + d * 40, top + 210); c.scale(d, 1); c.rotate(-0.02 + Math.sin(s * 1.1) * 0.035); c.globalAlpha = 0.35 + 0.6 * light; c.drawImage(pic.wing, -20, -350, 380, 400); c.restore(); }
+  }
+  const ring = (from, to) => { c.beginPath(); c.ellipse(x, top - 26 + Math.sin(s * 1.6) * 4, 128, 27, 0, from, to); c.lineCap = 'butt'; c.strokeStyle = HOLY.dark; c.lineWidth = 15; c.stroke(); c.strokeStyle = '#ffd94f'; c.lineWidth = 10; c.stroke(); c.strokeStyle = '#fffbe0'; c.lineWidth = 3.6; c.stroke(); };
+  if (light > 0) { c.save(); c.globalAlpha = light; ring(Math.PI, Math.PI * 2); c.restore(); }
+  c.save(); c.globalAlpha = light > 0 ? 1 : 0.4; c.drawImage(pic.grand, GRAND.x - 30, GROUND - 560 - GRAND.top, GRAND.w + 60, GRAND.top + 580); c.restore();
+  if (light > 0) { c.save(); c.globalAlpha = light; ring(0, Math.PI); c.restore(); }
+  for (let k = 0; k < 24; k++) disc(c, GRAND.x + 6 + k * 25.5 + Math.sin(s * 0.5 + k) * 6, GROUND - 6 - (k % 3) * 7, 19 + (k * 7 % 11), `rgba(255,255,255,${0.62 + 0.1 * (k % 3)})`);
+  if (light > 0) for (let k = 0; k < 16; k++) { const q = (s * 0.09 + k * 0.137) % 1, sx = GRAND.x + 20 + (k * 97 % 560), z = Math.sin(q * Math.PI) * 9 * light; if (z > 1) starburst(c, sx + Math.sin(s + k) * 10, GROUND - 60 - q * 600, z, 4, 0.22, 'rgba(255,253,226,.95)', null, 0); }
+}
+// The shot: a winged ball of light with a halo. It does not tumble; `spin` turns its rays and beats its wings.
+function drawHolyOrb(c, x, y, r, spin) {
+  c.save(); c.translate(x, y); c.scale(r / 10, r / 10); const beat = Math.sin(spin * 1.6) * 0.32, ink = Math.max(0.9, 15 / r);
+  const g = c.createRadialGradient(0, 0, 4, 0, 0, 23); g.addColorStop(0, 'rgba(255,238,150,.95)'); g.addColorStop(1, 'rgba(255,228,120,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 23, 0, 7); c.fill();
+  for (const d of [-1, 1]) { c.save(); c.scale(d, 1); c.translate(5, -1.5); c.rotate(-0.22 + beat); for (const [a, l] of [[0.5, 11], [0.12, 15], [-0.28, 18], [-0.7, 18.5]]) { c.save(); c.rotate(a); c.beginPath(); c.moveTo(0, -2.6); c.bezierCurveTo(l * 0.4, -5, l * 0.9, -4.6, l, -0.4); c.bezierCurveTo(l * 0.95, 3.2, l * 0.4, 4, 0, 2.8); c.closePath(); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#a97c1e'; c.lineWidth = ink; c.lineJoin = 'round'; c.stroke(); c.restore(); } c.restore(); }
+  poly(c, spikes(0, 0, 13.2, 12, 0.68, spin * 0.35), '#ffdc58');
+  const b = c.createRadialGradient(-3, -3.5, 1, 0, 0, 9.5); b.addColorStop(0, '#ffffff'); b.addColorStop(0.55, '#fff9d8'); b.addColorStop(1, '#ffd04a'); disc(c, 0, 0, 8.8, b, '#a8740f', ink * 1.2);
+  c.beginPath(); c.ellipse(0, -14.5, 7.4, 2.2, 0, 0, 7); c.strokeStyle = '#a8740f'; c.lineWidth = 2 + ink * 1.4; c.stroke(); c.strokeStyle = '#ffe36a'; c.lineWidth = 2; c.stroke(); c.restore();
+}
+// ---- burgers, from a doctor
+const BUR = { ink: '#3b1d08', meat: '#fdeac4', meatShade: '#dcb67e', bun: '#e59c3d', patty: '#6f3718', cheese: '#ffc62f', tomato: '#df3c2b', lettuce: '#7fc544' };
+const bunFill = (c, w) => { const g = c.createLinearGradient(0, 0, w, 0); [[0, '#b8691a'], [0.2, '#e7a044'], [0.45, '#f8cb80'], [0.75, '#e0943a'], [1, '#a95d14']].forEach(q => g.addColorStop(...q)); return g; };
+const LAYERS = {                                                       // each fills the strip from y to y + t
+  heel(c, y, t, w) { const p = new Path2D(); p.roundRect(0, y, w, t, [2, 2, 9, 9]); c.fillStyle = bunFill(c, w); c.fill(p); c.strokeStyle = BUR.ink; c.lineWidth = 3; c.stroke(p); stroke(c, [[5, y + 4], [w - 5, y + 4]], '#fde3b0', 3); },
+  bun(c, y, t, w) { box(c, 0, y, w, t, 9, bunFill(c, w), BUR.ink); stroke(c, [[7, y + 5], [w * 0.62, y + 5]], 'rgba(255,240,205,.85)', 2.6); },
+  patty(c, y, t, w, rnd) { box(c, -2, y, w + 4, t, 6, BUR.patty, BUR.ink); for (let k = 0; k < w / 4; k++) disc(c, rnd() * w, y + 3 + rnd() * (t - 6), 0.9 + rnd() * 1.6, k % 2 ? '#94532a' : '#4b2009'); stroke(c, [[4, y + 4], [w * 0.5, y + 4]], 'rgba(214,138,84,.7)', 2); },
+  cheese(c, y, t, w, rnd) { const pts = [[-4, y], [w + 4, y], [w + 4, y + t * 0.6]]; const n = Math.max(2, Math.round(w / 18)), q = (w + 8) / n; for (let k = 0; k < n; k++) { const x = w + 4 - k * q; pts.push([x - q * 0.5, y + t + 5 + rnd() * 7], [x - q, y + t * 0.6]); } poly(c, pts, BUR.cheese, BUR.ink, 2.8); stroke(c, [[0, y + 3], [w * 0.7, y + 3]], '#fff0a6', 2); },
+  tomato(c, y, t, w) { const n = w > 60 ? 3 : 2, q = w / n; for (let k = 0; k < n; k++) { box(c, k * q + 0.5, y, q - 1, t, 4, BUR.tomato, BUR.ink, 2.6); stroke(c, [[k * q + 5, y + t * 0.42], [k * q + q - 5, y + t * 0.42]], '#ff9c86', 2); } },
+  lettuce(c, y, t, w, rnd) { const pts = [[-5, y + 1], [w + 5, y + 1]]; for (let x = w + 5, k = 0; x > -6; x -= 5.5, k++) pts.push([x, y + t + (k % 2 ? -1 : 4) + rnd() * 2]); poly(c, pts, BUR.lettuce, '#2c5610', 2.6); stroke(c, [[0, y + 4], [w, y + 4]], '#c4eb8e', 2); },
+};
+const KINDS = { P: ['patty', 17], C: ['cheese', 9], T: ['tomato', 9], L: ['lettuce', 9], B: ['bun', 30] };
+const glassPane = (c, x, y, w, h) => { const p = new Path2D(`M${x - w / 2} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w / 2} ${y + w / 2}V${y + h}Z`); c.lineJoin = 'round'; c.strokeStyle = BUR.ink; c.lineWidth = 5.500; c.stroke(p); c.strokeStyle = '#ffe7b8'; c.lineWidth = 2; c.stroke(p); c.fillStyle = '#5a2a0b'; c.fill(p); c.fillStyle = '#ffd25e'; c.fillRect(x - w / 2 + 0.500, y + h * 0.42, w - 1, h * 0.58); stroke(c, [[x, y + 1], [x, y + h]], BUR.ink, 1.500); };
+// One tower: a tall burger on a wooden board. `recipe` lists what goes on it, from the bottom up.
+function burger(c, w, h, rnd, recipe, rise) {
+  const items = [...recipe].map(k => KINDS[k]), room = h - 9 - 24 - 22, f = room / items.reduce((n, i) => n + i[1], 0), buns = []; let y = h - 9 - 24;
+  box(c, -5, h - 10, w + 10, 12, 3, '#b98146', BUR.ink, 2.8); stroke(c, [[0, h - 6], [w, h - 6]], 'rgba(90,48,14,.5)', 1.6); LAYERS.heel(c, y, 24, w);
+  for (const [name, t] of items) { y -= t * f; LAYERS[name](c, y, t * f, w, rnd); if (name === 'bun') buns.push([y, t * f]); }
+  const top = 25, k = (-rise - top / 4) / 0.75, p = new Path2D(`M-2 ${top}C-3 ${k} ${w + 3} ${k} ${w + 2} ${top}Q${w / 2} ${top + 5} -2 ${top}Z`); c.fillStyle = bunFill(c, w); c.fill(p); c.save(); c.clip(p); c.beginPath(); c.ellipse(w * 0.36, 2, w * 0.24, 9, -0.35, 0, 7); c.fillStyle = 'rgba(255,238,196,.55)'; c.fill();
+  for (let q = 0; q < w / 4.2; q++) { const a = 5 + rnd() * (w - 10), b = -rise + 6 + Math.pow(Math.abs(a / w - 0.5) * 2, 2) * (rise + 8) + rnd() * 11; c.save(); c.translate(a, b); c.rotate(rnd() * 3); c.beginPath(); c.ellipse(0, 0, 3, 1.7, 0, 0, 7); c.fillStyle = '#fff6da'; c.fill(); c.strokeStyle = 'rgba(110,62,14,.8)'; c.lineWidth = 1.1; c.stroke(); c.restore(); } c.restore();
+  c.strokeStyle = BUR.ink; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(p); return buns;
+}
+const lit = (c, w, buns, n, z) => { for (const [y, t] of buns) for (let k = 0; k < n; k++) glassPane(c, w * (k + 1) / (n + 1), y + 6, z, t - 10); };
+const heart = (c, x, y, r, fill) => { c.beginPath(); c.moveTo(x, y + r); c.bezierCurveTo(x - r * 1.7, y - r * 0.1, x - r * 0.9, y - r * 1.25, x, y - r * 0.35); c.bezierCurveTo(x + r * 0.9, y - r * 1.25, x + r * 1.7, y - r * 0.1, x, y + r); c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = BUR.ink; c.lineWidth = 2; c.lineJoin = 'round'; c.stroke(); };
+function stethoscope(c, w) {                                             // hangs around the main tower
+  const tube = (col, z) => { c.lineCap = 'round'; c.strokeStyle = col; c.lineWidth = z; for (const d of [0, 1]) { c.beginPath(); c.moveTo(d ? w - 5 : 5, 24); c.bezierCurveTo(d ? w + 3 : -3, 64, d ? w * 0.6 : w * 0.4, 66, w / 2, 88); c.stroke(); } c.beginPath(); c.moveTo(w / 2, 88); c.lineTo(w / 2, 104); c.stroke(); };
+  tube(BUR.ink, 8); tube('#3b82c4', 4.4); tube('rgba(255,255,255,.5)', 1.2); disc(c, w / 2, 114, 13, '#cfd9e3', BUR.ink); disc(c, w / 2, 114, 8.500, '#f5f9fc', '#8797a6', 1.8); heart(c, w / 2, 114.500, 4.6, '#e23b3b');
+}
+const BURGERS = {
+  rear(c, w, h, r) { burger(c, w, h, r, 'PCTLPCL', 12); glassPane(c, w / 2, h - 68, 9, 22); },
+  hall(c, w, h, r) { pick(c, w / 2, -10, 26, false); lit(c, w, burger(c, w, h, r, 'PCTLBPCTLPC', 16), 2, 9); glassPane(c, w / 2, h - 34, 9, 18); },
+  keep(c, w, h, r) {
+    const x = w / 2; stroke(c, [[x, -14], [x, -66]], BUR.ink, 5); stroke(c, [[x, -14], [x, -66]], '#e8c98d', 2); poly(c, [[x, -66], [x + 38, -61], [x + 31, -52], [x + 38, -42], [x, -38]], '#fff', BUR.ink, 2.4); heart(c, x + 15, -52, 6.500, '#e23b3b');
+    lit(c, w, burger(c, w, h, r, 'PCTLBPCTLBPCTLPC', 24), 3, 9); stethoscope(c, w); glassPane(c, x, h - 60, 26, 48);
+  },
+  inner(c, w, h, r) { pick(c, w / 2, -10, 26, false); lit(c, w, burger(c, w, h, r, 'PCTLBPCTLPCL', 16), 2, 9); glassPane(c, w / 2, h - 34, 9, 18); },
+  outer(c, w, h, r) { lit(c, w, burger(c, w, h, r, 'PCTLBPCL', 12), 2, 8); },
+  gate(c, w, h, r) { burger(c, w, h, r, 'PCTL', 10); glassPane(c, w / 2, h - 50, 17, 38); },
+};
+function scraps(c, w, rnd) { poly(c, [[-3, 0], ...Array.from({ length: 7 }, (_, k) => [w * k / 6, -6 - rnd() * 13 * Math.sin(Math.PI * (k + 0.5) / 7)]), [w + 3, 0]], BUR.patty, BUR.ink); for (let k = 0; k < w / 9; k++) { const x = rnd() * w, y = -3 - rnd() * 9; if (k % 4 === 0) disc(c, x, y, 5.500, BUR.tomato, BUR.ink, 2.2); else if (k % 4 === 1) leaf(c, x, y + 4, 7, rnd() - 0.5); else poly(c, [[x - 6, y + 2], [x - 3, y - 6], [x + 5, y - 5], [x + 7, y + 2]], k % 4 === 2 ? BUR.bun : BUR.cheese, BUR.ink, 2.2); } }
+// The syringe points along `turn`, needle first. What is in it depends on the element.
+const DOSE = { earth: '#7ed04a', water: '#3cc0f5', fire: '#ff5b3a', air: '#b48bff' };
+function drawSyringe(c, x, y, r, turn, faction) {
+  c.save(); c.translate(x, y); c.rotate(turn); c.scale(r / 10, r / 10 * (Math.cos(turn) < 0 ? -1 : 1)); const k = Math.max(1, 16 / r), ink = '#1d2b3a', col = DOSE[faction] ?? DOSE.water;
+  poly(c, [[9, -1.5], [24.5, 0], [9, 1.5]], '#e3ebf2', ink, k * 0.95); disc(c, 26.6, 2.2, 1.35, col); disc(c, 29, 5, 0.95, col);        // a sharp needle and two drops
+  box(c, -17, -1.700, 12, 3.400, 1, '#dfe8ef', ink, k); box(c, -19.500, -5, 3, 10, 1.500, '#f4f8fb', ink, k);                                    // plunger
+  box(c, 6.500, -2.500, 4, 5, 1, '#f4f8fb', ink, k); box(c, -9, -5.200, 16.500, 10.400, 2.500, '#f0faff', ink, k * 1.25); box(c, -3, -3.900, 9.300, 7.800, 1.500, col); stroke(c, [[-1.500, 2.200], [5, 2.200]], 'rgba(0,0,0,.16)', 2.600);
+  box(c, -5.600, -4.200, 2.800, 8.400, 1, '#3a4a5a'); box(c, -10.600, -8, 2.700, 16, 1.200, '#f4f8fb', ink, k);                              // stopper and finger rest
+  for (const q of [-1, 1.300, 3.600]) stroke(c, [[q, -4.600], [q, -2.200]], ink, 0.900); stroke(c, [[-6.500, -3.300], [5.500, -3.300]], 'rgba(255,255,255,.85)', 1.300); disc(c, 3.200, 0.600, 0.900, 'rgba(255,255,255,.9)'); c.restore();
+}
 const LOOKS = {
+  burger: { colors: BUR, towers: BURGERS, rubble: scraps, shot: drawSyringe, bits: 'syringe', points: true },
+  holy: { colors: HOLY, towers: TEMPLE, cracks: lightCracks, rubble: ruins, shot: drawHolyOrb, bits: 'light', big: 2 },
   schnitzel: { colors: SCH, towers: TOWERS, rubble: leftovers, shot: drawEggplant, bits: 'eggplant' },
   hotdog: { colors: DOG, towers: BUNS, rubble: crumbs, shot: drawSausage, bits: 'sausage' },
 };
@@ -2072,7 +2210,9 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const partX = (side, i) => MID + BOXES[side][i].x + BOXES[side][i].w / 2, partTop = i => GROUND - PARTS[i].h;
 const dressing = side => game.G ? game.dress[side] : '';
 const BITS = { schnitzel: { ink: '#3f1d07', cols: ['#e6a035', '#f8d588', '#fdf1da'], puff: '#f3dca6' }, eggplant: { ink: '#1b0a29', cols: ['#5f2b86', '#8d4fb8', '#6fae3b'], puff: '#e3d0f2' },
-  hotdog: { ink: '#43200a', cols: ['#e9b566', '#fff4dc', '#d8392a'], puff: '#f6dfb0' }, sausage: { ink: '#3a1206', cols: ['#c94f2a', '#ffd21f', '#8c2e12'], puff: '#f3cdb4' } };
+  hotdog: { ink: '#43200a', cols: ['#e9b566', '#fff4dc', '#d8392a'], puff: '#f6dfb0' }, sausage: { ink: '#3a1206', cols: ['#c94f2a', '#ffd21f', '#8c2e12'], puff: '#f3cdb4' },
+  holy: { ink: '#5e4110', cols: ['#ffffff', '#dfe5f2', '#f2c238'], puff: '#ffffff' }, light: { ink: '#8a6420', cols: ['#ffffff', '#ffe98a', '#f2c238'], puff: '#fff8dc' },
+  burger: { ink: '#3b1d08', cols: ['#e59c3d', '#6f3718', '#7fc544'], puff: '#f3d3a0' }, syringe: { ink: '#1d2b3a', cols: ['#f0faff', '#bfe3f2', '#ff6a6a'], puff: '#e9f7fd' } };
 function burst(x, y, faction, n, force) {
   const own = BITS[faction], F = own ?? FACTIONS[faction], cols = own?.cols ?? { earth: ['#a67545', '#e0c69b', '#6d4a29'], water: ['#f4fcff', '#78c2dc', '#cdecf5'], fire: ['#ffd25e', '#e27638', '#b63d32'], air: ['#f5f0e1', '#c9b8e8', '#e0b040'] }[faction];
   if (calm.matches) n = Math.ceil(n / 3);
@@ -2155,7 +2295,7 @@ function playEvent(e, play) {
   else if (e.k === 'wall') { callCard('bulwark', x, y - 90); sound.play('down'); shake = Math.max(shake, 8); for (let i = 0; i < 3; i++) burst(MID + WALLS[e.side].x + 14, GROUND - 20 - i * 40, 'earth', 9, 260); play.wall = e.side; }
   else if (e.k === 'roll') { callCard('rolling', x, y - 34); fx.push({ kind: 'roll', dress: dressing(e.o), el, x, y, vx: Math.sign(e.to + MID - x) * 1500, vy: 0, g: 0, r: e.r, age: 0, life: Math.abs(e.to + MID - x) / 1500 }); }
   else if (e.k === 'ground') { sound.play('thud'); burst(x, GROUND - 4, bits, e.w === 'l' ? 14 : 7, e.w === 'l' ? 260 : 180); shake = Math.max(shake, e.w === 'l' ? 6 : 2); }
-  else if (e.k === 'hit') { play.at = { x, y }; sound.play('hit', el); burst(x, y, bits, e.w === 'l' ? 24 : 12, e.w === 'l' ? 380 : 270); shake = Math.max(shake, e.w === 'l' ? 10 : 4); if (e.w === 'l' && hand.includes('blast')) { callCard('blast', x, y - 50); ring(x, y, 130, '#ffb14a', 0.6); } if (e.w === 's' && hand.includes('drill')) callCard('drill', x, y - 50); }
+  else if (e.k === 'hit') { play.at = { x, y }; if (bits === 'light') { ring(x, y, 150, '#ffe98a', 0.7); ring(x, y, 90, '#ffffff', 0.5); } sound.play('hit', el); burst(x, y, bits, e.w === 'l' ? 24 : 12, e.w === 'l' ? 380 : 270); shake = Math.max(shake, e.w === 'l' ? 10 : 4); if (e.w === 'l' && hand.includes('blast')) { callCard('blast', x, y - 50); ring(x, y, 130, '#ffb14a', 0.6); } if (e.w === 's' && hand.includes('drill')) callCard('drill', x, y - 50); }
 }
 
 // ---- drawing -----------------------------------------------------------------
@@ -2170,11 +2310,23 @@ function fortSprite(side, faction, hp, S) {
   }
   return f.canvas;
 }
+// The two big pictures of the god's citadel are drawn once per state of health and kept.
+const grand = [{ key: '' }, { key: '' }], sizeOf = () => LOOKS[dress]?.big ?? 1;       // how much bigger this side's shots look
+function glory(side, share) {
+  const g = grand[side], stage = share > 0.66 ? 0 : share > 0.4 ? 1 : share > 0.15 ? 2 : 3, q = Math.min(2, camera.art), key = stage + '@' + q;
+  if (g.key !== key) {
+    const a = sheet(GRAND.w + 60, GRAND.top + 580, q), b = sheet(380, 400, q);
+    a.translate(30, GRAND.top); drawGrand(a, stage); b.translate(20, 350); drawWing(b);
+    Object.assign(g, { key, grand: a.canvas, wing: b.canvas });
+  }
+  return g;
+}
 function drawSide(side, faction, hp, S, t, arm, ammo) {
   ctx.save();
   if (side) { ctx.translate(WORLD_W, 0); ctx.scale(-1, 1); }
   const kx = MID - REAR + 132;                                             // middle of the keep
   dress = dressing(side);
+  if (dress === 'holy') { const share = hp.reduce((a, b) => a + b, 0) / S.max[side].reduce((a, b) => a + b, 0); drawGlory(ctx, glory(side, share), share > 0 ? 0.45 + 0.55 * share : 0, t); }
   if (hp[2] > 0 && !dress) {
     if (faction === 'fire') drawFlame(ctx, kx, 289, 40, t);
     else if (faction === 'air') { /* its banners are drawn below */ }
@@ -2183,7 +2335,7 @@ function drawSide(side, faction, hp, S, t, arm, ammo) {
   ctx.drawImage(fortSprite(side, faction, hp, S), 40, 262, 380, 380);
   if (faction === 'air' && !dress) drawBanners(ctx, hp, t);
   if (S?.hand[side].includes('bulwark')) drawWall(ctx, S.wall[side] && game.play?.wall !== side);
-  ctx.save(); ctx.translate(MID - LAUNCH_X, GROUND); drawCatapult(ctx, faction, arm, ammo, !!S?.hand[side].includes('relentless')); ctx.restore();
+  ctx.save(); ctx.translate(MID - LAUNCH_X, GROUND); drawCatapult(ctx, faction, arm, ammo * sizeOf(), !!S?.hand[side].includes('relentless')); ctx.restore();
   dress = '';
   if (S) drawWards(ctx, S, side, hp, t, Math.max(0, 1 - (performance.now() - frost[side]) / 600, 1 - (performance.now() - rung[side]) / 1400));
   ctx.restore();
@@ -2216,7 +2368,7 @@ function drawFx(dt) {
     if (p.kind === 'zap') { ctx.globalAlpha = Math.random() < 0.18 ? 0.35 : q < 0.5 ? 1 : (1 - q) * 2; zigzag(ctx, p.pts, p.w * k); }
     else if (p.kind === 'puff') { ctx.globalAlpha *= 0.65; disc(ctx, p.x, p.y, p.r * (0.6 + q), p.col); }
     else if (p.kind === 'ring') { ctx.globalAlpha = 1 - q; disc(ctx, p.x, p.y, p.r * (0.3 + q), null, p.col, (6 * (1 - q) + 1) * k); }
-    else if (p.kind === 'roll') { ctx.globalAlpha = 1; dress = p.dress; drawAmmo(ctx, p.el, p.x, p.y, p.r * k, p.age * 30 * Math.sign(p.vx)); dress = ''; }
+    else if (p.kind === 'roll') { ctx.globalAlpha = 1; dress = p.dress; drawAmmo(ctx, p.el, p.x, p.y, p.r * k * sizeOf(), p.age * 30 * Math.sign(p.vx)); dress = ''; }
     else if (p.kind === 'text') {
       const size = p.size * Math.max(1, 0.72 / camera.scale);
       ctx.font = `800 ${size}px "Trebuchet MS", "Segoe UI", sans-serif`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
@@ -2239,10 +2391,10 @@ function drawShots(play, time, t, dt) {
     const n = q.pts.length / 2, f = Math.min(n - 1, (time - q.t0) * 60), i = Math.min(n - 1, Math.floor(f)), j = Math.min(n - 1, i + 1), z = f - i;
     const x = MID + q.pts[i * 2] + (q.pts[j * 2] - q.pts[i * 2]) * z, y = q.pts[i * 2 + 1] + (q.pts[j * 2 + 1] - q.pts[i * 2 + 1]) * z;
     const a = Math.min(i, Math.max(0, n - 2)), dir = Math.atan2(q.pts[a * 2 + 3] - q.pts[a * 2 + 1] || 0, q.pts[a * 2 + 2] - q.pts[a * 2] || SIDE_DIR[q.o]), el = q.ember ? 'fire' : G.f[q.back ? 1 - q.o : q.o];
-    if (!q.frozen && Math.random() < dt * 45) fx.push({ kind: el === 'fire' ? 'spark' : 'puff', x: x + rand(-3, 3), y: y + rand(-3, 3), vx: 0, vy: rand(-12, 12), g: 0, r: q.r * k * rand(0.5, 0.9), col: FACTIONS[el].trail, age: 0, life: 0.5 });
+    if (!q.frozen && Math.random() < dt * 45) { const gold = dress === 'holy'; fx.push({ kind: gold || el === 'fire' ? 'spark' : 'puff', x: x + rand(-3, 3) * sizeOf(), y: y + rand(-3, 3) * sizeOf(), vx: 0, vy: rand(-12, 12), g: 0, r: q.r * k * rand(0.5, 0.9) * sizeOf(), col: gold ? ['#fff6c8', '#ffe06a', '#ffffff'][Math.floor(rand(0, 3))] : FACTIONS[el].trail, age: 0, life: gold ? 0.9 : 0.5 }); }
     if (y < camera.y + 14 * k) {
       const top = camera.y + 12 * k; poly(ctx, [[x, top], [x - 11 * k, top + 17 * k], [x + 11 * k, top + 17 * k]], '#fff3d6', INK, 3 * k); drawAmmo(ctx, el, x, top + 32 * k, Math.min(12, q.r) * k, t * 7);
-    } else drawShot(ctx, el, q, x, y, dir, t, play.hands[q.o], k);
+    } else drawShot(ctx, el, q, x, y, dir, t, play.hands[q.o], k * sizeOf());
     dress = '';
     seen[q.o].push(x);
   }
@@ -2825,7 +2977,8 @@ function seatInfo(side) {
   return { name: net.peer.name, faction: net.peer.faction, tag: !net.linked ? 'Away' : ready ? 'Ready' : 'Choosing', ready };
 }
 function drawSeat(el, side, faction) {
-  const dpr = Math.min(2, devicePixelRatio || 1), w = el.canvas.clientWidth, h = el.canvas.clientHeight, own = game.mode === 'online' ? dressOf(seatInfo(side)?.name) : '', key = [faction, own, w, h].join();
+  const dpr = Math.min(2, devicePixelRatio || 1), w = el.canvas.clientWidth, h = el.canvas.clientHeight, look = game.mode === 'online' ? dressOf(seatInfo(side)?.name) : '', own = look === 'holy' ? '' : look,      // the god only shows himself in battle
+     key = [faction, own, w, h].join();
   if (!w || el.key === key) return;
   el.key = key; el.canvas.width = w * dpr; el.canvas.height = h * dpr;
   const c = el.canvas.getContext('2d'), s = Math.min(h / 415, w / 430) * dpr, vw = w * dpr / s, vh = h * dpr / s, L = faction ? FACTIONS[faction] : MEADOW;
@@ -2913,7 +3066,7 @@ function drawWeaponIcon(el, faction, cards) {
   el.key = key;
   const c = el.canvas.getContext('2d'), W = WEAPONS[el.w]; c.clearRect(0, 0, 104, 88);
   dress = own;
-  for (const [x, y, r] of { s: [[52, 46, 17]], m: [[33, 57, 14], [71, 57, 14], [52, 29, 14]], l: [[52, 45, 28]] }[el.w]) drawShot(c, faction, { w: el.w, child: el.w === 'm', own: true, r, clash: r, hard: false }, x, y, -0.6, own ? 0.08 : 0.35, cards.filter(id => !['freeze', 'updraft', 'headwind'].includes(id)), 1);
+  for (const [x, y, r] of { s: [[52, 46, 17]], m: [[33, 57, 14], [71, 57, 14], [52, 29, 14]], l: [[52, 45, 28]] }[el.w]) drawShot(c, faction, { w: el.w, child: el.w === 'm', own: true, r: own === 'holy' ? r * 0.6 : r, clash: r, hard: false }, x, y, -0.6, own ? 0.08 : 0.35, cards.filter(id => !['freeze', 'updraft', 'headwind'].includes(id)), 1);
   dress = '';
 }
 function refreshBars() {
