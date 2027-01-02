@@ -55,22 +55,20 @@ In online matches with a time limit, you don't fire that round if your time runs
 
 ## Battlefields
 
-Every 1 vs 1 match is played on one of six battlefields. Five of them change every round. You see where things are while you aim. The player who makes the room can pick a battlefield or leave it to chance.
+Every match is played on one of six battlefields. Five of them change every round. You see where things are while you aim. The player who makes the room can pick a battlefield or leave it to chance.
 
 | Battlefield | What happens there |
 | --- | --- |
 | **Quiet Valley** | Nothing moves. It is all up to you. |
 | **Drifting Rock** | A floating rock stops every boulder that touches it. |
-| **Moving Bridge** | A stone bridge stops every boulder. Shoot over it, or under it. |
+| **Twin Portals** | Two gates hang in the sky. A boulder that enters one leaves the other, just as fast. |
 | **Volcano** | It may erupt while the boulders fly and throws lava at both sides. Nobody knows when, and Far Sight does not show it. |
 | **Frozen Lake** | Boulders slide on across the ice, or vanish in one of two holes. |
 | **Geyser Field** | Two jets of steam throw boulders upward. |
 
-Matches of 2 vs 2 are always played in the Quiet Valley.
-
 ## A gift from the gods?
 
-In every 1 vs 1 match, three rounds bring a twist that counts for both players and only for that round. You see all three before the first card, and the strip of rounds at the top reminds you when the next one comes.
+In every match, three rounds bring a twist that counts for everyone and only for that round. You see all three before the first card, and the strip of rounds at the top reminds you when the next one comes.
 
 | Twist | What happens |
 | --- | --- |
@@ -79,16 +77,14 @@ In every 1 vs 1 match, three rounds bring a twist that counts for both players a
 | **Giant Boulders** | Every boulder is twice as big. |
 | **Fog** | No zoom, no look at the other fortress and no Far Sight while you aim. |
 | **Explosive Clashes** | Boulders that meet explode and shower both fortresses with rubble. |
-| **Crosswind** | A steady wind pushes every boulder sideways. It helps one player and works against the other. |
+| **Crosswind** | A steady wind pushes every boulder sideways. It helps one side and works against the other. |
 | **Rubber Ground** | Boulders bounce once off the ground. |
 | **Bounty** | Three badges hang in the sky instead of one. |
 | **Fury** | All impact damage is doubled. |
 
-There are no twists in 2 vs 2.
-
 ## Curses
 
-In round 4 of a 1 vs 1 match, right after the card draft, each player puts a curse on the other. You choose one of two in secret. It lasts for three rounds, and the badge beside a player's name shows it.
+In round 4, right after the card draft, each player puts a curse on the other. You choose one of two in secret. It lasts for three rounds, and the badge beside a player's name shows it.
 
 | Curse | What it does to the cursed player |
 | --- | --- |
@@ -105,7 +101,7 @@ In round 4 of a 1 vs 1 match, right after the card draft, each player puts a cur
 | **Marked** | Their strongest part takes double damage. |
 | **Blindfold** | No zoom, no look at the other fortress and no Far Sight while they aim. |
 
-There are no curses in 2 vs 2.
+In 2 vs 2, a curse lands on both players of the other team. All four players cast one, so each team carries two. Small Fry and Glass Boulders last only two rounds there.
 
 ## Two against two
 
@@ -118,7 +114,7 @@ Two players share one fortress, and each of them has a catapult.
 - **Empty seats can be filled with bots,** from one to three. If somebody loses connection, a bot plays for them after 20 seconds. They take over again in the next step after they are back.
 - **The player who made the room is the host.** The match pauses while the host is away, and it ends if the host leaves.
 
-Some cards have different numbers in 2 vs 2. The cards in the game always show the numbers of the mode you are playing.
+Some cards and curses have different numbers in 2 vs 2. The game always shows you the ones for the mode you are playing.
 
 ## Ammunition
 
