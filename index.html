@@ -207,6 +207,22 @@ button.card:hover { transform: translateY(-5px); } button.card:active { transfor
 @media (max-height: 345px) and (orientation: landscape) { #track { top: calc(100% + 33px); } #twist { top: calc(100% + 62px); } #draft { padding-top: 112px !important; } #draft.all { padding-top: 78px !important; } }
 @media (max-height: 420px) { #hud:has(~ #draft:not([hidden])) #twist { display: none; } #gift h2 { font-size: 25px; } #herald { top: 39%; } #herald canvas { display: none; } #herald b { font-size: 30px; } #herald small, #herald p { font-size: 14px; } }
 
+/* ---- battlefields and curses ---- */
+#field[hidden] { display: none; } #room footer select { max-width: 216px; }
+.pip.ground { background: #4f7f5c; margin-right: 5px; } .pip.ground canvas { width: 25px; height: 25px; }
+.gift.land { background: #e6efd6; } .gift.land .when { background: #4f7f5c; } .gift.land .when small { font-size: 12px; } .gift.land > canvas { background: #a9cfe2; }
+#draft.dark { background: radial-gradient(circle at 50% 42%, rgba(104, 52, 160, .55), rgba(16, 6, 28, .9) 70%); } #draft.dark h2 { color: #e6ccff; text-shadow: 0 3px 0 #1a0d26, 0 0 22px rgba(190, 120, 255, .8); } #draft.dark .deal figcaption { color: #ecdcff; }
+.card.curse { background: #2b1740; color: #f0e4ff; border-color: #12081c; box-shadow: 0 0 0 2.500px #a86be0, 0 6px 0 rgba(18, 8, 28, .6); } .card.curse .art { background: radial-gradient(circle at 50% 42%, #7a46b4, #35184f 72%); display: grid; place-items: center; } .card.curse .art canvas { width: 104px; height: 104px; } .card.curse .what b { color: #ffdff6; } .card.curse .what p { color: #e6d6fa; } .card.curse .what small { display: block; margin-top: 4px; font-weight: 800; color: #ffc27a; }
+button.card.curse:hover:not(:disabled) { box-shadow: 0 0 0 3px #d9a6ff, 0 0 26px rgba(200, 130, 255, .8); } .card.curse.picked { box-shadow: 0 0 0 4px #ffd75e, 0 0 26px rgba(255, 210, 90, .7); }
+.card.curse.row { display: flex; width: 310px; } .card.curse.row .art { width: 84px; flex: 0 0 84px; } .card.curse.row .art canvas { width: 62px; height: 62px; }
+.hex { display: inline-flex; align-items: center; gap: 2px; padding: 0 5px 0 2px; height: 27px; border: 2px solid #12081c; border-radius: 8px; background: #3a1f57; color: #ffd9a8; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 1.500px #a86be0; text-shadow: none; } .hex[hidden] { display: none; } .hex canvas { width: 21px; height: 21px; } .hex:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 1000px), (max-height: 560px) { .hex { height: 22px; font-size: 13px; padding: 0 4px 0 1px; } .hex canvas { width: 17px; height: 17px; } .card.curse .art canvas { width: 70px; height: 70px; } .pip.ground canvas { width: 20px; height: 20px; } #room footer select { max-width: 172px; font-size: 14px; } .gift.land .when small { font-size: 10.500px; } }
+@media (max-height: 420px) { #room h1 { display: none; } #room header { flex-wrap: nowrap; } #room header .pick { margin-right: auto; } #room .board { padding: 9px 12px; gap: 7px; } #room .ticket { font-size: 19px; padding: 2px 10px; } #room .seat:not(.team) canvas { height: clamp(70px, 27vh, 120px); } #room .seat:not(.team) .who { min-height: 0; padding: 3px 10px; font-size: 16px; } #room .seat:not(.team) .elements { padding: 5px; } #room .seat:not(.team) .elements button { min-height: 36px; padding: 2px 4px; font-size: 14px; } #room footer { gap: 8px; } #room footer p { font-size: 13px; line-height: 1.15; } #room footer select { max-width: 166px; font-size: 13px; } }
+@media (max-height: 420px) { #giftRows { gap: 5px; } #gift { gap: 6px; padding: 6px; } .gift { padding: 3px 12px 3px 0; } .gift .when { margin: -3px 0; } .gift > canvas { width: 36px; height: 36px; } .gift .what b { font-size: 15.500px; } .gift .what p { font-size: 13px; line-height: 1.15; } #gift h2 { font-size: 22px; } }
+
+/* ---- the result of a 1 vs 1 match on an upright phone ---- */
+@media (max-width: 560px) and (orientation: portrait) { #pairTable { table-layout: fixed; font-size: 14px; } #pairTable th, #pairTable td { padding: 5px 4px; } #pairTable thead th:first-child { width: 31%; } #pairTable tbody th { padding-left: 8px; } #pairTable .hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 76px; margin: 0 auto; } #pairTable .chip { width: 34px; height: 34px; } #pairTable .chip canvas { width: 100%; height: 100%; } }
+
 /* ---- two against two ---- */
 #modes button:disabled { opacity: 1; cursor: default; } #modes button:disabled:not([aria-checked="true"]) { opacity: .45; }
 #room.four .board { width: min(960px, 96vw); }
@@ -344,7 +360,7 @@ dialog .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; just
     <div class="warn" id="roomWarn" role="alert" hidden><span></span><button class="btn small" id="details">Copy details</button></div>
     <div class="seats" id="pair"><section class="seat" id="seat0"></section><section class="seat" id="seat1"></section></div>
     <div class="seats" id="teams" hidden><section class="seat team" id="side0"></section><section class="seat team" id="side1"></section></div>
-    <footer><button class="btn small" id="roomBack">Leave</button><p id="roomNote" role="status"></p><span id="timeBox"><select id="time" aria-label="Time for each turn" title="The player who made the room sets this"><option value="30">30 s per turn</option><option value="45">45 s per turn</option><option value="60">60 s per turn</option><option value="0">No time limit</option></select></span><button class="btn go" id="ready">Ready</button></footer>
+    <footer><button class="btn small" id="roomBack">Leave</button><p id="roomNote" role="status"></p><select id="field" aria-label="Battlefield" title="The player who made the room sets this"></select><span id="timeBox"><select id="time" aria-label="Time for each turn" title="The player who made the room sets this"><option value="30">30 s per turn</option><option value="45">45 s per turn</option><option value="60">60 s per turn</option><option value="0">No time limit</option></select></span><button class="btn go" id="ready">Ready</button></footer>
   </div>
 </main>
 
@@ -404,6 +420,8 @@ dialog .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; just
     <li>Before rounds 1, 4, 7 and 10 you choose one of two power cards. Point at a card, or tap it, to read what it does.</li>
     <li>Far Sight shows where your shot will land while you aim. Press <kbd>E</kbd> or the button with the eye. You can use it again three rounds later.</li>
     <li>Sometimes a badge floats in the middle. Gold gives your shot 35% more damage, green repairs 60. The first boulder to touch it gets it.</li>
+    <li>Every one against one match is played on one of six battlefields. Five of them change each round: a floating rock, a bridge, a volcano, a frozen lake or jets of steam. You see where things are while you aim, but nobody knows when the volcano erupts.</li>
+    <li>After the draft of round 4, each player puts a curse on the other. It lasts for three rounds. The badge beside a name shows it.</li>
     <li>In one against one, three rounds bring a twist, such as low gravity or two shots each. You see all three before the first card, and on the strip of rounds at the top. Point at an icon there, or tap it, to read what it does.</li>
     <li>If both fortresses fall together, the higher score wins. Hits in a row multiply your score, up to four times.</li>
     <li>Keys: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> choose, arrows aim, <kbd>Space</kbd> fire, <kbd>Esc</kbd> cancel, <kbd>E</kbd> Far Sight, <kbd>Z</kbd> zoom, <kbd>L</kbd> look, <kbd>M</kbd> sound.</li>
@@ -512,6 +530,19 @@ const TWISTS = {
 };
 const TWIST_IDS = Object.keys(TWISTS), TW = id => TWISTS[id].n;
 
+/* ---- battlefields --------------------------------------------------------------
+   Every one-against-one match is played on one of these. Five of them have a feature that moves or acts anew every round.
+   x is measured from the middle of the valley. To re-balance one, change its number here and nowhere else. */
+const FIELDS = {
+  valley:  { name: 'Quiet Valley',  n: {},                                                            text: 'Nothing moves here. It is all up to you.' },
+  rock:    { name: 'Drifting Rock', n: { r: 46, x: 250, top: 150, bottom: 430, clear: 160, low: 450 }, text: 'A floating rock stops every boulder. It moves to a new place each round.' },      // clear: this far from a badge, otherwise it hangs at `low`
+  bridge:  { name: 'Moving Bridge', n: { w: 360, h: 26, xs: [-150, 0, 150], ys: [330, 400, 470] },     text: 'A stone bridge stops every boulder. It shifts each round.' },
+  volcano: { name: 'Volcano',       n: { y: 560, calm: 0.3, once: 0.45, from: 30, to: 240, angle: [400, 750], speed: [700, 1150], r: 14, tough: 2, dmg: 70 }, text: 'It may erupt while the boulders fly, and throws lava at both sides.' },      // angles in tenths of a degree, times in ticks
+  ice:     { name: 'Frozen Lake',   n: { hole: 160, near: 200, far: 700, keep: 0.6, brake: 250 },      text: 'Boulders slide on the ice, or vanish in one of two holes. The holes move each round.' },
+  geyser:  { name: 'Geyser Field',  n: { w: 60, near: 150, far: 600, kick: 220 },                      text: 'Two jets of steam throw boulders upward. They move each round.' },
+};
+const FIELD_IDS = Object.keys(FIELDS), FD = id => FIELDS[id].n;
+
 /* ---- the 48 power cards ------------------------------------------------------
    cat: s, m, l = changes your small, medium or large shots; f = changes your fortress.
    n holds the card's numbers. To re-balance a card, change its number here and nowhere else. */
@@ -571,6 +602,26 @@ Object.assign(CARDS, {
   gust:       { el: 'air', cat: 'f', name: 'Lucky Gust',         n: { chance: 0.5, cut: 0.25 }, text: n => `Every enemy direct hit on your fortress has a ${pct(n.chance)} chance to deal ${pct(n.cut)} less.` },
   kite:       { el: 'air', cat: 'f', name: 'Sentinel Kite',      n: { tough: 2, clash: 27 },   text: () => 'A kite guards your front wall. It stops small and medium boulders until it tears, and rises again every round.' },
 });
+/* ---- curses --------------------------------------------------------------------
+   Once per one-against-one match each player puts one of these on the other, right after the draft of round 4. It lasts for
+   three rounds. n holds the numbers, text is what the players read; `you` is the cursed player. */
+const CURSE = { round: 4, lasts: 3 };
+const CURSES = {
+  brittle:   { name: 'Brittle Boulders', n: { keep: 0.65 },               text: n => `Everything you fire deals ${pct(1 - n.keep)} less damage.` },
+  cracked:   { name: 'Cracked Walls',    n: { more: 1.35 },               text: n => `Your fortress takes ${pct(n.more - 1)} more damage from everything.` },
+  rot:       { name: 'Rot',              n: { loss: 45 },                 text: n => `At the start of each round your strongest part loses ${n.loss}.` },
+  butter:    { name: 'Butterfingers',    n: { chance: 0.2, speed: 0.6 },  text: n => `Each of your shots has a ${pct(n.chance)} chance to slip and leave at ${pct(n.speed)} of its launch speed.` },
+  rust:      { name: 'Rust',             n: {},                           text: () => 'You may not fire a size you used in either of your last two shots.' },
+  smallfry:  { name: 'Small Fry',        n: {},                           text: () => 'You may not fire large boulders.' },
+  glass:     { name: 'Glass Boulders',   n: {},                           text: () => 'Your boulders lose every clash. Cards that make them unbreakable do not count.' },
+  backfire:  { name: 'Backfire',         n: { share: 0.35 },              text: n => `${pct(n.share)} of the damage your shots deal on impact also hits your own strongest part.` },
+  silence:   { name: 'Silence',          n: {},                           text: () => 'Your small, medium and large cards do nothing. Your fortress cards still work.' },
+  leech:     { name: 'Leech',            n: { share: 0.5 },               text: n => `The enemy fortress heals by ${n.share === 0.5 ? 'half' : pct(n.share)} of the damage its shots deal to yours on impact.` },
+  marked:    { name: 'Marked',           n: { more: 2 },                  text: n => `Your strongest part at the moment of the curse takes ${n.more === 2 ? 'double' : n.more + ' times the'} damage from everything.` },
+  blindfold: { name: 'Blindfold',        n: {},                           text: () => 'While you aim you have no zoom, no Look and no Far Sight.' },
+};
+const CURSE_IDS = Object.keys(CURSES), CU = id => CURSES[id].n, curseText = id => CURSES[id].text(CURSES[id].n);
+
 const KITE = { x: REAR - 250, y: GROUND - 300 };      // where a Sentinel Kite flies, measured from the middle
 const CARD_IDS = Object.keys(CARDS);
 /* Two against two: with four boulders in the air and twice the health, some cards need other numbers. Only what differs is
@@ -622,6 +673,20 @@ function drawEvents(seed) {
   if (wind) wind.param = roll() < 0.5 ? -1 : 1;                           // -1 blows to the left, 1 to the right
   return list;
 }
+// The battlefield of a match, and what it does in the current round. Both follow from the seed.
+const drawField = seed => FIELD_IDS[Math.floor(dice(seed, 7500000)() * FIELD_IDS.length)];
+function placeField(S) {
+  const roll = dice(S.seed, 8000000 + S.round), from = (lo, hi) => lo + Math.floor(roll() * (hi - lo + 1)), n = FD(S.field);
+  if (S.field === 'rock') { const x = from(-n.x, n.x), y = from(n.top, n.bottom), close = pickupsOf(S).some(b => x * x + (y - b.y) * (y - b.y) <= n.clear * n.clear); return { x, y: close ? n.low : y }; }
+  if (S.field === 'bridge') return { x: n.xs[from(0, n.xs.length - 1)], y: n.ys[from(0, n.ys.length - 1)] };
+  if (S.field === 'ice' || S.field === 'geyser') return { d: from(n.near, n.far) };      // one on each side, as far from the middle
+  if (S.field === 'volcano') {                                            // [tick, angle, speed] of each eruption
+    const q = roll(), count = q < n.calm ? 0 : q < n.calm + n.once ? 1 : 2;
+    return { erupt: Array.from({ length: count }, () => [from(n.from, n.to), from(...n.angle), from(...n.speed)]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]) };
+  }
+  return null;
+}
+
 // The twist of the current round, or null. Two against two has none.
 const twistOf = S => S.events?.find(e => e.round === S.round) ?? null;
 const isTwist = (S, id) => twistOf(S)?.twist === id;
@@ -642,9 +707,10 @@ const might = (S, seat) => S.god[seat] ? GOD.damage : 1;
 const holy = (S, side) => crew(S, side).some(p => S.god[p]);              // is one of them on this side?
 const wrath = (S, side) => holy(S, side) ? GOD.damage : 1;
 
-function newState(seed, elements, drafts = DRAFT_ROUNDS, god = elements.map(() => 0), events = true) {
+// `events`, `field` and `curses` can be switched off for tests. `field` names a battlefield, or 'random'.
+function newState(seed, elements, drafts = DRAFT_ROUNDS, god = elements.map(() => 0), events = true, field = 'random', curses = true) {
   const each = fn => [fn(0), fn(1)], every = fn => elements.map(() => fn()), team = elements.length === 4, S = {        // each: per side, every: per seat
-    seed, el: [...elements], drafts, round: 1, phase: 'draft',            // 'draft', 'aim' or 'over'
+    seed, el: [...elements], drafts, round: 1, phase: 'draft',            // 'draft', 'curse', 'aim' or 'over'
     god: [...god], hp: [], max: [], hand: every(() => []), last: every(() => null), farSightReadyRound: every(() => 1), largeRun: every(() => 0),           // largeRun: large shots fired in a row
     burn: each(() => PARTS.map(() => BURNS.map(() => 0))),                 // rounds left, per part and burn card
     chill: every(() => 0), chillNext: every(() => 0), ice: [0, 0], wall: [0, 0], phoenix: [0, 0],   // phoenix: 1 waiting, 2 used
@@ -654,21 +720,28 @@ function newState(seed, elements, drafts = DRAFT_ROUNDS, god = elements.map(() =
   };
   for (const side of [0, 1]) { S.hp[side] = PARTS.map(p => p.hp * (team ? TEAMS.fortressHp : 1) * (holy(S, side) ? GOD.health : 1)); S.max[side] = [...S.hp[side]]; }
   if (events && !team) S.events = drawEvents(seed);
+  if (field && !team) { S.field = field === 'random' ? drawField(seed) : field; S.spot = null; }      // spot: where its feature is this round
+  if (curses && !team) { S.curse = [null, null]; S.prev = [null, null]; }      // curse: { id, part } on each player; prev: the size before the last one
   if (!drafts.includes(1)) startRound(S, []);
   return S;
 }
 const total = (S, side) => S.hp[side].reduce((a, b) => a + b, 0);
 const holds = (S, seat, id) => S.hand[seat].includes(id);                 // a card changes its holder's own boulders ...
 const guards = (S, side, id) => crew(S, side).some(p => holds(S, p, id)); // ... but a fortress card works for the whole side
+const cursed = (S, seat, id) => S.curse?.[seat]?.id === id;
+const works = (S, seat, id) => holds(S, seat, id) && !(CARDS[id].cat !== 'f' && cursed(S, seat, 'silence'));      // Silence: boulder cards do nothing
+// Cracked Walls and Marked: how much harder a part is hit, before Stone Skin.
+const frail = (S, side, i) => cursed(S, side, 'cracked') ? CU('cracked').more : cursed(S, side, 'marked') && S.curse[side].part === i ? CU('marked').more : 1;
 const isDraft = S => S.drafts.includes(S.round) && S.hand[0].length < HAND_SIZE;
 // Your living part with the most health; -1 if nothing stands.
 const strongest = (S, side) => S.hp[side].reduce((b, h, i) => h > 0 && (b < 0 || h > S.hp[side][b]) ? i : b, -1);
 
-/* Every loss of health goes through here: Stone Skin, the cap at what is left, and Phoenix.
+/* Every loss of health goes through here: curses on the walls, Stone Skin, the cap at what is left, and Phoenix.
    Returns the health really lost. */
 function hurt(S, side, i, raw, out, why) {
   const N = id => numbersOf(id, isFour(S));
   if (S.hp[side][i] <= 0) return 0;
+  raw *= frail(S, side, i);
   const amount = Math.min(S.hp[side][i], Math.round(guards(S, side, 'stoneskin') && !holy(S, 1 - side) ? raw * (1 - N('stoneskin').cut) : raw));
   if (amount <= 0) return 0;
   S.hp[side][i] -= amount;
@@ -703,7 +776,8 @@ function judge(S) {
   S.phase = 'over'; S.pickup = null; delete S.bounty;
 }
 
-// What happens before anyone aims: fires burn, whirlwinds move, kites rise, springs heal, shields re-form, a badge may appear.
+// What happens before anyone aims: fires burn, whirlwinds move, curses rot, kites rise, springs heal, shields re-form, a badge
+// may appear, and the battlefield changes.
 function startRound(S, out) {
   const N = id => numbersOf(id, isFour(S));
   for (const side of [0, 1]) PARTS.forEach((_, i) => BURNS.forEach((id, k) => {
@@ -716,6 +790,7 @@ function startRound(S, out) {
     out.push({ k: 'whirl', side, part, to: S.twister[side][0] });
     hurt(S, side, part, N('whirlwind').dmg * wrath(S, 1 - side), out, 'whirlwind');
   }
+  for (const side of [0, 1]) if (cursed(S, side, 'rot')) { const i = strongest(S, side); if (i >= 0) hurt(S, side, i, CU('rot').loss, out, 'rot'); }
   for (const side of [0, 1]) S.kite[side] = guards(S, side, 'kite') ? N('kite').tough : 0;
   for (const side of [0, 1]) {
     if (guards(S, side, 'spring')) heal(S, side, N('spring').heal, out, 'spring');
@@ -729,8 +804,9 @@ function startRound(S, out) {
   judge(S);
   if (S.over) return;
   const roll = stream(S.seed, S.round, 0);
-  if (isTwist(S, 'bounty')) { S.pickup = null; S.bounty = TW('bounty').heights.map(y => ({ kind: roll() < 0.5 ? 'power' : 'repair', y })); return; }
-  S.pickup = roll() < PICKUP_CHANCE ? { kind: roll() < 0.5 ? 'power' : 'repair', y: PICKUP_HEIGHTS[Math.floor(roll() * PICKUP_HEIGHTS.length)] } : null;
+  if (isTwist(S, 'bounty')) { S.pickup = null; S.bounty = TW('bounty').heights.map(y => ({ kind: roll() < 0.5 ? 'power' : 'repair', y })); }
+  else S.pickup = roll() < PICKUP_CHANCE ? { kind: roll() < 0.5 ? 'power' : 'repair', y: PICKUP_HEIGHTS[Math.floor(roll() * PICKUP_HEIGHTS.length)] } : null;
+  if (S.field) S.spot = placeField(S);
 }
 
 // ---- draft --------------------------------------------------------------------
@@ -752,20 +828,37 @@ function giveCard(S, seat, id) {
   if (id === 'kite' && S.phase === 'aim') S.kite[side] = N(id).tough;
 }
 
+// ---- the curse, once per match --------------------------------------------------
+// Two different curses this player may put on the opponent. Silence is left out if it would silence nothing.
+function curseOffers(S, seat) {
+  const foe = 1 - seat, ids = CURSE_IDS.filter(id => id !== 'silence' || S.hand[foe].some(c => CARDS[c].cat !== 'f')), roll = dice(S.seed, 9000000 + S.round * 8 + seat);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(roll() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  return ids.slice(0, 2);
+}
+const curseLeft = S => S.curse ? Math.max(0, CURSE.round + CURSE.lasts - S.round) : 0;      // rounds it still lasts, this one included
+// Butterfingers: does this player's first or (nth = 1) second shot of the round slip?
+const slips = (S, seat, nth = 0) => { if (!cursed(S, seat, 'butter')) return false; const roll = dice(S.seed, 10000000 + S.round * 8 + seat); if (nth) roll(); return roll() < CU('butter').chance; };
+
 // Nobody fires the same size twice in a row, except as Relentless Siege allows. Everything that needs to
 // know asks here: the checks on inputs, the buttons, the default choice and the computer player.
 // `first` is the size already locked in when a Double Volley asks for a second shot.
-const mayFire = (S, seat, w, first = null) => (first ?? S.last[seat]) !== w || (w === 'l' && holds(S, seat, 'relentless') && (first ? S.largeRun[seat] + 1 : S.largeRun[seat]) < numbersOf('relentless', isFour(S)).run);
+// Two curses come before all that: Small Fry forbids large ones, and Rust locks the sizes of the last two shots.
+function mayFire(S, seat, w, first = null) {
+  if (w === 'l' && cursed(S, seat, 'smallfry')) return false;
+  if (cursed(S, seat, 'rust')) return first ? w !== first : w !== S.last[seat] && w !== S.prev[seat];
+  return (first ?? S.last[seat]) !== w || (w === 'l' && works(S, seat, 'relentless') && (first ? S.largeRun[seat] + 1 : S.largeRun[seat]) < numbersOf('relentless', isFour(S)).run);
+}
 
 const sightReady = (S, seat) => S.round >= S.farSightReadyRound[seat];
 
-/* An input is ['p', card] in a draft, and [weapon, angle, power] or ['-'] (time ran out) when aiming. In a Double Volley
+/* An input is ['p', card] in a draft, ['c', curse] when cursing, and [weapon, angle, power] or ['-'] (time ran out) when aiming. In a Double Volley
    it may hold two shots in a row: [weapon, angle, power, weapon, angle, power].
    A 1 at the end of a shot or a pass says that Far Sight was turned on. */
-const shotsOf = m => m[0] === '-' || m[0] === 'p' ? [] : m.length >= 6 ? [m.slice(0, 3), m.slice(3, 6)] : [m.slice(0, 3)];
+const shotsOf = m => '-pc'.includes(m[0]) ? [] : m.length >= 6 ? [m.slice(0, 3), m.slice(3, 6)] : [m.slice(0, 3)];
 function isLegal(S, seat, m) {
   if (S.over || !Array.isArray(m)) return false;
   if (S.phase === 'draft') return m.length === 2 && m[0] === 'p' && offersFor(S, seat).includes(m[1]);
+  if (S.phase === 'curse') return m.length === 2 && m[0] === 'c' && curseOffers(S, seat).includes(m[1]);
   const size = m[0] === '-' ? 1 : isTwist(S, 'volley') && m.length >= 6 ? 6 : 3;
   if (m.length !== size && !(m.length === size + 1 && m[size] === 1 && sightReady(S, seat))) return false;
   const good = ([w, a, p], first) => Object.hasOwn(WEAPONS, w) && mayFire(S, seat, w, first) && Number.isInteger(a) && a >= ANGLE_MIN && a <= ANGLE_MAX && Number.isInteger(p) && p >= 0 && p <= 1000;
@@ -775,11 +868,15 @@ const usedSight = m => m[0] === '-' ? m[1] === 1 : (m.length === 4 || m.length =
 
 // Plays one step from everyone's inputs, one per seat. The state passed in is not changed.
 function playStep(before, inputs, opt) {
-  if (before.phase !== 'draft') return playRound(before, inputs, opt);
-  const S = structuredClone(before), start = [];
-  inputs.forEach((m, seat) => giveCard(S, seat, m[1]));
+  if (before.phase === 'aim') return playRound(before, inputs, opt);
+  const S = structuredClone(before), start = [], picks = inputs.map(m => m[1]);
+  if (before.phase === 'curse') picks.forEach((id, seat) => { S.curse[1 - seat] = { id, part: id === 'marked' ? strongest(S, 1 - seat) : -1 }; });      // everyone curses the opponent
+  else {
+    picks.forEach((id, seat) => giveCard(S, seat, id));
+    if (S.curse && S.round === CURSE.round) { S.phase = 'curse'; return { state: S, picks, start }; }
+  }
   startRound(S, start);
-  return { state: S, picks: inputs.map(m => m[1]), start };
+  return { state: S, picks, start, cursing: before.phase === 'curse' };
 }
 
 // ---- one round: all shots in the air together --------------------------------
@@ -789,7 +886,7 @@ const gapToBox = (x, y, b) => {
 };
 // The numbers of one boulder. `own` is false once it has lost its cards.
 function boulder(S, seat, w, child, own) {
-  const N = id => numbersOf(id, isFour(S)), W = WEAPONS[w], has = id => own && holds(S, seat, id);
+  const N = id => numbersOf(id, isFour(S)), W = WEAPONS[w], has = id => own && works(S, seat, id);
   let base = W.dmg, mul = 1, add = 0;
   const b = { r: child ? W.childR : W.r, splash: W.splash, share: SPLASH_SHARE, tough: child ? W.childTough : W.tough, hard: false };
   b.clash = b.r;
@@ -815,6 +912,7 @@ function boulder(S, seat, w, child, own) {
     if (has('blast')) { b.splash = N('blast').splash; b.share = N('blast').share; }
     if (has('rod')) b.clash = N('rod').clash;
   }
+  if (cursed(S, seat, 'glass')) { b.tough = 0; b.hard = false; }
   b.dmg = Math.round(base * mul) + add;                                // multipliers first, then flat bonuses
   if (own && S.chime[seat]) b.dmg = Math.round(b.dmg * (1 + N('chimes').boost));   // Wind Chimes comes last
   if (S.god[seat]) { b.dmg *= GOD.damage; b.hard = true; }
@@ -826,16 +924,16 @@ function boulder(S, seat, w, child, own) {
 // Launch speeds of a shot: this round's error for that size and player, and the cold, are part of it.
 // The random part of the speed error of a player's first or (nth = 1) second shot this round.
 const luckOf = (S, seat, nth = 0) => { const roll = errorRoll(S, seat); if (nth) roll(); return roll() * 2 - 1; };
-function muzzle(S, seat, m, luck = luckOf(S, seat)) {
+function muzzle(S, seat, m, luck = luckOf(S, seat), nth = 0) {
   let err = WEAPONS[m[0]].err;
   if (S.chill[seat]) err += numbersOf('numbing', isFour(S)).err;
-  const speed = (SPEED_MIN + SPEED_PER_POWER * m[2]) * (1 + err * luck);
+  const speed = (SPEED_MIN + SPEED_PER_POWER * m[2]) * (1 + err * luck) * (slips(S, seat, nth) ? CU('butter').speed : 1);
   return f => [milli(SIDE_DIR[sideOf(S, seat)] * speed * f * cosDeg(m[1] / 10)), milli(-speed * f * sinDeg(m[1] / 10))];
 }
 
 /* opt.record: also return what the screen needs (paths and timed events).
    opt.luck: one number from -1 to 1 per seat replaces the random speed errors, opt.flip swaps the two sides' other draws (both for tests).
-   opt.single: Twin Gust as one boulder (for Far Sight). */
+   opt.single: for Far Sight: Twin Gust as one boulder, and no lava. */
 function playRound(before, moves, opt = {}) {
   const N = id => numbersOf(id, isFour(before)), S = structuredClone(before), record = !!opt.record, events = [], paths = [], sink = [];
   const live = [], born = [], seats = S.el.map((_, p) => p), boost = seats.map(() => 1), gain = [0, 0], mine = seats.map(() => 0), trails = seats.map(() => null), charge = seats.map(() => false), passedOn = seats.map(() => false);   // o is a side, s a seat
@@ -843,38 +941,42 @@ function playRound(before, moves, opt = {}) {
   // This round's twist, read here once.
   const twist = twistOf(S), is = id => twist?.twist === id, g = is('lowgrav') ? TW('lowgrav').gravity : GRAVITY, longest = is('lowgrav') ? TW('lowgrav').time : MAX_TIME, wind = is('crosswind') ? twist.param * TW('crosswind').push : 0;
   const fury = is('fury') ? TW('fury').damage : 1, giant = is('giant'), rubber = is('rubber'), explosive = is('explosive'), struck = seats.map(() => [0, 0]);
-  let late = 0;                                                         // a rolling stone needs a moment to arrive (for the screen only)
+  // And the battlefield. Lava bombs belong to nobody, so they have a list of their own.
+  const at = field => S.field === field ? S.spot : null, rock = at('rock'), bridge = at('bridge') && { x: at('bridge').x - FD('bridge').w / 2, y: at('bridge').y, w: FD('bridge').w, h: FD('bridge').h }, jets = at('geyser'), ice = rubber ? null : at('ice'), erupt = opt.single ? [] : [...(at('volcano')?.erupt ?? [])], lava = [], streams = [];
+  let late = 0;                                                         // a rolling or sliding stone needs a moment to arrive (for the screen only)
   const log = e => { if (record) { e.t = tick * STEP + late; events.push(e); } };
   const flush = () => { if (record) for (const e of sink) { e.t = tick * STEP + late; events.push(e); } sink.length = 0; };
-  const has = (p, id) => p.own && holds(S, p.s, id);
+  const has = (p, id) => p.own && works(S, p.s, id);
+  const weak = p => cursed(S, p.by, 'brittle') ? CU('brittle').keep : 1;  // Brittle Boulders: everything this player launched
   // With four players, what a hit does to its own side waits until all hits of this instant are counted. So it makes no
   // difference which side is looked at first.
   const waiting = [], soon = fn => { if (S.el.length === 4) waiting.push(fn); else fn(); };
 
   const trace = p => { if (record) { if (p.path) p.path.end = tick * STEP; p.path = { n: p.id, t0: tick * STEP, o: p.o, s: p.s, by: p.by, v: p.v, w: p.w, child: p.child, r: p.r, clash: p.clash, hard: p.hard, own: p.own, frozen: p.frozen, back: p.back, ember: p.ember, tossed: p.tossed, slowed: p.slowed, chime: p.own && !!S.chime[p.s], from: p.born * STEP, pts: [p.x, p.y] }; paths.push(p.path); } };
   const launch = (s, w, child, own, x, y, vx, vy, extra) => {
-    const p = { id: nextId++, o: sideOf(S, s), s, by: s, v: 0, bounced: false, w, child, own, x, y, px: x, py: y, vx, vy, dead: false, frozen: false, back: false, ember: false, tossed: false, slowed: false, rod: false, born: tick, skip: -1, hitParts: null, ...boulder(S, s, w, child, own), ...extra };
+    const p = { id: nextId++, o: sideOf(S, s), s, by: s, v: 0, bounced: false, w, child, own, x, y, px: x, py: y, vx, vy, dead: false, frozen: false, back: false, ember: false, tossed: false, slowed: false, rod: false, jets: 0, born: tick, skip: -1, hitParts: null, ...boulder(S, s, w, child, own), ...extra };
     trace(p);
     return p;
   };
 
   // --- damage ---
   // Skyfall adds its bonus at the moment of impact.
-  const force = p => {
-    if (p.w !== 's' || !has(p, 'skyfall')) return p.dmg;
+  const fallen = p => {
+    if (p.w !== 's' || !has(p, 'skyfall')) return 0;
     const bonus = Math.min(N('skyfall').most, Math.round(N('skyfall').add * (tick - p.born) * STEP));
-    return p.dmg + (has(p, 'twin') ? Math.round(bonus / 2) : bonus) * might(S, p.s);
+    return (has(p, 'twin') ? Math.round(bonus / 2) : bonus) * might(S, p.s);
   };
+  const force = p => p.dmg + fallen(p);
   // Strikes the strongest enemy part. It is not a direct hit, so shields do not react to it.
   const lightning = (p, side, amount, why) => {
     const j = strongest(S, side);
     if (j < 0) return;
-    sink.push({ k: 'bolt', id: why, side, part: j }); score(p, side, hurt(S, side, j, amount * might(S, p.s) * fury, sink, why));
+    sink.push({ k: 'bolt', id: why, side, part: j }); score(p, side, hurt(S, side, j, amount * might(S, p.s) * fury * weak(p), sink, why));
   };
   const flip = side => opt.flip ? 1 - side : side, turned = s => opt.flip ? (S.el.length === 4 ? s ^ 2 : 1 - s) : s;
   const score = (p, side, amount) => { if (side !== p.o) { gain[p.o] += amount; mine[p.s] += amount; struck[p.s][p.v] += amount; } };
   const blast = (p, x, y, side, part, soft = 1) => {                    // everything near an impact, on either side
-    const power = force(p) * boost[p.s] * fury * p.share * soft;
+    const power = force(p) * boost[p.s] * fury * weak(p) * p.share * soft;
     for (const s of [0, 1]) BOXES[s].forEach((b, i) => {
       if (S.hp[s][i] <= 0 || (s === side && i === part)) return;
       const gap = gapToBox(x, y, b);
@@ -884,13 +986,14 @@ function playRound(before, moves, opt = {}) {
   const directHit = (p, side, i, x, y) => {
     const enemy = side !== p.o, shields = enemy && !S.god[p.s], hp = S.hp[side], beside = [i - 1, i + 1].filter(j => j >= 0 && j < PARTS.length && hp[j] > 0);
     let raw = force(p) * boost[p.s] * fury, soft = 1;
+    if (weak(p) < 1) raw = Math.round(raw * weak(p));
     // Shields, in this order: Lucky Gust, Ice Shield, Firewall, Permafrost, and Stone Skin inside hurt().
     if (shields && guards(S, side, 'gust') && dice(S.seed, 100000 + S.round * 400 + flip(side) * 200 + S.gusts[side]++)() < N('gust').chance) { soft = 1 - N('gust').cut; raw *= soft; sink.push({ k: 'card', id: 'gust', side, part: i, x, y }); }
     if (shields && S.ice[side]) { raw *= 1 - N('iceshield').cut; S.ice[side] = 0; sink.push({ k: 'card', id: 'iceshield', side, part: i }); }
     if (shields && guards(S, side, 'firewall')) raw = Math.max(N('firewall').least, raw - N('firewall').cut);
     if (shields && guards(S, side, 'permafrost') && raw > N('permafrost').cap) { raw = N('permafrost').cap; sink.push({ k: 'card', id: 'permafrost', side, part: i }); }
-    if (enemy && force(p) !== p.dmg) sink.push({ k: 'card', id: 'skyfall', side, part: i, x, y, plus: force(p) - p.dmg });
-    const spare = Math.round(guards(S, side, 'stoneskin') && !S.god[p.s] ? raw * (1 - N('stoneskin').cut) : raw) - hp[i];
+    if (enemy && fallen(p)) sink.push({ k: 'card', id: 'skyfall', side, part: i, x, y, plus: fallen(p) });
+    const spare = Math.round((guards(S, side, 'stoneskin') && !S.god[p.s] ? raw * (1 - N('stoneskin').cut) : raw) * frail(S, side, i)) - hp[i];
     const lost = hurt(S, side, i, raw, sink, 'direct');
     score(p, side, lost);
     blast(p, x, y, side, i, soft);
@@ -898,7 +1001,7 @@ function playRound(before, moves, opt = {}) {
       const small = p.w === 's', large = p.w === 'l', shout = (id, part = i) => sink.push({ k: 'card', id, side, part });
       if (small && has(p, 'fault') && !passedOn[p.s]) { passedOn[p.s] = true; shout('fault'); for (const j of beside) score(p, side, hurt(S, side, j, raw, sink, 'fault')); }
       if (large && has(p, 'glacier') && spare > 0 && beside.length) { shout('glacier'); for (const j of beside) score(p, side, hurt(S, side, j, spare * N('glacier').share / beside.length, sink, 'glacier')); }
-      if (large && has(p, 'flood')) { shout('flood'); PARTS.forEach((q, j) => { if (q.h < PARTS[i].h && hp[j] > 0) score(p, side, hurt(S, side, j, N('flood').dmg * might(S, p.s) * fury, sink, 'flood')); }); }
+      if (large && has(p, 'flood')) { shout('flood'); PARTS.forEach((q, j) => { if (q.h < PARTS[i].h && hp[j] > 0) score(p, side, hurt(S, side, j, N('flood').dmg * might(S, p.s) * fury * weak(p), sink, 'flood')); }); }
       const ignite = (id, j) => { if (j >= 0 && j < PARTS.length && hp[j] > 0) { S.burn[side][j][BURNS.indexOf(id)] = N(id).rounds; sink.push({ k: 'ignite', id, side, part: j }); } };
       if (small && has(p, 'wildfire')) ignite('wildfire', i);
       if (p.child && has(p, 'firestorm')) ignite('firestorm', i);
@@ -909,7 +1012,7 @@ function playRound(before, moves, opt = {}) {
       if (p.child && has(p, 'charged') && ++S.charged[p.s] % N('charged').every === 0) lightning(p, side, N('charged').dmg, 'charged');
       if (large && has(p, 'debris')) {
         const others = PARTS.map((_, j) => j).filter(j => j !== i && hp[j] > 0);
-        if (others.length) { const j = others[Math.floor(dice(S.seed, S.el.length === 4 ? 4000000 + S.round * 8 + turned(p.s) : 900000 + S.round * 2 + turned(p.s))() * others.length)]; sink.push({ k: 'debris', side, part: i, to: j }); score(p, side, hurt(S, side, j, N('debris').dmg * might(S, p.s) * fury, sink, 'debris')); }
+        if (others.length) { const j = others[Math.floor(dice(S.seed, S.el.length === 4 ? 4000000 + S.round * 8 + turned(p.s) : 900000 + S.round * 2 + turned(p.s))() * others.length)]; sink.push({ k: 'debris', side, part: i, to: j }); score(p, side, hurt(S, side, j, N('debris').dmg * might(S, p.s) * fury * weak(p), sink, 'debris')); }
       }
       if (large && has(p, 'whirlwind')) { S.twister[side] = [i, N('whirlwind').rounds]; shout('whirlwind'); }
       for (const q of crew(S, side)) if (holds(S, q, 'chimes')) { S.chimeNext[q] = 1; shout('chimes'); }      // only its holder shoots harder
@@ -918,9 +1021,10 @@ function playRound(before, moves, opt = {}) {
   };
 
   // --- meetings in the air ---
-  const embers = (p, parts) => { for (const [vx, vy, y] of parts) born.push(launch(p.s, 'm', true, false, p.x, y, vx, vy, { dmg: N('magma').dmg * might(S, p.s), ember: true, v: p.v, skip: p.killer ?? -1 })); };
+  const embers = (p, parts) => { for (const [vx, vy, y] of parts) born.push(launch(p.s, 'm', true, false, p.x, y, vx, vy, { dmg: N('magma').dmg * might(S, p.s), ember: true, by: p.by, v: p.v, jets: p.jets, skip: p.killer ?? -1 })); };
   const destroy = (p, how, by) => {                                     // knocked out of the air
     if (p.dead) return;
+    if (p.lava) { p.dead = true; log({ k: 'quench', x: p.x, y: p.y }); return; }
     p.dead = true; p.killer = by ? by.id : -1;
     log({ k: how, n: p.id, x: p.x, y: p.y, o: p.o, s: p.s, w: p.w });
     if (p.w === 'l' && has(p, 'magma')) { log({ k: 'magma', x: p.x, y: p.y, o: p.o, s: p.s }); embers(p, [-60, 0, 60].map(d => [p.vx + d * SIDE_DIR[p.o], p.vy, p.y])); }
@@ -942,7 +1046,7 @@ function playRound(before, moves, opt = {}) {
   /* Explosive Clashes: instead of comparing strength, both blow up, take everything near them along, and shower the front of
      both fortresses with rubble. (Nothing destroys a god's boulder.) */
   const explode = (a, b, god) => {
-    const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, reach = TW('explosive').reach, near = live.filter(z => !z.dead && z !== a && z !== b && (z.x - x) * (z.x - x) + (z.y - y) * (z.y - y) <= reach * reach);
+    const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, reach = TW('explosive').reach, near = [...live, ...lava].filter(z => !z.dead && z !== a && z !== b && (z.x - x) * (z.x - x) + (z.y - y) * (z.y - y) <= reach * reach);
     log({ k: 'explode', x, y });
     if (!(god && S.god[a.s])) destroy(a, 'burst', b);
     if (!(god && S.god[b.s])) destroy(b, 'burst', a);
@@ -988,12 +1092,12 @@ function playRound(before, moves, opt = {}) {
 
   // A Sentinel Kite hangs still and clashes by the basic rule. No other card has anything to do with it.
   const guard = side => {
-    for (const p of live) {
+    for (const p of lava.length ? [...live, ...lava] : live) {
       const k = S.kite[side], r = p.clash + N('kite').clash, dx = p.x + SIDE_DIR[side] * KITE.x, dy = p.y - KITE.y;
       if (k <= 0 || p.dead || p.o === side || dx * dx + dy * dy > r * r) continue;
       S.kite[side] = p.hard ? 0 : Math.max(0, k - p.tough);
       log({ k: 'kite', side, torn: S.kite[side] === 0, x: -SIDE_DIR[side] * KITE.x, y: KITE.y });
-      if (p.hard || p.tough > k) { S.clashes[p.s]++; if (!p.hard) p.tough -= k; }
+      if (p.hard || p.tough > k) { if (!p.lava) S.clashes[p.s]++; if (!p.hard) p.tough -= k; }
       else { if (p.tough < k) S.clashes[crew(S, side).find(q => holds(S, q, 'kite'))]++; destroy(p, 'clash'); }
     }
   };
@@ -1012,6 +1116,7 @@ function playRound(before, moves, opt = {}) {
       log({ k: 'bounce', x, y, o: p.o, s: p.s, r: p.r }); trace(p); return;
     }
     p.x = x; p.y = y; p.dead = true;
+    if (ice && Math.abs(x) <= FRONT && !(p.child && has(p, 'rolling')) && glide(p, x)) return;
     if (p.child && has(p, 'rolling') && ahead > -LAUNCH_X && ahead < FRONT) {
       const i = S.hp[foe].findLastIndex(h => h > 0);
       log({ k: 'roll', n: p.id, x, y, o: p.o, s: p.s, to: SIDE_DIR[p.o] * (S.wall[foe] ? REAR - BULWARK.x - BULWARK.w : i < 0 ? FRONT : REAR - PARTS[i].x - PARTS[i].w), r: p.r });
@@ -1028,10 +1133,28 @@ function playRound(before, moves, opt = {}) {
     if (p.w === 'l' && has(p, 'aftershock') && ahead > FRONT - N('aftershock').reach && ahead < REAR + N('aftershock').reach) {
       let near = -1, best = Infinity;
       BOXES[foe].forEach((b, i) => { const d = Math.abs(b.x + b.w / 2 - x); if (S.hp[foe][i] > 0 && d < best) { best = d; near = i; } });
-      if (near >= 0) { sink.push({ k: 'card', id: 'aftershock', side: foe, part: near }); score(p, foe, hurt(S, foe, near, N('aftershock').dmg * might(S, p.s) * fury, sink, 'aftershock')); }
+      if (near >= 0) { sink.push({ k: 'card', id: 'aftershock', side: foe, part: near }); score(p, foe, hurt(S, foe, near, N('aftershock').dmg * might(S, p.s) * fury * weak(p), sink, 'aftershock')); }
     }
     flush();
     if (p.w === 'l' && has(p, 'magma') && ahead >= FRONT - N('magma').reach && ahead < FRONT) { log({ k: 'magma', x, y, o: p.o, s: p.s }); embers(p, [150, 230, 310].map(v => [v * SIDE_DIR[p.o], -300, GROUND - 12])); }
+  };
+  /* Frozen Lake: a boulder that comes down on the ice slides on, ever slower, until it meets a hole, the Bulwark or a part of a
+     fortress. Returns false if it reaches none of them: then it is a normal landing where it first touched down. */
+  const glide = (p, x) => {
+    const n = FD('ice'), half = n.hole / 2, holes = [-ice.d, ice.d], y = GROUND - p.r, dir = p.vx < 0 ? -1 : 1, v = Math.abs(p.vx) * n.keep, reach = v * v / (2 * n.brake);
+    if (holes.some(h => Math.abs(x - h) <= half)) { log({ k: 'sink', n: p.id, x, y: GROUND, o: p.o, s: p.s, r: p.r }); return true; }
+    const side = dir > 0 ? 1 : 0, i = S.hp[side].findLastIndex(h => h > 0);
+    if (S.wall[side] && S.god[p.s] && side !== p.o) breakThrough(p, side, WALLS[side].x, y);
+    const box = S.wall[side] ? WALLS[side] : i >= 0 ? BOXES[side][i] : null, stop = box ? (side ? box.x - p.r : box.x + box.w + p.r) : 0, far = box ? Math.max(0, (stop - x) * dir) : Infinity;
+    const gap = Math.min(...holes.map(h => (h - dir * half - x) * dir).filter(d => d > 0), Infinity), way = Math.min(far, gap);
+    if (!(way <= reach)) return false;
+    log({ k: 'slide', n: p.id, x, y, to: x + dir * way, v, brake: n.brake, r: p.r, o: p.o, s: p.s, w: p.w, child: p.child, by: p.by, ember: p.ember });
+    late = (v - Math.sqrt(Math.max(0, v * v - 2 * n.brake * way))) / n.brake;
+    if (gap < far) log({ k: 'sink', n: p.id, x: x + dir * gap, y: GROUND, o: p.o, s: p.s, r: p.r });
+    else if (S.wall[side]) knockWall(p, side, stop, y);
+    else { log({ k: 'hit', n: p.id, x: stop, y, o: p.o, s: p.s, w: p.w, side, part: i, slid: true }); directHit(p, side, i, stop, y); flush(); }
+    late = 0;
+    return true;
   };
   const breakThrough = (p, side, x, y) => { S.wall[side] = 0; log({ k: 'wall', n: p.id, through: true, x, y, side, o: p.o, s: p.s }); };
   const knockWall = (p, side, x, y) => { S.wall[side] = 0; p.dead = true; log({ k: 'wall', n: p.id, x, y, side, o: p.o, s: p.s }); blast(p, x, y, -1, -1); flush(); };
@@ -1058,7 +1181,7 @@ function playRound(before, moves, opt = {}) {
       p.dead = true;
       log({ k: 'split', x: p.x, y: p.y, o: p.o, s: p.s });
       const spread = has(p, 'rockslide') ? N('rockslide').spread : has(p, 'stream') ? N('stream').spread : has(p, 'overheat') ? N('overheat').spread : WEAPONS.m.spread;
-      for (const d of spread) born.push(launch(p.s, 'm', true, p.own, p.x, p.y, p.vx + d * SIDE_DIR[p.o], p.vy, { v: p.v, bounced: p.bounced, ...(p.back ? { back: true, by: p.by, dmg: Math.round(WEAPONS.m.dmg * N('tidal').keep) * might(S, p.s) } : null) }));
+      for (const d of spread) born.push(launch(p.s, 'm', true, p.own, p.x, p.y, p.vx + d * SIDE_DIR[p.o], p.vy, { v: p.v, bounced: p.bounced, jets: p.jets, ...(p.back ? { back: true, by: p.by, dmg: Math.round(WEAPONS.m.dmg * N('tidal').keep) * might(S, p.s) } : null) }));
     }
   };
 
@@ -1066,13 +1189,14 @@ function playRound(before, moves, opt = {}) {
   const fireAll = nth => { for (const s of seats) {
     const m = shotsOf(moves[s])[nth], o = sideOf(S, s), x = -SIDE_DIR[o] * launchX(S, s), last = nth ? moves[s][0] : before.last[s];
     if (!m) continue;
-    if (m[0] === 's' && holds(S, s, 'whiteheat')) { const i = strongest(S, o); if (i >= 0) { hurt(S, o, i, N('whiteheat').self, sink, 'whiteheat'); flush(); } }
-    const speeds = muzzle(S, s, m, opt.luck ? opt.luck[s] : luckOf(S, s, nth));
-    for (const f of m[0] === 's' && holds(S, s, 'twin') && !opt.single ? N('twin').speeds : [1])
+    if (m[0] === 's' && works(S, s, 'whiteheat')) { const i = strongest(S, o); if (i >= 0) { hurt(S, o, i, N('whiteheat').self, sink, 'whiteheat'); flush(); } }
+    const speeds = muzzle(S, s, m, opt.luck ? opt.luck[s] : luckOf(S, s, nth), nth);
+    if (slips(S, s, nth)) log({ k: 'slip', o, s, x, y: LAUNCH_Y - 40 });
+    for (const f of m[0] === 's' && works(S, s, 'twin') && !opt.single ? N('twin').speeds : [1])
       live.push(launch(s, m[0], false, true, x, LAUNCH_Y, ...speeds(f), nth ? { v: nth } : null));
     if (m[0] === 'l' && last === 'l') log({ k: 'siege', o, s, x, y: LAUNCH_Y - 70 });
-    if (m[0] === 'm' && holds(S, s, 'flak')) charge[s] = true;
-    if (m[0] === 's' && holds(S, s, 'trail')) { trails[s] = Object.assign([], { at: [] }); if (record) trails[s].t = []; }
+    if (m[0] === 'm' && works(S, s, 'flak')) charge[s] = true;
+    if (m[0] === 's' && works(S, s, 'trail')) { trails[s] = Object.assign([], { at: [] }); if (record) trails[s].t = []; }
   } };
   const second = moves.some(m => shotsOf(m).length > 1);
   fireAll(0);
@@ -1089,9 +1213,40 @@ function playRound(before, moves, opt = {}) {
     for (let hi = 0; hi < Math.max(L.length, R.length); hi++) for (let lo = 0; lo <= hi; lo++) { try2(lo, hi); if (lo !== hi) try2(hi, lo); }
   };
 
-  while ((live.length || (second && tick <= TW('volley').gap)) && tick < longest / STEP) {
+  /* The volcano throws one lava bomb to each side, as mirror images. Cards have nothing to do with them: they only know the
+     basic rule of a clash, the parts of a fortress, and the ground. */
+  const spew = ([, a, v]) => {
+    const n = FD('volcano'), vx = milli(v * cosDeg(a / 10)), vy = milli(-v * sinDeg(a / 10));
+    log({ k: 'erupt', x: 0, y: n.y });
+    for (const dir of [-1, 1]) { const b = { lava: true, o: -1, s: -1, dir, x: 0, y: n.y, px: 0, py: n.y, vx: dir * vx, vy, r: n.r, clash: n.r * (explosive ? TW('explosive').clash : 1), tough: n.tough, hard: false, dead: false, path: { t0: tick * STEP, r: n.r, pts: [0, n.y] } }; lava.push(b); if (record) streams.push(b.path); }
+  };
+  const scorch = b => {
+    for (const o of b.dir < 0 ? [0, 1] : [1, 0]) for (const p of live) {  // the nearer side first, seen from both sides
+      if (b.dead || p.dead || p.o !== o || (p.x - b.x) * (p.x - b.x) + (p.y - b.y) * (p.y - b.y) > (p.clash + b.clash) * (p.clash + b.clash)) continue;
+      if (explosive) { explode(p, b, !!S.god[p.s]); continue; }
+      const win = p.hard || p.tough > b.tough, lose = !p.hard && p.tough < b.tough;
+      if (win) { if (!p.hard) p.tough -= b.tough; S.clashes[p.s]++; } else if (lose) b.tough -= p.tough;
+      if (!lose) destroy(b);
+      if (!win) destroy(p, 'clash');
+    }
+    if (b.dead) return;
+    let part = -1, side = 0, best = Infinity;
+    for (const s of [0, 1]) for (let i = 0; i < PARTS.length; i++) { const gap = S.hp[s][i] > 0 ? gapToBox(b.x, b.y, BOXES[s][i]) : Infinity; if (gap < b.r && gap < best) { best = gap; part = i; side = s; } }
+    if (part >= 0) { b.dead = true; log({ k: 'lavahit', x: b.x, y: b.y, side, part }); hurt(S, side, part, FD('volcano').dmg, sink, 'lava'); flush(); } else if (b.y + b.r >= GROUND) { b.dead = true; log({ k: 'lavaout', x: b.x, y: GROUND }); } else if (b.x < -EDGE || b.x > EDGE) b.dead = true;
+  };
+  // Drifting Rock and Moving Bridge: whatever touches them is gone, unbreakable or not. (But nothing stops a god.)
+  const blocked = p => rock ? (p.x - rock.x) * (p.x - rock.x) + (p.y - rock.y) * (p.y - rock.y) < (FD('rock').r + p.r) * (FD('rock').r + p.r) : gapToBox(p.x, p.y, bridge) < p.r;
+
+  while ((live.length || lava.length || erupt.length || (second && tick <= TW('volley').gap)) && tick < longest / STEP) {
     if (second && tick === TW('volley').gap) fireAll(1);
+    while (erupt.length && erupt[0][0] === tick) spew(erupt.shift());
     tick++;
+    for (const b of lava) {
+      b.px = b.x; b.py = b.y; b.x += b.vx * STEP;
+      if (wind) { b.x += 0.5 * wind * STEP * STEP; b.vx += wind * STEP; }
+      b.y += b.vy * STEP + 0.5 * g * STEP * STEP; b.vy += g * STEP;
+      if (tick % 2 === 0) b.path.pts.push(b.x, b.y);
+    }
     for (const p of live) {                                             // 1. move
       p.px = p.x; p.py = p.y;
       p.x += p.vx * STEP;
@@ -1101,8 +1256,13 @@ function playRound(before, moves, opt = {}) {
       if (p.path && tick % 2 === 0) p.path.pts.push(p.x, p.y);
       if (p.w === 's' && trails[p.s] && has(p, 'trail') && tick % 2 === 0) { trails[p.s].push(p.x, p.y); trails[p.s].at.push(tick); if (record) trails[p.s].t.push(tick * STEP); }
     }
+    if (jets) for (const p of live) [-jets.d, jets.d].forEach((x, k) => {   // a jet of steam throws a boulder upward, once
+      if (p.jets & (1 << k) || Math.abs(p.x - x) > FD('geyser').w / 2) return;
+      p.jets |= 1 << k; p.vy -= FD('geyser').kick; log({ k: 'jet', x: p.x, y: p.y, o: p.o, s: p.s });
+    });
+    if (rock || bridge) for (const p of live) if (!p.dead && !S.god[p.s] && blocked(p)) { log({ k: 'stopped', n: p.id, x: p.x, y: p.y, o: p.o, s: p.s, by: rock ? 'rock' : 'bridge' }); destroy(p, 'burst'); }
     for (const badge of [...pickupsOf(S)]) {                              // 2. the badges; several players may reach one in the same instant
-      const got = seats.filter(s => live.some(p => p.s === s && p.x * p.x + (p.y - badge.y) * (p.y - badge.y) <= (p.r + PICKUP_R) * (p.r + PICKUP_R)));
+      const got = seats.filter(s => live.some(p => p.s === s && !p.dead && p.x * p.x + (p.y - badge.y) * (p.y - badge.y) <= (p.r + PICKUP_R) * (p.r + PICKUP_R)));
       if (!got.length) continue;
       log({ k: 'pickup', kind: badge.kind, x: 0, y: badge.y, who: got });
       for (const s of got) { S.badges[s]++; if (badge.kind === 'power') boost[s] *= POWER_UP; }
@@ -1120,20 +1280,29 @@ function playRound(before, moves, opt = {}) {
     }
     meetAll();                                                          // 4. meetings in the air
     for (const side of [0, 1]) if (S.kite[side] > 0) guard(side);        // 5. sentinel kites
+    for (const b of lava) if (!b.dead) scorch(b);                        // lava: boulders, parts, ground
     for (const p of live) if (!p.dead) solid(p);                         // 6. parts, wall, ground, edge of the world, split
     if (waiting.length) { for (const fn of waiting) fn(); waiting.length = 0; flush(); }
     let k = 0;
     for (const p of live) if (!p.dead) live[k++] = p; else if (p.path) { p.path.pts.push(p.x, p.y); p.path.end = tick * STEP; }
     live.length = k;
+    for (let i = lava.length - 1; i >= 0; i--) if (lava[i].dead) { lava[i].path.pts.push(lava[i].x, lava[i].y); lava[i].path.end = tick * STEP; lava.splice(i, 1); }
     for (const p of born) live.push(p);
     born.length = 0;
   }
-  for (const p of live) if (p.path) p.path.end = tick * STEP;
+  for (const p of [...live, ...lava]) if (p.path) p.path.end = tick * STEP;
+  // Two curses settle up when everything has landed: first Backfire, then Leech. Both count what the score counts.
+  if (S.curse) {
+    late = Math.max(0, ...events.map(e => e.t - tick * STEP)) + 0.35;
+    for (const s of seats) if (cursed(S, s, 'backfire') && mine[s] > 0) { const i = strongest(S, s); if (i >= 0) hurt(S, s, i, mine[s] * CU('backfire').share, sink, 'backfire'); }
+    for (const s of seats) if (cursed(S, s, 'leech') && mine[1 - s] > 0) heal(S, 1 - s, mine[1 - s] * CU('leech').share, sink, 'leech');
+    flush(); late = 0;
+  }
   if (record) events.sort((a, b) => a.t - b.t);
 
   for (const s of seats) if (usedSight(moves[s])) S.farSightReadyRound[s] = S.round + FAR_SIGHT.cooldownRounds;
   for (const s of seats) {
-    shotsOf(moves[s]).forEach(([w], nth) => { S.last[s] = w; S.largeRun[s] = w === 'l' ? S.largeRun[s] + 1 : 0; S.shots[s]++; if (struck[s][nth] > 0) S.hits[s]++; });
+    shotsOf(moves[s]).forEach(([w], nth) => { if (S.prev) S.prev[s] = S.last[s]; S.last[s] = w; S.largeRun[s] = w === 'l' ? S.largeRun[s] + 1 : 0; S.shots[s]++; if (struck[s][nth] > 0) S.hits[s]++; });
     S.dealt[s] += mine[s];
   }
   for (const o of [0, 1]) {                                             // score and streak belong to the side
@@ -1142,15 +1311,15 @@ function playRound(before, moves, opt = {}) {
   S.pickup = null; delete S.bounty; S.chill = seats.map(() => 0); S.ice = [0, 0]; S.chime = seats.map(() => 0); S.kite = [0, 0]; S.gusts = [0, 0];
   judge(S);
   const start = [];
-  if (!S.over) { S.round++; if (isDraft(S)) S.phase = 'draft'; else startRound(S, start); }
-  return { state: S, start, moves, gain, mine, events, paths, trails, duration: Math.max(tick * STEP, events.length ? events[events.length - 1].t : 0) };
+  if (!S.over) { S.round++; if (S.curse && !curseLeft(S)) S.curse = [null, null]; if (isDraft(S)) S.phase = 'draft'; else startRound(S, start); }
+  return { state: S, start, moves, gain, mine, events, paths, trails, lava: streams, duration: Math.max(tick * STEP, events.length ? events[events.length - 1].t : 0) };
 }
 
 // How many steps of a match everyone has answered.
 const stepsOf = G => Math.min(...G.in.map(l => l.length));
 // Rebuilds a match from everyone's inputs. Returns null if one of them breaks the rules.
 function replay(G) {
-  let S = newState(G.seed, G.f, undefined, G.f.map((_, i) => isGod(G.n?.[i])));
+  let S = newState(G.seed, G.f, undefined, G.f.map((_, i) => isGod(G.n?.[i])), true, G.field ?? 'random');
   for (let i = 0; i < stepsOf(G); i++) {
     const inputs = G.in.map(l => l[i]);
     if (inputs.some((m, seat) => !isLegal(S, seat, m))) return null;
@@ -1163,7 +1332,7 @@ function replay(G) {
    It plays the real round on a copy, with everyone else passing, so it is exactly what will happen and
    says nothing about their shot. A medium shot is followed along its middle piece, which flies on where the
    whole boulder was heading. The match itself is never changed. */
-const SIGHT_ENDS = { hit: 'part', ground: 'ground', roll: 'ground', wall: 'wall', clash: 'kite' };
+const SIGHT_ENDS = { stopped: 'rock', sink: 'hole', hit: 'part', ground: 'ground', roll: 'ground', wall: 'wall', clash: 'kite' };
 // `first` is the shot already locked in when this is the second one of a Double Volley; it flies ahead.
 function previewPath(S, seat, w, angle, power, first = null) {
   const moves = S.el.map(() => ['-']), nth = first ? 1 : 0;
@@ -1173,14 +1342,16 @@ function previewPath(S, seat, w, angle, power, first = null) {
   const parts = n => mine.filter(q => q.n === n), whole = parts(mine[0].n), kids = [...new Set(pieces.map(q => q.n))];
   const line = kids.length ? [...whole, ...parts(kids[(kids.length - 1) / 2])] : whole, last = line[line.length - 1], e = r.events.find(e => e.n === last.n && SIGHT_ENDS[e.k] && !e.through), points = [];
   for (const q of line) for (let i = 0; i < q.pts.length; i += 2) if (!e || q.t0 + i / 120 < e.t) points.push(q.pts[i], q.pts[i + 1]);
+  const slide = e && r.events.find(q => q.k === 'slide' && q.n === last.n);   // along the ice to where it ends
+  if (slide) for (let x = slide.x, to = slide.to, d = to < x ? -9 : 9; (to - x) * d > 0; x += d) points.push(x, slide.y);
   if (e) points.push(e.x, e.y);
   return { points, end: e ? { what: SIGHT_ENDS[e.k], side: e.side, part: e.part, at: [e.x, e.y] } : null };
 }
 
 function fingerprint(text) { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return h >>> 0; }
 // Two players with different rules are told to refresh; two with different states have found a bug.
-const RULES_ID = fingerprint([numbersOf, isFour, sinExact, dice, stream, errorRoll, draftRoll, sideOf, mateOf, crew, launchX, guards, holy, wrath, might, drawEvents, twistOf, isTwist, pickupsOf, shotsOf, luckOf, boxOf, newState, isDraft, strongest, hurt, heal, judge, startRound, offersFor, giveCard, mayFire, sightReady, usedSight, isLegal, playStep, gapToBox, boulder, muzzle, playRound].join() +
-  JSON.stringify([MID, GROUND, GRAVITY, STEP, SPEED_MIN, SPEED_PER_POWER, ANGLE_MIN, ANGLE_MAX, LAUNCH_X, LAUNCH_Y, TEAMS, TWIST_IDS.map(id => [id, TWISTS[id].n]), REAR, FRONT, EDGE, MAX_TIME, KITE, GOD, FAR_SIGHT.cooldownRounds, WEAPONS, SPLASH_SHARE, PARTS, BULWARK, PICKUP_CHANCE, PICKUP_R, PICKUP_HEIGHTS, POWER_UP, REPAIR, DRAFT_ROUNDS, HAND_SIZE, BURNS, CARD_IDS.map(id => [id, CARDS[id].el, CARDS[id].cat, CARDS[id].n]), TEAM_NUMBERS]));
+const RULES_ID = fingerprint([numbersOf, isFour, sinExact, dice, stream, errorRoll, draftRoll, sideOf, mateOf, crew, launchX, guards, holy, wrath, might, drawEvents, twistOf, isTwist, pickupsOf, shotsOf, luckOf, drawField, placeField, cursed, works, frail, curseOffers, curseLeft, slips, boxOf, newState, isDraft, strongest, hurt, heal, judge, startRound, offersFor, giveCard, mayFire, sightReady, usedSight, isLegal, playStep, gapToBox, boulder, muzzle, playRound].join() +
+  JSON.stringify([MID, GROUND, GRAVITY, STEP, SPEED_MIN, SPEED_PER_POWER, ANGLE_MIN, ANGLE_MAX, LAUNCH_X, LAUNCH_Y, TEAMS, TWIST_IDS.map(id => [id, TWISTS[id].n]), FIELD_IDS.map(id => [id, FIELDS[id].n]), CURSE, CURSE_IDS.map(id => [id, CURSES[id].n]), REAR, FRONT, EDGE, MAX_TIME, KITE, GOD, FAR_SIGHT.cooldownRounds, WEAPONS, SPLASH_SHARE, PARTS, BULWARK, PICKUP_CHANCE, PICKUP_R, PICKUP_HEIGHTS, POWER_UP, REPAIR, DRAFT_ROUNDS, HAND_SIZE, BURNS, CARD_IDS.map(id => [id, CARDS[id].el, CARDS[id].cat, CARDS[id].n]), TEAM_NUMBERS]));
 const stateHash = S => fingerprint(JSON.stringify(S));
 
 /* ---- the computer player ------------------------------------------------------
@@ -1188,14 +1359,15 @@ const stateHash = S => fingerprint(JSON.stringify(S));
    and then misses by a human amount. It never looks at what you are doing. */
 const LEVELS = { easy: [30, 90], normal: [15, 45], hard: [5, 20] };      // typical error: angle (tenths of a degree), power
 const aimTables = {};                                                    // one per place where a catapult stands, and per twist that changes how boulders fly
-// `wind` is positive when it blows towards the enemy.
-function buildAimTable(from, g = GRAVITY, wind = 0, size = 1) {
+// `wind` is positive when it blows towards the enemy. `jet` is how far the steam jets of this round are from the middle.
+function buildAimTable(from, g = GRAVITY, wind = 0, size = 1, jet = 0) {
   const byPart = PARTS.map(() => []), byBadge = PICKUP_HEIGHTS.map(() => []), r = 11 * size;
   for (let a = 250; a <= 800; a += 10) for (let p = 0; p <= 1000; p += 10) {
     const v = SPEED_MIN + SPEED_PER_POWER * p, shot = { a, p, parts: [], badges: [], kite: false };
-    let x = -from, y = LAUNCH_Y, vy = -v * sinDeg(a / 10), vx = v * cosDeg(a / 10);
+    let x = -from, y = LAUNCH_Y, vy = -v * sinDeg(a / 10), vx = v * cosDeg(a / 10), met = 0;
     while (y + r < GROUND && x < REAR + 60 && x > -EDGE) {
       x += vx / 60 + wind / 7200; vx += wind / 60; y += vy / 60 + g / 7200; vy += g / 60;
+      if (jet) for (const k of [1, 2]) if (!(met & k) && Math.abs(x - (k === 1 ? -jet : jet)) <= FD('geyser').w / 2) { met |= k; vy -= FD('geyser').kick; }
       if ((x - KITE.x) * (x - KITE.x) + (y - KITE.y) * (y - KITE.y) < 38 * 38) shot.kite = true;
       if (x > FRONT - 30) BOXES[1].forEach((b, i) => { if (!shot.parts.includes(i) && gapToBox(x, y, b) < r) shot.parts.push(i); });
       else if (Math.abs(x) < 40) PICKUP_HEIGHTS.forEach((h, k) => { if (!shot.badges.includes(k) && x * x + (y - h) * (y - h) < (PICKUP_R + r - 4) * (PICKUP_R + r - 4)) shot.badges.push(k); });
@@ -1205,27 +1377,38 @@ function buildAimTable(from, g = GRAVITY, wind = 0, size = 1) {
   }
   return { byPart, byBadge };
 }
+const JET_TABLES = 60;
 const bell = rnd => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.283185307 * rnd());
 function computerInput(S, seat, memory, noise = LEVELS.normal, rnd = Math.random, pick = offers => offers[0]) {
   if (S.phase === 'draft') return ['p', pick(offersFor(S, seat))];
+  if (S.phase === 'curse') return ['c', curseOffers(S, seat)[0]];
   const foe = 1 - sideOf(S, seat), from = launchX(S, seat), twist = twistOf(S), g = twist?.twist === 'lowgrav' ? TW('lowgrav').gravity : GRAVITY, wind = twist?.twist === 'crosswind' ? twist.param * TW('crosswind').push * SIDE_DIR[1 - foe] : 0, size = twist?.twist === 'giant' ? TW('giant').size : 1;
-  const aimTable = aimTables[[from, g, wind, size]] ??= buildAimTable(from, g, wind, size), badge = pickupsOf(S);
+  const jet = S.field === 'geyser' && S.spot ? Math.round(S.spot.d / 10) * 10 : 0, key = [from, g, wind, size, jet].join(), aimTable = aimTables[key] ??= buildAimTable(from, g, wind, size, jet), badge = pickupsOf(S);
+  if (jet) { const old = Object.keys(aimTables).filter(k => !k.endsWith(',0')); if (old.length > JET_TABLES) delete aimTables[old[0]]; }      // these change every round, so do not keep them all
+  // It sees the rock and the bridge, and does not fire into them.
+  const inTheWay = S.field === 'rock' && S.spot ? { x: S.spot.x * SIDE_DIR[1 - foe], y: S.spot.y, r: FD('rock').r } : S.field === 'bridge' && S.spot ? { box: { x: S.spot.x * SIDE_DIR[1 - foe] - FD('bridge').w / 2, y: S.spot.y, w: FD('bridge').w, h: FD('bridge').h } } : null;
+  const open = s => {
+    if (!inTheWay) return true;
+    const v = SPEED_MIN + SPEED_PER_POWER * s.p, r = 13 * size; let x = -from, y = LAUNCH_Y, vy = -v * sinDeg(s.a / 10), vx = v * cosDeg(s.a / 10);
+    for (; x < 450; vy += g / 60) { x += vx / 60 + wind / 7200; vx += wind / 60; y += vy / 60 + g / 7200; if (vx < 20 || (inTheWay.box ? gapToBox(x, y, inTheWay.box) < r : (x - inTheWay.x) * (x - inTheWay.x) + (y - inTheWay.y) * (y - inTheWay.y) < (inTheWay.r + r) * (inTheWay.r + r))) return false; }
+    return true;
+  };
   // Large every other round; in between the size it has cards for, otherwise medium.
   memory.large = memory.large === undefined ? rnd() < 0.5 : !memory.large;
-  const cards = cat => S.hand[seat].filter(id => CARDS[id].cat === cat).length;
+  const cards = cat => S.hand[seat].filter(id => CARDS[id].cat === cat && works(S, seat, id)).length;
   let w = 'l';
   if (!memory.large) w = cards('s') === cards('m') ? (cards('s') && rnd() < 0.5 ? 's' : 'm') : cards('s') > cards('m') ? 's' : 'm';
   // With Relentless Siege and nothing for the other sizes, keep the large ones coming.
-  if (S.last[seat] === 'l' && holds(S, seat, 'relentless') && !cards('s') && !cards('m') && mayFire(S, seat, 'l')) { w = 'l'; memory.large = true; }
-  if (!mayFire(S, seat, w)) w = w === 'l' ? 'm' : 'l';
+  if (S.last[seat] === 'l' && works(S, seat, 'relentless') && !cards('s') && !cards('m') && mayFire(S, seat, 'l')) { w = 'l'; memory.large = true; }
+  if (!mayFire(S, seat, w)) { w = w === 'l' ? 'm' : 'l'; if (!mayFire(S, seat, w)) w = ['m', 's', 'l'].find(q => mayFire(S, seat, q)); }      // a curse may lock two sizes
   const hp = S.hp[foe], standing = PARTS.map((_, i) => i).filter(i => hp[i] > 0), first = s => s.parts.find(i => hp[i] > 0), any = list => list[Math.floor(rnd() * list.length)];
-  const blocked = s => s.kite && S.kite[foe] > 0 && w !== 'l' && !(w === 's' && holds(S, seat, 'granite'));      // large and unbreakable boulders fly on
+  const blocked = s => s.kite && S.kite[foe] > 0 && w !== 'l' && !(w === 's' && works(S, seat, 'granite'));      // large and unbreakable boulders fly on
   const choose = () => {
     let shot = null;
-    if (badge.length && rnd() < 0.35) for (let n = 0; n < 30 && !shot; n++) { const s = any(aimTable.byBadge[PICKUP_HEIGHTS.indexOf(badge.length > 1 ? any(badge).y : badge[0].y)]); if (s && first(s) !== undefined && !blocked(s)) shot = s; }
+    if (badge.length && rnd() < 0.35) for (let n = 0; n < 30 && !shot; n++) { const s = any(aimTable.byBadge[PICKUP_HEIGHTS.indexOf(badge.length > 1 ? any(badge).y : badge[0].y)]); if (s && first(s) !== undefined && !blocked(s) && open(s)) shot = s; }
     for (let round = 0; round < 6 && !shot; round++) {
       const target = any(standing), flat = rnd() < 0.6;
-      for (let n = 0; n < 40 && !shot; n++) { const s = any(aimTable.byPart[target]); if (first(s) === target && !blocked(s) && (!flat || n > 25 || (s.a >= 380 && s.a <= 520))) shot = s; }
+      for (let n = 0; n < 40 && !shot; n++) { const s = any(aimTable.byPart[target]); if (first(s) === target && !blocked(s) && (!flat || n > 25 || (s.a >= 380 && s.a <= 520)) && open(s)) shot = s; }
     }
     return shot ?? { a: 450, p: 460 };
   };
@@ -1233,12 +1416,12 @@ function computerInput(S, seat, memory, noise = LEVELS.normal, rnd = Math.random
   const take = nth => {
     if (!sight) { const shot = choose(); return [w, fit(shot.a + bell(rnd) * noise[0], ANGLE_MIN, 900), fit(shot.p + bell(rnd) * noise[1], 0, 1000)]; }
     // With Far Sight there is no human error, and this round's speed error is worked out beforehand.
-    const [x, y] = muzzle(S, seat, [w, 450, 500], luckOf(S, seat, nth))(1), off = Math.sqrt(x * x + y * y) / (SPEED_MIN + SPEED_PER_POWER * 500), shot = choose();
+    const [x, y] = muzzle(S, seat, [w, 450, 500], luckOf(S, seat, nth), nth)(1), off = Math.sqrt(x * x + y * y) / (SPEED_MIN + SPEED_PER_POWER * 500), shot = choose();
     return [w, shot.a, fit(((SPEED_MIN + SPEED_PER_POWER * shot.p) / off - SPEED_MIN) / SPEED_PER_POWER, 0, 1000)];
   };
   const shots = take(0);
   if (twist?.twist === 'volley') {                                        // a second shot of another size
-    w = shots[0] === 'l' ? cards('s') > cards('m') ? 's' : 'm' : 'l'; if (!mayFire(S, seat, w, shots[0])) w = 'm';
+    w = shots[0] === 'l' ? cards('s') > cards('m') ? 's' : 'm' : 'l'; if (!mayFire(S, seat, w, shots[0])) w = ['m', 's'].find(q => mayFire(S, seat, q, shots[0]));
     shots.push(...take(1)); memory.large = w === 'l';
   }
   return sight ? [...shots, 1] : shots;
@@ -1772,6 +1955,7 @@ function paintLand(f, scale, width = WORLD_W) {
 const range = (n, seed, fn) => { const r = dice(seed, 5); return Array.from({ length: n }, (_, i) => fn(i, r)); };
 const PEAKS = range(17, 11, (i, r) => ({ x: i * 150 - 250 + r() * 70, h: 150 + r() * 170, w: 150 + r() * 90, lean: r() * 0.3 - 0.15 }));
 const CLOUDS = range(26, 23, (i, r) => ({ x: (i * 290) % 3200 + r() * 150, y: i < 11 ? -60 + r() * 235 - (i % 3) * 50 : -260 - r() * 1250, s: 0.6 + r() * 0.8, v: 3 + r() * 5 }));   // some are high up, for steep shots
+const HIGH_CLOUDS = range(18, 29, (i, r) => ({ x: (i * 410) % 3200 + r() * 200, y: -1560 - r() * 1900, s: 1 + r() * 1.3, v: 3 + r() * 5 }));      // only an upright phone looks up this far
 const TREES = range(30, 37, (i, r) => ({ x: 20 + i * 82 + r() * 46, s: 0.6 + r() * 0.55, k: r() }));
 const hillY = (x, a, b, seed) => a * Math.sin(x / 210 + seed) + b * Math.sin(x / 87 + seed * 2.3);
 
@@ -1805,13 +1989,15 @@ function drawTree(c, x, y, s, look, k) {
 }
 /* Draws everything behind the fortresses. The canvas is already scaled to world units;
    cx, cy is the top-left corner of the view and vw, vh its size. */
-function drawBackdrop(c, f, cx, cy, vw, vh, t, width = WORLD_W) {
+// `field` is the battlefield; the Quiet Valley looks as it always has.
+function drawBackdrop(c, f, cx, cy, vw, vh, t, width = WORLD_W, field = 'valley') {
   const g = c.createLinearGradient(0, -420, 0, GROUND);
-  [[0, '#2f7fae'], [0.42, '#5fb0cb'], [0.72, '#a9dad8'], [0.92, '#f3ecc6'], [1, '#f7e3ad']].forEach(q => g.addColorStop(...q));
+  (FIELD_SKY[field] ?? [[0, '#2f7fae'], [0.42, '#5fb0cb'], [0.72, '#a9dad8'], [0.92, '#f3ecc6'], [1, '#f7e3ad']]).forEach(q => g.addColorStop(...q));
   c.fillStyle = g; c.fillRect(cx, cy, vw, vh);
   const near = k => cx * (1 - k);                                    // parallax: layer x = world x * k + near(k)
   disc(c, near(0.06) + 700, 175, 64, 'rgba(255,248,214,.4)'); disc(c, near(0.06) + 700, 175, 46, '#fff8dc');
   for (const k of CLOUDS) { const span = 3300, x = ((k.x + t * k.v) % span) - 350; drawCloud(c, near(0.14) + x * 0.75, k.y, k.s); }
+  if (cy < -1500) for (const k of HIGH_CLOUDS) drawCloud(c, near(0.14) + (((k.x + t * k.v) % 3300) - 350) * 0.75, k.y, k.s);
 
   c.save(); c.translate(near(0.26), 0);
   for (const p of PEAKS) {
@@ -1822,6 +2008,7 @@ function drawBackdrop(c, f, cx, cy, vw, vh, t, width = WORLD_W) {
     poly(c, [[mid, top], [rx, sy], [mid + (rx - mid) * 0.45, sy - 9], [mid, sy + 10], [mid + (lx - mid) * 0.5, sy - 5], [lx, sy]], '#f4f8fa');
   }
   c.restore();
+  if (FIELD_FAR[field]) { c.save(); c.translate(near(0.34), 0); FIELD_FAR[field](c, t, 0); c.translate(1240, 0); FIELD_FAR[field](c, t + 7, 1); c.restore(); }      // twice, so that it also fills the widest view
 
   const A = FACTIONS[f[0]], B = FACTIONS[f[1]];
   const ridge = (k, base, a, b, seed, l, m, r) => {
@@ -1835,6 +2022,7 @@ function drawBackdrop(c, f, cx, cy, vw, vh, t, width = WORLD_W) {
   };
   ridge(0.45, 500, 26, 9, 1.4, A.far, MEADOW.far, B.far);
   ridge(0.7, 557, 17, 7, 4.2, A.hill, MEADOW.hill, B.hill);
+  if (FIELD_HAZE[field]) { const z = c.createLinearGradient(0, 380, 0, GROUND); z.addColorStop(0, FIELD_HAZE[field][0]); z.addColorStop(1, FIELD_HAZE[field][1]); c.fillStyle = z; c.fillRect(cx, 380, vw, GROUND - 360); }
   for (const T of TREES) {
     const x = T.x * 0.86 + near(0.86);
     if (x < cx - 60 || x > cx + vw + 60) continue;
@@ -2310,6 +2498,101 @@ function drawWobble(c, x, q, r, col) {
   c.lineTo(x + w, GROUND + 9); c.lineTo(x - w, GROUND + 9); c.closePath(); c.fillStyle = col; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.6; c.stroke();
 }
 
+/* ---- battlefields ----------------------------------------------------------------
+   Each has its own sky and far landscape, and a feature that moves from round to round. Everything here only draws; where the
+   feature is comes from the rules. Positions are those of the left side's world: MID is the middle of the valley. */
+const FIELD_SKY = {
+  rock: [[0, '#35508f'], [0.42, '#6b86c4'], [0.72, '#b9b4de'], [0.92, '#f3cfc4'], [1, '#f9deb4']],
+  bridge: [[0, '#3f7f9f'], [0.42, '#86b9bd'], [0.72, '#e6d5a8'], [0.92, '#f2bd84'], [1, '#eda468']],
+  volcano: [[0, '#3c2a45'], [0.4, '#7b4453'], [0.72, '#c9674a'], [0.92, '#f0a35a'], [1, '#f6c474']],
+  ice: [[0, '#1f4f86'], [0.42, '#5b9cc8'], [0.72, '#b4dcec'], [0.92, '#e9f4f6'], [1, '#fbf6e6']],
+  geyser: [[0, '#2f7f8f'], [0.42, '#6fbfb9'], [0.72, '#c4e3c4'], [0.92, '#f6e3b4'], [1, '#f5cd92']],
+};
+const FIELD_HAZE = { volcano: ['rgba(90,36,40,0)', 'rgba(120,46,40,.42)'], ice: ['rgba(214,236,248,.0)', 'rgba(226,242,250,.78)'], bridge: ['rgba(214,150,90,0)', 'rgba(206,136,82,.34)'], geyser: ['rgba(255,240,214,0)', 'rgba(255,236,206,.34)'] };
+const island = (c, x, y, w, t, k) => { const b = Math.sin(t * 0.5 + k) * 5; c.save(); c.translate(x, y + b); poly(c, [[-w, 0], [w, 0], [w * 0.62, w * 0.34], [w * 0.3, w * 0.5], [w * 0.1, w * 0.95], [-w * 0.16, w * 0.55], [-w * 0.6, w * 0.38]], '#8b86b4'); poly(c, [[w * 0.05, 0], [w, 0], [w * 0.62, w * 0.34], [w * 0.3, w * 0.5], [w * 0.1, w * 0.95]], '#746fa0'); c.beginPath(); c.moveTo(-w * 1.05, 2); c.quadraticCurveTo(-w * 0.9, -w * 0.2, 0, -w * 0.18); c.quadraticCurveTo(w * 0.9, -w * 0.2, w * 1.05, 2); c.quadraticCurveTo(w * 0.5, w * 0.12, 0, w * 0.06); c.quadraticCurveTo(-w * 0.5, w * 0.14, -w * 1.05, 2); c.fillStyle = '#8fae86'; c.fill(); c.restore(); };
+const FIELD_FAR = {
+  rock(c, t) { for (const [x, y, w, k] of [[70, 250, 46, 0], [300, 120, 30, 2], [470, 300, 58, 4], [700, 190, 38, 1], [920, 90, 26, 3], [1010, 280, 50, 5]]) island(c, x, y, w, t, k); },
+  bridge(c) { for (const [x, w, h, d] of [[-60, 250, 260, 0], [250, 170, 190, 1], [560, 150, 170, 2], [800, 190, 230, 0], [1060, 260, 290, 1]]) { const y = GROUND - 50, top = y - h; poly(c, [[x - w / 2 - 22, y], [x - w / 2, top + 26], [x - w / 2 + 14, top], [x + w / 2 - 16, top + 4], [x + w / 2, top + 30], [x + w / 2 + 24, y]], ['#c98a5c', '#bd7c52', '#d3996a'][d]); for (let k = 0; k < 4; k++) { const q = top + 34 + k * h * 0.2; stroke(c, [[x - w / 2 - k * 4, q], [x - w * 0.1, q + 6], [x + w / 2 + k * 4, q + 2]], k % 2 ? 'rgba(122,66,38,.45)' : 'rgba(255,226,180,.4)', 7); } } c.beginPath(); c.moveTo(420, GROUND - 40); c.lineTo(420, 400); c.quadraticCurveTo(430, 356, 480, 352); c.lineTo(640, 352); c.quadraticCurveTo(690, 356, 696, 400); c.lineTo(700, GROUND - 40); c.lineTo(650, GROUND - 40); c.lineTo(646, 440); c.quadraticCurveTo(560, 372, 474, 440); c.lineTo(470, GROUND - 40); c.closePath(); c.fillStyle = '#b06f47'; c.fill(); },
+  volcano(c, t) { for (const [x, w, h, k] of [[130, 300, 250, 0], [880, 380, 320, 2]]) { const y = GROUND - 40; poly(c, [[x - w, y], [x - w * 0.16, y - h], [x + w * 0.16, y - h], [x + w, y]], '#5a3a4c'); poly(c, [[x + w * 0.02, y - h], [x + w * 0.16, y - h], [x + w, y], [x + w * 0.2, y]], '#4a2e40'); stroke(c, [[x - 10, y - h], [x - 22, y - h * 0.72], [x + 6, y - h * 0.5], [x - 12, y - h * 0.26]], '#ff8a3c', 7); stroke(c, [[x - 10, y - h], [x - 22, y - h * 0.72], [x + 6, y - h * 0.5]], '#ffd36a', 2.6); for (let i = 0; i < 7; i++) { const q = (t * 0.05 + i / 7 + k * 0.1) % 1; disc(c, x + Math.sin(q * 5 + k) * 20 + q * 70, y - h - q * 230, 20 + q * 52, `rgba(70,46,62,${0.5 * (1 - q)})`); } } },
+  ice(c, t, again) { if (!again) for (let b = 0; b < 3; b++) { c.beginPath(); for (let x = -200; x <= 2800; x += 30) { const y = 40 + b * 46 + Math.sin(x * 0.006 + t * 0.22 + b) * 30; x === -200 ? c.moveTo(x, y) : c.lineTo(x, y); } for (let x = 2800; x >= -200; x -= 30) c.lineTo(x, 118 + b * 46 + Math.sin(x * 0.006 + t * 0.22 + b + 0.5) * 30); c.closePath(); c.fillStyle = ['rgba(122,240,202,.17)', 'rgba(132,206,255,.16)', 'rgba(190,160,255,.14)'][b]; c.fill(); } for (const [x, w, h] of [[60, 120, 130], [330, 90, 90], [620, 140, 150], [960, 110, 120]]) { const y = GROUND - 46; poly(c, [[x - w, y], [x - w * 0.5, y - h * 0.66], [x - w * 0.12, y - h], [x + w * 0.3, y - h * 0.62], [x + w, y]], '#cfe6f2'); poly(c, [[x - w * 0.12, y - h], [x + w * 0.3, y - h * 0.62], [x + w, y], [x + w * 0.1, y]], '#a9cfe2'); } },
+  geyser(c, t) { for (const [x, w] of [[90, 210], [520, 260], [960, 220]]) for (let k = 0; k < 4; k++) { const y = GROUND - 44 - k * 22, q = w * (1 - k * 0.2); c.beginPath(); c.ellipse(x + k * 10, y, q, 17, 0, 0, 7); c.fillStyle = ['#d98f55', '#e8b06f', '#f3d3a0', '#fbefd6'][k]; c.fill(); c.beginPath(); c.ellipse(x + k * 10, y - 4, q * 0.9, 11, 0, 0, 7); c.fillStyle = ['#e7a765', '#7fcfc9', '#9fe3dc', '#c9f4ee'][k]; c.fill(); } for (const [x, k] of [[200, 0], [700, 3], [1080, 5]]) for (let i = 0; i < 6; i++) { const q = (t * 0.12 + i / 6 + k * 0.13) % 1; disc(c, x + Math.sin(q * 6 + k) * 10, GROUND - 90 - q * 210, 10 + q * 26, `rgba(255,255,255,${0.42 * (1 - q)})`); } },
+};
+
+// ---- the features. q (0 to 1) tells how far the change at the start of a round has come.
+const mixed2 = (a, b, q) => a + (b - a) * q;
+function drawFloatingRock(c, x, y, r, t) {
+  const b = Math.sin(t * 1.3) * 1.6; c.save(); c.translate(x, y + b);
+  const g = c.createRadialGradient(0, 0, r * 0.8, 0, 0, r * 1.7); g.addColorStop(0, 'rgba(190,205,255,.42)'); g.addColorStop(1, 'rgba(190,205,255,0)'); disc(c, 0, 0, r * 1.7, g);
+  const pts = Array.from({ length: 13 }, (_, i) => { const a = i / 13 * 6.2832, q = r * (1 + 0.05 * Math.sin(i * 2.4) - 0.03); return [Math.cos(a) * q, Math.sin(a) * q]; });
+  poly(c, pts, '#8d8698', INK, 4); c.save(); c.beginPath(); pts.forEach(([a, d], i) => i ? c.lineTo(a, d) : c.moveTo(a, d)); c.closePath(); c.clip();
+  poly(c, [[-r, -r], [r * 0.1, -r], [-r * 0.16, -r * 0.1], [-r * 0.5, r * 0.5], [-r, r * 0.2]], '#aaa3b4'); poly(c, [[r * 0.24, -r * 0.3], [r, -r * 0.6], [r, r], [-r * 0.2, r], [r * 0.16, r * 0.36]], '#6c6579'); stroke(c, [[-r * 0.16, -r * 0.1], [r * 0.24, -r * 0.3]], 'rgba(40,30,50,.4)', 3); stroke(c, [[-r * 0.5, r * 0.5], [r * 0.16, r * 0.36]], 'rgba(40,30,50,.4)', 3);
+  c.beginPath(); c.moveTo(-r * 1.1, -r * 0.42); c.quadraticCurveTo(-r * 0.6, -r * 0.5, -r * 0.36, -r * 0.34); c.quadraticCurveTo(0, -r * 0.62, r * 0.4, -r * 0.44); c.quadraticCurveTo(r * 0.8, -r * 0.6, r * 1.1, -r * 0.4); c.lineTo(r, -r * 1.2); c.lineTo(-r, -r * 1.2); c.closePath(); c.fillStyle = '#7ba852'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.6; c.stroke(); c.restore();
+  for (const d of [-0.5, -0.1, 0.3, 0.58]) for (const e of [-4, 0, 4]) stroke(c, [[r * d, -r * 0.86 + Math.abs(d) * r * 0.2], [r * d + e, -r * 1.05 + Math.abs(d) * r * 0.2 - (e ? 0 : 5)]], '#5b8430', 2.6);
+  for (const [a, d, z] of [[-0.9, 1.25, 0.1], [0.3, 1.42, 0.14], [0.95, 1.12, 0.08]]) { const w = Math.sin(t * 1.1 + a * 5) * 3; greyRock(c, r * a, r * d + w, r * z); }
+  c.restore();
+}
+function drawBridge(c, x, y, w, h, t, top = -1100) {                   // its chains reach up to `top`, out of sight
+  for (const d of [-1, 1]) for (const e of [0.42, 0.24]) { const X = x + d * w * e; for (let q = y; q > top; q -= 17) { c.beginPath(); c.ellipse(X, q - 8, 4, 8, 0, 0, 7); c.strokeStyle = INK; c.lineWidth = 5.500; c.stroke(); c.strokeStyle = '#9aa0a8'; c.lineWidth = 2.400; c.stroke(); } }
+  const l = x - w / 2; stones(c, l, y, w, h, ['#a08a74', '#b39c84', '#8d7863', '#bda791'], '#5f4c3c', INK, dice(5, 9), 15);
+  box(c, l - 5, y - 5, w + 10, 8, 2, '#c9b49b', INK, 2.6); for (let k = 0; k <= 8; k++) box(c, l + k * (w - 12) / 8, y - 19, 12, 15, 2, '#b39c84', INK, 2.4);
+  for (let k = 0; k < 5; k++) { const X = l + 30 + k * (w - 60) / 4, s = Math.sin(t * 1.4 + k) * 1.5; stroke(c, [[X, y + h], [X + s, y + h + 12 + (k * 7 % 11)]], '#6f9a3a', 3.4); disc(c, X + s, y + h + 14 + (k * 7 % 11), 3.400, '#7fae45'); }
+}
+function drawCrater(c, t, hot) {                                          // the volcano smokes all the time; `hot` is 1 when it is about to erupt
+  const x = MID, y = FD('volcano').y; for (let i = 0; i < 9; i++) { const q = (t * (0.1 + hot * 0.14) + i / 9) % 1; disc(c, x + Math.sin(q * 6 + i) * (8 + q * 24) + q * 26, y - 6 - q * (210 + hot * 90), 11 + q * 38, hot > 0.4 && i % 3 === 0 ? `rgba(226,120,64,${0.5 * (1 - q)})` : `rgba(78,62,70,${0.52 * (1 - q)})`); }
+  const g = c.createRadialGradient(x, y, 4, x, y, 84 + hot * 40); g.addColorStop(0, `rgba(255,160,70,${0.6 + hot * 0.3})`); g.addColorStop(1, 'rgba(255,110,40,0)'); disc(c, x, y, 84 + hot * 40, g);
+  poly(c, [[x - 210, GROUND + 3], [x - 150, GROUND - 16], [x - 92, GROUND - 30], [x - 46, y], [x - 30, y + 3], [x - 16, y + 10], [x + 16, y + 10], [x + 30, y + 3], [x + 46, y], [x + 88, GROUND - 32], [x + 156, GROUND - 14], [x + 212, GROUND + 3]], '#4d3540', INK, 3.6);
+  poly(c, [[x + 16, y + 10], [x + 30, y + 3], [x + 46, y], [x + 88, GROUND - 32], [x + 156, GROUND - 14], [x + 212, GROUND + 3], [x + 40, GROUND + 3]], '#3a2733'); c.beginPath(); c.ellipse(x, y + 5, 34, 7, 0, 0, 7); c.fillStyle = '#ff8f32'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.6; c.stroke(); c.beginPath(); c.ellipse(x, y + 4, 22 + Math.sin(t * 3) * 2, 3.6, 0, 0, 7); c.fillStyle = '#ffe27a'; c.fill();
+  for (const pts of [[[x - 34, y + 4], [x - 58, y + 26], [x - 66, y + 44], [x - 92, y + 58]], [[x + 26, y + 7], [x + 40, y + 30], [x + 62, y + 46]], [[x - 6, y + 11], [x - 14, y + 34], [x + 2, y + 57]]]) { stroke(c, pts, INK, 9); stroke(c, pts, '#e8562a', 6); stroke(c, pts, '#ffc04a', 2.4); }
+}
+function drawLava(c, x, y, r, t) {
+  const g = c.createRadialGradient(x, y, r * 0.5, x, y, r * 2.5); g.addColorStop(0, 'rgba(255,170,60,.9)'); g.addColorStop(1, 'rgba(255,90,30,0)'); disc(c, x, y, r * 2.5, g);
+  c.save(); c.translate(x, y); c.rotate(t * 7); const pts = Array.from({ length: 9 }, (_, i) => { const a = i / 9 * 6.2832, q = r * (i % 2 ? 0.9 : 1.08); return [Math.cos(a) * q, Math.sin(a) * q]; }); poly(c, pts, '#5a2a22', '#2a0f0c', Math.max(2, r * 0.16)); stroke(c, [[-r * 0.7, -r * 0.2], [-r * 0.1, r * 0.1], [r * 0.2, -r * 0.5]], '#ff8f32', r * 0.26); stroke(c, [[-r * 0.1, r * 0.1], [r * 0.3, r * 0.6]], '#ff8f32', r * 0.24); stroke(c, [[-r * 0.1, r * 0.1], [r * 0.7, r * 0.1]], '#ffd36a', r * 0.16); c.restore();
+}
+// The frozen lake lies between the two fronts. `holes` lists [x, how far open].
+function drawIce(c, holes, t) {
+  const a = MID - FRONT, b = MID + FRONT, g = c.createLinearGradient(0, GROUND, 0, GROUND + 60); [[0, '#f2fbff'], [0.16, '#bfe4f2'], [0.6, '#7fbcd8'], [1, '#4f8fb4']].forEach(q => g.addColorStop(...q));
+  c.beginPath(); c.moveTo(a - 16, GROUND); c.lineTo(b + 16, GROUND); c.quadraticCurveTo(b + 4, GROUND + 30, b - 26, GROUND + 62); c.lineTo(a + 26, GROUND + 62); c.quadraticCurveTo(a - 4, GROUND + 30, a - 16, GROUND); c.closePath(); c.fillStyle = g; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+  c.save(); c.clip(); for (let k = 0; k < 30; k++) { const x = a + (k * 211 % (b - a)), y = GROUND + 7 + (k * 13 % 26); stroke(c, [[x, y], [x + 20 + k % 5 * 8, y - 3], [x + 34 + k % 7 * 9, y + 4]], k % 3 ? 'rgba(255,255,255,.75)' : 'rgba(44,104,140,.35)', k % 3 ? 3 : 2); } const s = ((t * 90) % 2600) - 400; poly(c, [[a + s, GROUND], [a + s + 90, GROUND], [a + s + 50, GROUND + 62], [a + s - 40, GROUND + 62]], 'rgba(255,255,255,.28)'); c.restore();
+  for (const [x, q] of holes) { if (q <= 0.02) continue; const w = FD('ice').hole / 2 * q; c.beginPath(); c.moveTo(MID + x - w, GROUND - 1); for (let k = 1; k < 8; k++) c.lineTo(MID + x - w + k * w / 4, GROUND - 1 + (k % 2 ? 1 : -1)); c.lineTo(MID + x + w, GROUND - 1); c.lineTo(MID + x + w - 9 * q, GROUND + 44); c.lineTo(MID + x - w + 9 * q, GROUND + 44); c.closePath(); const z = c.createLinearGradient(0, GROUND, 0, GROUND + 44); z.addColorStop(0, '#1c5578'); z.addColorStop(1, '#0c2b44'); c.fillStyle = z; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); stroke(c, [[MID + x - w + 8, GROUND + 11 + Math.sin(t * 2) * 1.6], [MID + x, GROUND + 9 - Math.sin(t * 2) * 1.6], [MID + x + w - 8, GROUND + 11 + Math.sin(t * 2) * 1.6]], 'rgba(170,224,246,.8)', 3); for (const d of [-1, 1]) { poly(c, [[MID + x + d * w, GROUND - 1], [MID + x + d * (w + 13 * q), GROUND - 9 * q], [MID + x + d * (w + 24 * q), GROUND]], '#f4fcff', INK, 2.2); } }
+}
+// A jet of steam, `q` of its full height. Everything in the 60 pixels of its column is thrown upward.
+function drawJet(c, x, q, top, t) {
+  const X = MID + x, w = FD('geyser').w, y0 = GROUND - 8, H = (y0 - top) * q; for (const [d, z, col] of [[0, 62, '#c98a52'], [0, 46, '#eebf82'], [0, 30, '#7fd3cd']]) { c.beginPath(); c.ellipse(X + d, GROUND - 2, z, z * 0.17, 0, 0, 7); c.fillStyle = col; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.4; c.stroke(); }
+  if (q <= 0.02) return; c.save(); const g = c.createLinearGradient(0, y0, 0, y0 - H); g.addColorStop(0, 'rgba(255,255,255,.82)'); g.addColorStop(0.35, 'rgba(240,252,255,.5)'); g.addColorStop(1, 'rgba(240,252,255,.16)'); c.beginPath(); c.moveTo(X - w * 0.24, y0); c.quadraticCurveTo(X - w * 0.5, y0 - 90, X - w / 2, y0 - Math.min(H, 240)); c.lineTo(X - w / 2, y0 - H); c.lineTo(X + w / 2, y0 - H); c.lineTo(X + w / 2, y0 - Math.min(H, 240)); c.quadraticCurveTo(X + w * 0.5, y0 - 90, X + w * 0.24, y0); c.closePath(); c.fillStyle = g; c.fill();
+  c.setLineDash([14, 12]); c.lineDashOffset = -t * 90 % 26; for (const d of [-1, 1]) stroke(c, [[X + d * w / 2, y0 - 120], [X + d * w / 2, y0 - H]], 'rgba(255,255,255,.8)', 2.6); c.setLineDash([]);
+  for (let i = 0; i < 22; i++) { const u = (t * 0.62 + i * 0.137) % 1, y = y0 - u * H; if (y < top) continue; disc(c, X + Math.sin(i * 2.4 + t * 3) * w * 0.3, y, 7 + u * 15 + i % 4 * 2, `rgba(255,255,255,${0.62 * (1 - u * 0.75)})`); } c.restore();
+}
+
+// ---- icons of the battlefields, in a 64 x 64 box
+const FIELD_ICONS = {
+  valley(c) { disc(c, 46, 17, 9, '#ffe9ad', INK, 2.6); poly(c, [[4, 50], [20, 20], [30, 36], [38, 26], [58, 50]], '#8ea6c2', INK, 3); c.beginPath(); c.moveTo(2, 60); c.quadraticCurveTo(18, 40, 34, 50); c.quadraticCurveTo(48, 58, 62, 46); c.lineTo(62, 62); c.lineTo(2, 62); c.closePath(); c.fillStyle = '#86b05a'; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); },
+  rock(c) { c.save(); c.translate(32, 31); c.scale(0.46, 0.46); drawFloatingRock(c, 0, 0, 44, 0); c.restore(); for (const d of [-1, 1]) poly(c, [[32 + d * 24, 54], [32 + d * 31, 49], [32 + d * 31, 59]].map(([x, y]) => [64 - x, y]), '#ffd75e', INK, 2.2); },
+  bridge(c) { for (const x of [14, 50]) { stroke(c, [[x, 2], [x, 30]], INK, 6); stroke(c, [[x, 2], [x, 30]], '#9aa0a8', 2.6); } box(c, 4, 28, 56, 14, 2, '#b39c84', INK, 3); for (const x of [6, 20, 34, 48]) box(c, x, 21, 9, 8, 1, '#c9b49b', INK, 2.2); poly(c, [[24, 48], [32, 60], [40, 48]], '#ffd75e', INK, 2.4); },
+  volcano(c) { for (const [x, y, r] of [[28, 12, 8], [38, 8, 9], [46, 15, 7]]) disc(c, x, y, r, '#8a7680'); poly(c, [[3, 60], [22, 26], [42, 26], [61, 60]], '#5a3a4c', INK, 3); poly(c, [[22, 26], [42, 26], [37, 40], [33, 33], [29, 46], [25, 34]], '#ff8f32', INK, 2.4); disc(c, 12, 20, 5.500, '#ffb14a', INK, 2.4); disc(c, 55, 24, 5, '#ffb14a', INK, 2.4); },
+  ice(c) { c.beginPath(); c.ellipse(32, 40, 29, 17, 0, 0, 7); c.fillStyle = '#bfe4f2'; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); for (const x of [20, 45]) { c.beginPath(); c.ellipse(x, 42, 8.500, 4.500, 0, 0, 7); c.fillStyle = '#1c5578'; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.4; c.stroke(); } stroke(c, [[14, 32], [30, 30]], '#fff', 3); snowflake(c, 32, 14, 11, INK, 5); snowflake(c, 32, 14, 11, '#eaf9ff', 2.4); },
+  geyser(c) { for (const [x, y, r] of [[32, 12, 11], [22, 18, 8], [43, 19, 8], [32, 27, 9], [31, 38, 7]]) disc(c, x, y, r + 2, INK); for (const [x, y, r] of [[32, 12, 11], [22, 18, 8], [43, 19, 8], [32, 27, 9], [31, 38, 7]]) disc(c, x, y, r, '#f2fbff'); poly(c, [[28, 54], [29, 34], [35, 34], [36, 54]], '#dff6fa'); c.beginPath(); c.ellipse(32, 54, 24, 7, 0, 0, 7); c.fillStyle = '#d98f55'; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); c.beginPath(); c.ellipse(32, 53, 13, 3.4, 0, 0, 7); c.fillStyle = '#7fd3cd'; c.fill(); },
+};
+
+// ---- icons of the curses: pale shapes on a dark card
+const CINK = '#1a0d26', glassy = (c, x, y, r) => { disc(c, x, y, r, 'rgba(178,226,255,.75)', CINK, 3); disc(c, x - r * 0.3, y - r * 0.34, r * 0.26, '#fff'); stroke(c, [[x + r * 0.1, y + r * 0.62], [x + r * 0.56, y + r * 0.2]], 'rgba(255,255,255,.9)', 2.6); };
+const CURSE_ICONS = {
+  brittle(c) { greyRock(c, 32, 32, 25); stroke(c, [[34, 6], [26, 22], [37, 30], [25, 42], [33, 58]], CINK, 6); stroke(c, [[34, 6], [26, 22], [37, 30], [25, 42], [33, 58]], '#d6b4ff', 2.4); stroke(c, [[37, 30], [52, 24]], CINK, 4.500); },
+  cracked(c) { stones(c, 8, 12, 48, 46, ['#8f86a6', '#a79fbd', '#7c7392'], '#3c3350', CINK, dice(3, 3), 15); stroke(c, [[38, 10], [30, 24], [40, 34], [27, 46], [32, 60]], CINK, 7); stroke(c, [[38, 10], [30, 24], [40, 34], [27, 46], [32, 60]], '#c98aff', 2.8); },
+  rot(c) { box(c, 16, 20, 32, 40, 2, '#8f86a6', CINK, 3); for (const x of [16, 27, 38]) box(c, x, 12, 10, 9, 1, '#a79fbd', CINK, 2.6); for (const [x, l] of [[18, 24], [26, 34], [35, 20], [43, 30]]) { c.beginPath(); c.moveTo(x - 4.500, 20); c.lineTo(x - 4.500, 20 + l); c.arc(x, 20 + l, 4.500, Math.PI, 0, true); c.lineTo(x + 4.500, 20); c.closePath(); c.fillStyle = '#8fdc5a'; c.fill(); c.strokeStyle = CINK; c.lineWidth = 2.2; c.stroke(); } },
+  butter(c) { greyRock(c, 40, 18, 13); for (const [x, y] of [[24, 12], [20, 20], [25, 27]]) stroke(c, [[x - 12, y], [x - 2, y]], '#d6b4ff', 3); c.beginPath(); c.moveTo(12, 46); c.quadraticCurveTo(30, 34, 54, 44); c.quadraticCurveTo(60, 50, 52, 54); c.quadraticCurveTo(46, 52, 45, 59); c.quadraticCurveTo(41, 63, 38, 56); c.quadraticCurveTo(34, 52, 28, 56); c.quadraticCurveTo(16, 60, 12, 46); c.closePath(); c.fillStyle = '#ffd75e'; c.fill(); c.strokeStyle = CINK; c.lineWidth = 3; c.stroke(); stroke(c, [[20, 46], [38, 43]], '#fff3b8', 3); },
+  rust(c) { poly(c, spikes(32, 32, 28, 9, 0.76), '#b5683a', CINK, 3); disc(c, 32, 32, 11, '#2a1838', CINK, 3); for (const [x, y, r] of [[18, 24, 4], [44, 18, 3.400], [47, 42, 4.400], [24, 48, 3.200]]) disc(c, x, y, r, '#7a3f22'); stroke(c, [[16, 50], [50, 14]], CINK, 9); stroke(c, [[16, 50], [50, 14]], '#d6b4ff', 4); },
+  smallfry(c) { c.setLineDash([7, 6]); c.beginPath(); c.arc(28, 28, 22, 0, 7); c.strokeStyle = '#d6b4ff'; c.lineWidth = 4; c.stroke(); c.setLineDash([]); stroke(c, [[14, 14], [42, 42]], CINK, 9); stroke(c, [[14, 14], [42, 42]], '#ff6a6a', 4.500); greyRock(c, 50, 51, 9); },
+  glass(c) { glassy(c, 30, 32, 24); stroke(c, [[36, 10], [44, 22], [38, 30]], CINK, 3); poly(c, [[50, 8], [60, 4], [57, 16]], 'rgba(178,226,255,.9)', CINK, 2.4); poly(c, [[55, 24], [63, 26], [57, 33]], 'rgba(178,226,255,.9)', CINK, 2.4); },
+  backfire(c) { c.beginPath(); c.arc(32, 36, 19, -2.7, 1.9); c.strokeStyle = CINK; c.lineWidth = 14; c.stroke(); c.strokeStyle = '#ff8f4a'; c.lineWidth = 8; c.stroke(); poly(c, [[4, 34], [14, 16], [28, 32]], '#ff8f4a', CINK, 3); drawFlame(c, 34, 48, 26, 0.3); },
+  silence(c) { c.save(); c.translate(32, 32); c.rotate(-0.12); box(c, -19, -26, 38, 52, 5, '#fbeecb', CINK, 3); box(c, -14, -21, 28, 20, 3, '#8f86a6', CINK, 2.4); for (const y of [6, 13]) stroke(c, [[-12, y], [11, y]], '#b9a98a', 3); c.restore(); stroke(c, [[10, 54], [54, 10]], CINK, 10); stroke(c, [[10, 54], [54, 10]], '#c98aff', 5); },
+  leech(c) { c.beginPath(); c.moveTo(32, 4); c.bezierCurveTo(44, 22, 54, 32, 54, 42); c.arc(32, 42, 22, 0, Math.PI); c.bezierCurveTo(10, 32, 20, 22, 32, 4); c.closePath(); c.fillStyle = '#e2455a'; c.fill(); c.strokeStyle = CINK; c.lineWidth = 3; c.stroke(); stroke(c, [[32, 32], [32, 54]], CINK, 11); stroke(c, [[21, 43], [43, 43]], CINK, 11); stroke(c, [[32, 34], [32, 52]], '#b8f59a', 6); stroke(c, [[23, 43], [41, 43]], '#b8f59a', 6); },
+  marked(c) { disc(c, 32, 32, 27, '#2a1838', CINK, 3); disc(c, 32, 32, 23, null, '#ff6a6a', 5); disc(c, 32, 32, 12, null, '#ff6a6a', 5); disc(c, 32, 32, 4, '#ffd9d9'); for (const [a, b] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) stroke(c, [[32 + a * 18, 32 + b * 18], [32 + a * 31, 32 + b * 31]], '#ffd9d9', 4); },
+  blindfold(c) { c.beginPath(); c.moveTo(3, 32); c.quadraticCurveTo(32, 2, 61, 32); c.quadraticCurveTo(32, 60, 3, 32); c.closePath(); c.fillStyle = '#f2ebff'; c.fill(); c.strokeStyle = CINK; c.lineWidth = 3; c.stroke(); disc(c, 32, 31, 11, '#8a5bd0', CINK, 3); poly(c, [[1, 14], [63, 7], [63, 27], [1, 34]], '#4b2f6e', CINK, 3); stroke(c, [[6, 21], [58, 15]], '#8a64b8', 3); stroke(c, [[6, 28], [58, 22]], '#8a64b8', 3); },
+};
+const drawSign = (c, set, id, x, y, size) => { c.save(); c.translate(x, y); c.scale(size / 64, size / 64); set[id](c); c.restore(); };
+// The mark on a cursed part of a fortress. x, y: its middle.
+function drawMarkOn(c, x, y, t) { const r = 21 + Math.sin(t * 4) * 2; disc(c, x, y, r + 4, 'rgba(26,13,38,.55)'); disc(c, x, y, r, null, CINK, 8); disc(c, x, y, r, null, '#ff6a6a', 4.500); disc(c, x, y, r * 0.42, null, CINK, 7); disc(c, x, y, r * 0.42, null, '#ff6a6a', 4); for (const a of [0, 1.5708, 3.1416, 4.7124]) { const q = a + t * 0.5; stroke(c, [[x + Math.cos(q) * r * 0.75, y + Math.sin(q) * r * 0.75], [x + Math.cos(q) * r * 1.3, y + Math.sin(q) * r * 1.3]], '#ffd9d9', 3.6); } }
+
 /* ============================================================================
    3. GAME
    The match on screen: steps, aiming, camera, animation, effects and sound.
@@ -2357,7 +2640,12 @@ const lockedIn = seat => game.G.in[seat][game.shown] ?? (game.duo ? teamSealed(s
 const catapultX = seat => MID - SIDE_DIR[sideNow(seat)] * launchX(game.S, seat);
 const twistNow = () => game.S ? twistOf(game.S) : null, twistIs = id => twistNow()?.twist === id;
 const inVolley = () => game.S.phase === 'aim' && twistIs('volley');
-const foggy = () => !!game.S && game.S.phase === 'aim' && twistIs('fog') && !game.play && !outcome();      // Fog lives only on the screen
+// Fog lives only on the screen, and so does the curse that blindfolds one player.
+const blind = () => !!game.S && cursed(game.S, game.seat, 'blindfold');
+const foggy = () => !!game.S && game.S.phase === 'aim' && (twistIs('fog') || (blind() && !game.curtain)) && !game.play && !outcome();
+const choosing = S => S.phase === 'draft' || S.phase === 'curse';         // picking a card, or a curse for the opponent
+const optionsNow = () => game.S.phase === 'curse' ? curseOffers(game.S, game.seat) : offersFor(game.S, game.seat);
+const choose = id => submit([game.S.phase === 'curse' ? 'c' : 'p', id]);
 const canAct = () => settled() && !game.curtain && !game.gift && !answered(game.seat) && (game.mode !== 'online' || net.connected) && !(game.duo && teamCovered());
 const canAim = () => canAct() && game.S.phase === 'aim';
 const nameOf = side => game.G.n[side];
@@ -2376,7 +2664,7 @@ function startMatch(G) {
   showScreen(null);
   if (game.mode === 'online' && holy(S, 1 - mySide()) && !holy(S, mySide()) && !n) omen('FIGHTING A GOD IS UNFAIR !');
   const keep = game.keepSight; game.keepSight = null;
-  if (S.events && !n && !outcome() && !G.in.some(l => l.length)) openGift('start', !$('omen').hidden);
+  if ((S.events || S.field) && !n && !outcome() && !G.in.some(l => l.length)) openGift('start', !$('omen').hidden);
   if (outcome()) finishMatch(); else beginStep([]);
   const half = game.keepFirst; game.keepFirst = null;
   if (half && half.no === G.no && half.step === n && inVolley() && !answered(game.seat) && isLegal(S, game.seat, half.shot)) { game.first = half.shot; nextSize(); refreshHud(); saveRoom(); }
@@ -2389,7 +2677,7 @@ function startMatch(G) {
 function beginStep(start) {
   const { S, G } = game;
   game.look = false; game.first = null; game.chargeFrom = game.charge = null; game.deadline = null; game.sight = G.f.map(() => false); zoomBack();
-  game.left = G.time ? (S.phase === 'draft' ? DRAFT_SECONDS : G.time * (inVolley() ? 2 : 1)) : 0;
+  game.left = G.time ? (choosing(S) ? DRAFT_SECONDS : G.time * (inVolley() ? 2 : 1)) : 0;
   game.ticks = start.map((e, i) => ({ ...e, at: performance.now() + 250 + i * 160 }));
   // Whirlwinds: show them where they stood before this round began; the ticks below then move them.
   for (const side of [0, 1]) {
@@ -2405,7 +2693,7 @@ function beginStep(start) {
   }
   if (game.mode === 'local' && !game.gift) passScreen();
   if (game.mode === 'computer') computerTurn();
-  document.title = game.mode === 'online' ? (S.phase === 'draft' ? 'Choose a card! Fortress Battle' : `Round ${S.round}: aim! Fortress Battle`) : 'Fortress Battle';
+  document.title = game.mode === 'online' ? (S.phase === 'draft' ? 'Choose a card! Fortress Battle' : S.phase === 'curse' ? 'Curse your opponent! Fortress Battle' : `Round ${S.round}: aim! Fortress Battle`) : 'Fortress Battle';
   refreshDraft(); refreshHud();
 }
 
@@ -2464,11 +2752,11 @@ function submit(m, last = false) {
     }
     if (game.first && m !== game.first) m = [...game.first, ...m];
   }
-  if (m[0] !== 'p' && game.sight[game.seat] && !usedSight(m)) m = [...m, 1];              // tells the other side, once the round is played
+  if (m[0] !== 'p' && m[0] !== 'c' && game.sight[game.seat] && !usedSight(m)) m = [...m, 1];              // tells the other side, once the round is played
   if (!canAct() || !isLegal(game.S, game.seat, m)) return;
   game.first = null;
   if (game.duo) teamLock(m); else game.G.in[game.seat].push(m);
-  game.chargeFrom = game.charge = null; sound.creak(null); sound.play(m[0] === 'p' ? 'pick' : 'lock'); zoomBack();
+  game.chargeFrom = game.charge = null; sound.creak(null); sound.play(m[0] === 'p' ? 'pick' : m[0] === 'c' ? 'curse' : 'lock'); zoomBack();
   saveRoom();
   if (game.duo) return teamAfter();
   if (game.mode === 'online') sendNews();
@@ -2497,8 +2785,8 @@ function nextStep() {
   while (game.shown < game.done) {
     const inputs = G.in.map(l => l[game.shown]), r = playStep(game.S, inputs, { record: true }), hands = structuredClone(game.S.hand);
     if (game.shown < game.done - 1) { arrive(r); continue; }
-    if (r.picks) { game.reveal = { r, until: performance.now() + REVEAL_MS }; sound.play('reveal'); refreshDraft(); refreshHud(); return; }
-    if (inputs.every(m => m[0] === '-')) { shout('Nobody fired'); arrive(r); return afterStep(r); }
+    if (r.picks) { game.reveal = { r, until: performance.now() + REVEAL_MS + (r.cursing ? 1400 : 0) }; sound.play(r.cursing ? 'curse' : 'reveal'); refreshDraft(); refreshHud(); return; }
+    if (inputs.every(m => m[0] === '-') && !r.lava.length) { shout('Nobody fired'); arrive(r); return afterStep(r); }
     game.play = { r, hands, start: null, next: 0, dealt: [0, 0], look: null, kite: [...game.S.kite] };
     inputs.forEach((m, seat) => { const [w, a, p] = shotsOf(m).at(-1) ?? ['-']; if (w !== '-') game.lastShot[seat] = { weapon: w, angle: a, power: p, paths: r.paths.filter(q => q.s === seat && !q.back && !q.ember) }; });
     game.look = false; game.holder = null; $('herald').classList.remove('on'); refreshHud();
@@ -2533,7 +2821,7 @@ function computerTurn() {
     if (game.G !== G || game.shown !== shown || outcome() || answered(1)) return;
     G.in[1].push(m);
     if (!complete()) refreshHud();
-  }, game.S.phase === 'draft' ? 700 + Math.random() * 900 : 1400 + Math.random() * 2600);
+  }, choosing(game.S) ? 700 + Math.random() * 900 : 1400 + Math.random() * 2600);
 }
 
 // ---- charging and locking in -------------------------------------------------
@@ -2568,7 +2856,7 @@ function resize() {
   canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
   camera.deck = $('hud').hidden ? 0 : $('deck').offsetHeight;
   camera.close = Math.min((h - camera.deck) / 664, w / 900);
-  camera.full = Math.min(camera.close, Math.max(w / (WORLD_W + 70), 0.25));
+  camera.full = Math.min(camera.close, w / (WORLD_W + 70));               // the whole valley, also on an upright phone
   const s = Math.min(3, Math.max(1, Math.ceil(camera.close * dpr * 2) / 2));
   if (s !== camera.art) { camera.art = s; forts[0].key = forts[1].key = ''; }
 }
@@ -2577,9 +2865,7 @@ function moveCamera(dt) {
   const { play, S } = game, inMenu = !game.G, goal = inMenu ? 0 : play || outcome() ? 1 : foggy() ? 0 : camera.want, ease = (v, to, speed) => v + (to - v) * (1 - Math.exp(-dt * speed)), first = camera.x === null;
   camera.zoom = first && !play ? goal : ease(camera.zoom, goal, play ? 4 : 7);
   if (Math.abs(camera.zoom - goal) < 0.002) camera.zoom = goal;
-  const far = S && !play && game.sight[game.seat] && !game.curtain && !answered(game.seat) ? Math.min(camera.full, camera.w / (WORLD_W + 70)) : camera.full;   // Far Sight shows the whole path, also on an upright phone
-  camera.far = first ? far : ease(camera.far ?? far, far, 6);
-  camera.scale = camera.close * Math.pow(camera.far / camera.close, camera.zoom);
+  camera.scale = camera.close * Math.pow(camera.full / camera.close, camera.zoom);
   camera.vw = camera.w / camera.scale; camera.vh = camera.h / camera.scale;
   const home = side => side ? WORLD_W + 40 - camera.vw : -40;
   let x = 0;
@@ -2593,7 +2879,7 @@ function moveCamera(dt) {
 function setZoom(z, save = true) { if (game.G && foggy()) return; game.zoomBack = null; camera.want = fit(z, 0, 1); if (save) homeStore.set('zoom', camera.want.toFixed(2)); refreshHud(); }
 const zoomName = () => ZOOMS.reduce((a, b) => Math.abs(b[1] - camera.want) < Math.abs(a[1] - camera.want) ? b : a);
 function cycleZoom() { if (foggy()) return; const i = ZOOMS.indexOf(zoomName()); setZoom(ZOOMS[(i + 2) % 3][1]); sound.play('click'); }
-const minScale = () => Math.max(1, 0.62 / camera.scale);                   // keeps boulders, arrow and badge readable when zoomed out
+const minScale = () => Math.max(1, Math.min(3.1, 0.62 / camera.scale));    // keeps boulders, arrow and badge readable when zoomed out
 
 // ---- effects -----------------------------------------------------------------
 const twist = [null, null], rung = [-9999, -9999];                         // whirlwinds as drawn: { part, left, x }; when each side's chimes last rang
@@ -2650,8 +2936,10 @@ function showChange(e, big) {
     for (let i = 0; i < 7; i++) fx.push({ kind: 'spark', x: x + rand(-20, 20), y: y + rand(0, PARTS[e.part].h), vx: rand(-12, 12), vy: rand(-70, -25), g: 0, r: rand(5, 10), col: '#a5e88a', age: 0, life: rand(0.8, 1.5) });
     if (e.why === 'phoenix') { callCard('phoenix', x, y - 50); ring(x, y + 30, 110, '#ffd25e', 0.8); sound.play('pickup'); }
     if (e.why === 'spring' || e.why === 'rain') callCard(e.why, x, y - 44);
+    if (e.why === 'leech') floatText('Leech', x, y - 40, '#d6b4ff', 27);
   } else if (e.k === 'hurt') {
     game.hp[e.side][e.part] -= e.amount;
+    if (CURSES[e.why]) { floatText(CURSES[e.why].name, x, y - 40, '#d6b4ff', 27); sound.play('curse'); ring(x, y + 30, 80, '#c98aff', 0.6); }
     if (!big) floatText('-' + e.amount, x + rand(-8, 8), y - 6, CARDS[e.why]?.el === 'fire' ? '#ffb14a' : '#fff', size);
     if (BURNS.includes(e.why)) { callCard(e.why, x, y - 42); sound.play('burn'); for (let i = 0; i < 6; i++) fx.push({ kind: 'spark', x: x + rand(-16, 16), y: y + rand(0, 60), vx: rand(-20, 20), vy: rand(-90, -30), g: 0, r: rand(5, 10), col: '#ffb14a', age: 0, life: rand(0.5, 1) }); }
     if (['vengeance', 'whiteheat', 'aftershock', 'glacier'].includes(e.why)) callCard(e.why, x, y - 42);
@@ -2668,6 +2956,14 @@ function playEvent(e, play) {
   if (e.k === 'heal') return showChange(e);
   if (e.k === 'explode') { floatText('Explosion!', x, y - 40, '#ffd75e', 40); sound.play('hit', 'fire'); sound.play('down'); ring(x, y, 210, '#ffd25e', 0.7); ring(x, y, 130, '#fff6dc', 0.5); burst(x, y, 'fire', 34, 420); for (let i = 0; i < 9; i++) fx.push({ kind: 'puff', x: x + rand(-40, 40), y: y + rand(-34, 34), vx: rand(-60, 60), vy: rand(-60, 20), g: 0, r: rand(26, 46), col: ['#ffb14a', '#ff8a2b', '#5a4844'][i % 3], age: 0, life: rand(0.5, 0.9) }); shake = Math.max(shake, 11); return; }
   if (e.k === 'rubble') { const bx = partX(e.side, e.part), by = partTop(e.part) + 12, T = 0.6; for (let i = 0; i < 6; i++) fx.push({ kind: 'chip', x, y, vx: (bx - x) / T + rand(-30, 30), vy: (by - y) / T - 0.5 * 520 * T + rand(-30, 30), g: 520, r: rand(7, 13), spin: rand(-9, 9), a: 0, col: ['#a67545', '#8f8675', '#6d4a29'][i % 3], ink: INK, age: 0, life: T }); return; }
+  if (e.k === 'stopped') { sound.play('thud'); ring(x, y, 60, '#fff'); burst(x, y, 'earth', 10, 230); return void floatText('Blocked!', x, y - 34, '#fff', 28); }
+  if (e.k === 'jet') { sound.play('hiss'); for (let i = 0; i < 9; i++) fx.push({ kind: 'puff', x: x + rand(-20, 20), y: y + rand(-10, 20), vx: rand(-30, 30), vy: rand(-260, -120), g: 0, r: rand(8, 18), col: '#ffffff', age: 0, life: rand(0.4, 0.8) }); return; }
+  if (e.k === 'slide') { sound.play('crack'); fx.push({ kind: 'slide', x, y, x0: x, to: MID + e.to, v: e.v, brake: e.brake, r: e.r, w: e.w, el: e.ember ? 'fire' : G.f[e.by], dress: dressing(e.by), vx: 0, vy: 0, g: 0, age: 0, life: 9 }); return; }
+  if (e.k === 'sink') { sound.play('splash'); ring(x, GROUND, 60, '#bfe4f2'); for (let i = 0; i < 14; i++) fx.push({ kind: 'spark', x: x + rand(-14, 14), y: GROUND, vx: rand(-90, 90), vy: rand(-300, -120), g: 620, r: rand(5, 9), col: i % 2 ? '#dff4ff' : '#8fd0ea', age: 0, life: rand(0.5, 0.9) }); return void floatText('Gone!', x, GROUND - 46, '#d3f4ff', 26); }
+  if (e.k === 'erupt') { sound.play('erupt'); shake = Math.max(shake, 12); ring(x, y, 150, '#ffb14a', 0.7); burst(x, y, 'fire', 30, 520); for (let i = 0; i < 10; i++) fx.push({ kind: 'puff', x: x + rand(-26, 26), y: y + rand(-20, 6), vx: rand(-60, 60), vy: rand(-230, -60), g: 0, r: rand(20, 40), col: i % 2 ? '#4a3a44' : '#7a4a44', age: 0, life: rand(0.8, 1.5) }); return; }
+  if (e.k === 'lavahit') { sound.play('hit', 'fire'); play.at = null; shake = Math.max(shake, 8); ring(x, y, 90, '#ffb14a'); burst(x, y, 'fire', 20, 330); return void floatText('Lava!', x, y - 46, '#ffb14a', 28); }
+  if (e.k === 'lavaout' || e.k === 'quench') { sound.play('thud'); burst(x, y, 'fire', e.k === 'quench' ? 14 : 7, 200); for (let i = 0; i < 4; i++) fx.push({ kind: 'puff', x: x + rand(-14, 14), y, vx: rand(-20, 20), vy: rand(-70, -30), g: 0, r: rand(10, 20), col: '#5a4844', age: 0, life: rand(0.6, 1) }); return; }
+  if (e.k === 'slip') { sound.play('boing'); return void floatText('It slipped!', x, y - 30, '#d6b4ff', 30); }
   if (e.k === 'bounce') { sound.play('boing'); fx.push({ kind: 'wobble', x, y: GROUND, vx: 0, vy: 0, g: 0, r: e.r, age: 0, life: 0.8 }); return; }
   if (e.k === 'toss') { callCard('updraft', x, y - 34); sound.play('airy'); ring(x, y, 46, '#eadfff'); return breeze(x, y, 9, true); }
   if (e.k === 'slow') { callCard('headwind', x, y - 34); sound.play('airy'); return breeze(x, y, 9, false); }
@@ -2750,10 +3046,11 @@ function drawSide(side, faction, hp, S, t, team) {
 }
 // Four catapults need names. The rear one's hangs under its own side, the front one's points to the middle.
 function drawNames() {
-  const { G } = game, size = fit(13 / camera.scale, 15, 27), k = size / 15, y = GROUND + 8 + size * 0.72;      // about 13 pixels on screen, whatever the zoom
+  // About 13 pixels on screen, whatever the zoom. So far out as on an upright phone the soil is too thin for them: then they go above the fortress.
+  const { G } = game, high = camera.scale < 0.24, size = high ? 10.5 / camera.scale : fit(13 / camera.scale, 15, 27), k = size / 15;
   ctx.font = `800 ${size}px "Trebuchet MS", "Segoe UI", sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   for (const seat of seatsNow()) {
-    const mine = seat === game.seat, side = sideNow(seat), text = mine ? 'You' : G.n[seat], w = ctx.measureText(text).width + size * 0.9, front = seat & 1, inward = front ? 1 : -1, edge = catapultX(seat) + SIDE_DIR[side] * (front ? -46 : 26), x = SIDE_DIR[side] * inward > 0 ? edge : edge - w;
+    const mine = seat === game.seat, side = sideNow(seat), text = mine ? 'You' : G.n[seat], w = ctx.measureText(text).width + size * 0.9, front = seat & 1, inward = front ? 1 : -1, edge = catapultX(seat) + SIDE_DIR[side] * (front ? -46 : 26), x = high ? side ? camera.x + camera.vw - w - size * 0.4 : camera.x + size * 0.4 : SIDE_DIR[side] * inward > 0 ? edge : edge - w, y = high ? GROUND - 470 - (front ? 0 : size * 1.62) : GROUND + 8 + size * 0.72;
     box(ctx, x, y - size * 0.72, w, size * 1.44, size * 0.4, FACTIONS[G.f[seat]].main, INK, 2.6 * k); box(ctx, x + 1.6 * k, y - size * 0.72 + 1.6 * k, w - 3.2 * k, size * 1.44 - 3.2 * k, size * 0.32, null, mine ? '#ffe14d' : TEAM_COLOR[side], 1.8 * k);
     ctx.fillStyle = '#fff'; ctx.fillText(text, x + size * 0.45, y + size * 0.06);
   }
@@ -2774,6 +3071,42 @@ function drawGhost(paths) {
   ctx.fillStyle = 'rgba(255,250,232,.6)';
   for (const p of paths) for (let i = 0; i < p.pts.length; i += 16) { ctx.beginPath(); ctx.arc(MID + p.pts[i], p.pts[i + 1], 2.6 * k, 0, 7); ctx.fill(); }
 }
+/* The feature of the battlefield. At the start of a round it moves from where it was to where it is now. What lies on the ground
+   is drawn first, behind the fortresses; what hangs in the air comes after them. */
+const scene = { key: '', match: '', from: null, to: null, at: 0 };
+const PLACE_MS = 1300;
+function paintField(S, now, t, play, time, above) {
+  const match = [game.G.no, S.seed, S.field].join(), key = match + JSON.stringify(S.spot), n = FD(S.field);
+  if (scene.key !== key) {
+    Object.assign(scene, { from: scene.match === match ? scene.to : null, to: S.spot, at: now, key, match });
+    if (S.spot && settled()) sound.play({ rock: 'grind', bridge: 'grind', ice: 'crack', geyser: 'hiss' }[S.field]);
+  }
+  const { from, to } = scene, raw = calm.matches ? 1 : fit((now - scene.at) / PLACE_MS, 0, 1), q = raw * raw * (3 - 2 * raw), a = from ?? to;
+  if (!to && S.field !== 'volcano' && S.field !== 'ice') return;
+  if (!above) {
+    if (S.field === 'ice') { const first = fit(raw * 2, 0, 1), then = fit(raw * 2 - 1, 0, 1); drawIce(ctx, to ? [...(from && first < 1 ? [[-from.d, 1 - first], [from.d, 1 - first]] : []), [-to.d, from ? then : first], [to.d, from ? then : first]] : [], t); }
+    if (S.field === 'volcano') {
+      const next = play && time > -1 ? play.r.events.find(e => e.k === 'erupt' && e.t > time - 0.5) : null, hot = next ? fit(1 - Math.abs(next.t - time) / 0.45, 0, 1) : 0;
+      if (next && hot > 0 && play.rumbled !== next) { play.rumbled = next; sound.play('rumble'); } if (hot > 0.05) shake = Math.max(shake, 2.5 * hot);
+      drawCrater(ctx, t, hot);
+    }
+    return;
+  }
+  if (S.field === 'rock') drawFloatingRock(ctx, MID + mixed2(a.x, to.x, q), from ? mixed2(a.y, to.y, q) : mixed2(-160, to.y, q), n.r, t);
+  if (S.field === 'bridge') drawBridge(ctx, MID + mixed2(a.x, to.x, q), from ? mixed2(a.y, to.y, q) : mixed2(-80, to.y, q), n.w, n.h, t, Math.min(-1100, camera.y - 30));
+  if (S.field === 'geyser') { const top = Math.min(-420, camera.y - 20); if (from && raw < 0.5) for (const d of [-from.d, from.d]) drawJet(ctx, d, 1 - raw * 2, top, t); for (const d of [-to.d, to.d]) drawJet(ctx, d, from ? fit(raw * 2 - 1, 0, 1) : raw, top, t); }
+}
+// Lava bombs glow and trail smoke. Nobody sees them coming before the eruption.
+function drawBombs(play, time, t, dt) {
+  const k = minScale();
+  for (const q of play.r.lava) {
+    const end = q.end ?? 99, u = time - q.t0; if (u < 0 || time > end) continue;
+    const i = Math.min(q.pts.length / 2 - 1, Math.floor(u * 60)), j = Math.min(q.pts.length / 2 - 1, i + 1), z = u * 60 - i, x = MID + q.pts[i * 2] + (q.pts[j * 2] - q.pts[i * 2]) * z, y = q.pts[i * 2 + 1] + (q.pts[j * 2 + 1] - q.pts[i * 2 + 1]) * z;
+    if (Math.random() < dt * 50) fx.push({ kind: 'puff', x: x + rand(-5, 5), y: y + rand(-5, 5), vx: rand(-12, 12), vy: rand(-30, 0), g: 0, r: q.r * k * rand(0.7, 1.2), col: Math.random() < 0.4 ? '#ff8f32' : '#4a3a40', age: 0, life: rand(0.5, 0.9) });
+    drawLava(ctx, x, y, q.r * k * 1.1, t);
+  }
+}
+
 function drawFx(dt) {
   const k = minScale(), floaty = game.G && twistIs('lowgrav');
   for (let i = fx.length - 1; i >= 0; i--) {
@@ -2785,6 +3118,11 @@ function drawFx(dt) {
     const q = p.age / p.life;
     ctx.globalAlpha = q < 0.6 ? 1 : (1 - q) / 0.4;
     if (p.kind === 'zap') { ctx.globalAlpha = Math.random() < 0.18 ? 0.35 : q < 0.5 ? 1 : (1 - q) * 2; zigzag(ctx, p.pts, p.w * k); }
+    else if (p.kind === 'slide') {                                       // on the ice, ever slower
+      const d = p.to < p.x0 ? -1 : 1, way = Math.abs(p.to - p.x0), s = Math.min(way, p.v * p.age - p.brake * p.age * p.age / 2); ctx.globalAlpha = 1; p.x = p.x0 + d * s; if (s >= way - 0.5 || p.v - p.brake * p.age <= 0) p.age = p.life;
+      dress = p.dress; drawAmmo(ctx, p.el, p.x, p.y, p.r * k * sizeOf(), p.age * 9 * d); dress = '';
+      if (Math.random() < dt * 40) fx.push({ kind: 'puff', x: p.x - d * p.r, y: GROUND - 4, vx: -d * rand(10, 60), vy: rand(-50, -10), g: 0, r: rand(5, 11), col: '#ffffff', age: 0, life: 0.5 });
+    }
     else if (p.kind === 'wobble') { ctx.globalAlpha = 1; drawWobble(ctx, p.x, q, p.r, FACTIONS[FACTION_IDS.find(f => fortOf(p.x > MID ? 1 : 0).split('+').includes(f))].turf); }
     else if (p.kind === 'puff') { ctx.globalAlpha *= 0.65; disc(ctx, p.x, p.y, p.r * (0.6 + q), p.col); }
     else if (p.kind === 'ring') { ctx.globalAlpha = 1 - q; disc(ctx, p.x, p.y, p.r * (0.3 + q), null, p.col, (6 * (1 - q) + 1) * k); }
@@ -2861,10 +3199,11 @@ function frame(now) {
 
   const f = G ? [0, 1].map(side => FACTION_IDS.find(e => fortOf(side).split('+').includes(e))) : menuForts, width = G ? WORLD_W : Math.round(camera.vw / 50) * 50;      // the title screen squeezes both lands into one view
   paintLand(f, camera.art > 2 ? 2 : camera.art, width);
-  drawBackdrop(ctx, f, camera.x - 20, camera.y - 20, camera.vw + 40, camera.vh + 40, t, width);
+  drawBackdrop(ctx, f, camera.x - 20, camera.y - 20, camera.vw + 40, camera.vh + 40, t, width, S?.field);
   drawGround(ctx, camera.x - 20, camera.vw + 40);
+  if (S?.field) paintField(S, now, t, play, time, false);
   const special = G ? twistNow() : null, volley = special?.twist === 'volley' && S.phase === 'aim' ? TW('volley').gap * STEP : 0;
-  if (special && S.phase !== 'draft') drawAir(ctx, special.twist, special.param, t, camera.x - 20, camera.y - 20, camera.vw + 40, GROUND - camera.y + 20, minScale());
+  if (special && !choosing(S)) drawAir(ctx, special.twist, special.param, t, camera.x - 20, camera.y - 20, camera.vw + 40, GROUND - camera.y + 20, minScale());
   if (!G) {
     if (screen !== 'menu') return;
     drawSide(0, f[0], fullHp, null, t, [{ seat: 0, faction: f[0], arm: ARM_REST, ammo: 10 }]);
@@ -2892,6 +3231,8 @@ function frame(now) {
   };
   for (const side of [0, 1]) drawSide(side, fortOf(side), game.hp[side], S, t, crewNow(side).map(loaded));
   if (game.duo) drawNames();
+  if (S.field) paintField(S, now, t, play, time, true);
+  for (const side of [0, 1]) if (S.curse?.[side]?.id === 'marked' && game.hp[side][S.curse[side].part] > 0) drawMarkOn(ctx, partX(side, S.curse[side].part), partTop(S.curse[side].part) + PARTS[S.curse[side].part].h * 0.46, t);
   for (const side of [0, 1]) {
     const m = x => side ? WORLD_W - x : x, up = play ? play.kite[side] : outcome() ? 0 : S.kite[side], w = twist[side];
     if (up > 0) drawSentinel(ctx, m(MID - KITE.x), KITE.y, m(MID - REAR + 242), GROUND - PARTS[4].h - (game.hp[side][4] > 0 ? 24 : -PARTS[4].h + 8), t + side, up < N('kite').tough);
@@ -2913,6 +3254,7 @@ function frame(now) {
     if (!locked && game.first) drawAim(mine, game.first[1], game.first[2] / 1000, true);
   }
   if (play && time >= 0) {
+    drawBombs(play, time, t, dt);
     const seen = drawShots(play, time, t, dt), me = game.mode === 'local' ? 0 : mySide(), avg = l => l.reduce((a, b) => a + b, 0) / l.length;
     // On screens too small for the whole valley: follow your own shot, then look at what hit you.
     if (time > play.r.duration + 0.55) play.look = MID - SIDE_DIR[me] * 800; else if (seen[me].length) play.look = avg(seen[me]); else if (!play.look && seen[1 - me].length) play.look = avg(seen[1 - me]);
@@ -2931,7 +3273,7 @@ function runClock(now) {
     const was = game.left;
     game.left = (game.deadline - now) / 1000;
     if (game.left <= 0 && canAct()) {
-      if (game.S.phase === 'draft') submit(['p', offersFor(game.S, game.seat)[0]]);
+      if (choosing(game.S)) choose(optionsNow()[0]);
       else { if (game.chargeFrom !== null) stopCharge(true); if (settled() && !answered(game.seat)) { if (game.first) submit(game.first, true); else { shout('Out of time'); submit(['-']); } } }
     }
     if (was > -15 && game.left <= -15) refreshHud();
@@ -2988,6 +3330,13 @@ const sound = {
     else if (name === 'sight') { [880, 1320, 1760].forEach((f, i) => T('sine', f, f * 1.01, i * 0.08, 0.55, 0.06)); N('highpass', 3200, 5200, 0, 0.5, 0.03); }
     else if (name === 'lift') N('bandpass', 900, 3400, 0.36, 0.55, 0.16);
     else if (name === 'twist') { [392, 523, 659, 1047].forEach((f, i) => T('triangle', f, f * 1.005, i * 0.09, 0.5, 0.09)); T('sine', 98, 60, 0, 0.7, 0.16); N('bandpass', 900, 3600, 0.05, 0.6, 0.06); }
+    else if (name === 'grind') { N('lowpass', 420, 180, 0, 1.1, 0.3); N('bandpass', 260, 520, 0.1, 0.9, 0.12); T('sawtooth', 52, 44, 0, 1, 0.05); }
+    else if (name === 'crack') { N('highpass', 2600, 5200, 0, 0.09, 0.2); N('bandpass', 1500, 700, 0.07, 0.2, 0.16); T('triangle', 900, 260, 0, 0.16, 0.08); }
+    else if (name === 'hiss') { N('highpass', 3200, 6400, 0, 0.7, 0.11); N('bandpass', 1100, 2400, 0, 0.5, 0.08); }
+    else if (name === 'rumble') { N('lowpass', 120, 260, 0, 0.6, 0.5); T('sine', 42, 58, 0, 0.6, 0.3); }
+    else if (name === 'erupt') { N('lowpass', 900, 90, 0, 1.3, 0.7); T('sine', 96, 30, 0, 1.1, 0.5); N('bandpass', 500, 1600, 0.05, 0.5, 0.2); }
+    else if (name === 'splash') { N('bandpass', 900, 300, 0, 0.35, 0.32); N('highpass', 2400, 4200, 0.04, 0.3, 0.1); T('sine', 320, 90, 0, 0.25, 0.14); }
+    else if (name === 'curse') { [220, 207, 174, 130].forEach((f, i) => T('sawtooth', f, f * 0.97, i * 0.11, 0.5, 0.045)); T('sine', 65, 49, 0, 1, 0.2); N('bandpass', 300, 1400, 0, 0.8, 0.05); }
     else if (name === 'boing') { T('sine', 150, 420, 0, 0.12, 0.2); T('sine', 420, 170, 0.12, 0.2, 0.12); }
     else if (name === 'airy') N('bandpass', 700, 2600, 0, 0.34, 0.22);
     else if (name === 'thunder') { N('highpass', 2400, 700, 0, 0.13, 0.42); N('lowpass', 1300, 60, 0.03, 1, 0.55); T('sine', 85, 32, 0.02, 0.7, 0.4); }
@@ -3187,6 +3536,7 @@ function chairHears(C, d, hashOf) {
    everybody else talks only to the host: see the end of this part, and part 4a.
    ========================================================================== */
 const APP_ID = 'fortress-battle.p2p-artillery-duel';
+const goodField = f => f === 'random' || FIELD_IDS.includes(f);         // the battlefield the host chose
 const TURN_TIMES = [30, 45, 60, 0];                          // seconds per turn, 0 = no limit
 const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';     // no I, L, O, 0 or 1
 const cleanCode = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
@@ -3206,7 +3556,7 @@ const net = {
   peer: null, mate: '',                 // the other player: what they told us, and their id
   direct: new Map(),                    // open direct connections: connection id -> player id
   since: 0,                             // when we last had no direct link
-  problem: '', log: [], time: 45,
+  problem: '', log: [], time: 45, field: 'random',
   me: { name: homeStore.get('name') || '', faction: 'earth', ready: 0 },   // ready = number of the match this player wants to start
   get linked() { return team.role === 'host' || (team.role === 'guest' ? onLine(this.mate) : this.direct.size > 0 || relay.live); },
   get connected() { return this.linked && (!!team.role || !!this.peer); },
@@ -3219,7 +3569,7 @@ const taken = id => !!net.mate && net.mate !== id && onLine(net.mate);
 
 function saveRoom() {
   if (game.mode !== 'online' || !net.code) return;
-  tabStore.set('room', JSON.stringify({ code: net.code, seat: net.seat, me: net.me, time: net.time, G: game.G, team: teamMemo(), sight: game.G ? { no: game.G.no, step: game.shown, on: game.sight[net.seat] === true } : null, first: game.G && game.first ? { no: game.G.no, step: game.shown, shot: game.first } : null }));
+  tabStore.set('room', JSON.stringify({ code: net.code, seat: net.seat, me: net.me, time: net.time, field: net.field, G: game.G, team: teamMemo(), sight: game.G ? { no: game.G.no, step: game.shown, on: game.sight[net.seat] === true } : null, first: game.G && game.first ? { no: game.G.no, step: game.shown, shot: game.first } : null }));
 }
 
 // Each tab gets its own key, kept across refreshes. That is why two tabs can play each other.
@@ -3284,7 +3634,7 @@ function peerGone() {
   refreshRoom(); refreshHud();
 }
 
-const myNews = () => ({ v: RULES_ID, seat: net.seat, ...net.me, time: net.time, G: game.G, check: game.G ? [game.done, stateHash(game.head)] : null });
+const myNews = () => ({ v: RULES_ID, seat: net.seat, ...net.me, time: net.time, field: net.field, G: game.G, check: game.G ? [game.done, stateHash(game.head)] : null });
 function sendNews() {
   if (team.role) return teamTell();
   if (net.direct.size && net.send) net.send(myNews());
@@ -3321,6 +3671,7 @@ function onNews(d, theirId) {
   const theirs = d.seat === 0 || d.seat === 1 ? d.seat : null;
   if (net.seat === null) net.seat = theirs === null ? (net.id < theirId ? 0 : 1) : 1 - theirs;
   else if (net.seat === theirs && net.id > theirId) net.seat = 1 - net.seat;
+  if (net.seat === 1 && goodField(d.field)) net.field = d.field;
   if (net.seat === 1 && TURN_TIMES.includes(d.time)) net.time = d.time;  // the left seat sets the turn time
   if (net.seat !== seatBefore) sendNews();
   if (d.G) takeMatch(d.G); else if (game.G) sendNews();
@@ -3337,13 +3688,13 @@ function onNews(d, theirId) {
 const plainInput = m => Array.isArray(m) && m.length <= 7 && m.every(v => typeof v === 'string' ? v.length < 12 : Number.isInteger(v));
 function takeMatch(T) {
   const pair = (v, ok) => Array.isArray(v) && v.length === 2 && v.every(ok);
-  const good = T && Number.isInteger(T.no) && T.no > 0 && Number.isInteger(T.seed) && TURN_TIMES.includes(T.time) && pair(T.f, f => Object.hasOwn(FACTIONS, f)) && pair(T.n, () => true) &&
+  const good = T && Number.isInteger(T.no) && T.no > 0 && Number.isInteger(T.seed) && TURN_TIMES.includes(T.time) && (T.field === undefined || goodField(T.field)) && pair(T.f, f => Object.hasOwn(FACTIONS, f)) && pair(T.n, () => true) &&
     pair(T.in, l => Array.isArray(l) && l.length < 600 && l.every(plainInput)) && (T.quit === null || T.quit === 0 || T.quit === 1);
   if (!good) return;
   const G = game.G;
   if (G && T.no < G.no) return sendNews();                               // they are a match behind
   if (!G || T.no > G.no || (T.seed !== G.seed && net.seat === 1)) {      // a match I do not have yet
-    startMatch({ no: T.no, seed: T.seed, time: T.time, f: [...T.f], n: T.n.map(cleanName), in: structuredClone(T.in), quit: T.quit });
+    startMatch({ no: T.no, seed: T.seed, time: T.time, field: T.field ?? 'random', f: [...T.f], n: T.n.map(cleanName), in: structuredClone(T.in), quit: T.quit });
     return;
   }
   if (T.seed !== G.seed) return sendNews();
@@ -3366,7 +3717,7 @@ function maybeStart() {
   if (game.mode !== 'online' || net.seat !== 0 || !net.connected || (game.G && !outcome())) return;
   const no = (game.G?.no ?? 0) + 1;
   if (net.me.ready !== no || net.peer.ready !== no) return;
-  startMatch({ no, seed: newSeed(), time: net.time, f: [net.me.faction, net.peer.faction], n: [net.me.name, net.peer.name], in: [[], []], quit: null });
+  startMatch({ no, seed: newSeed(), time: net.time, field: net.field, f: [net.me.faction, net.peer.faction], n: [net.me.name, net.peer.name], in: [[], []], quit: null });
   sendNews();
 }
 
@@ -3664,6 +4015,17 @@ function twistCanvas(id, size, param = 0) {
   return el;
 }
 const windText = e => e.twist === 'crosswind' ? (e.param < 0 ? ' It blows to the left.' : ' It blows to the right.') : '';
+// The battlefield of the match: its name and one line about it.
+function fieldRow(id) {
+  const row = make('div', 'gift land'), when = make('span', 'when'), what = make('span', 'what');
+  when.append(make('small', '', 'Battle-'), make('small', '', 'field')); what.append(make('b', '', FIELDS[id].name), make('p', '', FIELDS[id].text)); row.append(when, signCanvas(FIELD_ICONS, id, 64), what);
+  return row;
+}
+function signCanvas(set, id, size) {
+  const el = make('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
+  el.width = el.height = size * dpr; el.setAttribute('aria-hidden', 'true'); drawSign(el.getContext('2d'), set, id, 0, 0, size * dpr);
+  return el;
+}
 function twistRow(e, withRound = true) {
   const T = TWISTS[e.twist], row = make('div', 'gift'), what = make('span', 'what');
   if (withRound) { const r = make('span', 'when'); r.append(make('small', '', 'Round'), make('b', '', String(e.round))); row.append(r); }
@@ -3674,10 +4036,11 @@ function twistRow(e, withRound = true) {
 }
 // 'start': before the first draft, closes by itself after 12 seconds. 'again': opened from the round track.
 function openGift(why, wait = false) {
-  if (!game.S?.events?.length && !twistNow()) return;
+  const { events = [], field } = game.S ?? {};
+  if (!events.length && !field) return;
   if (why === 'again') { stopCharge(false); hideTip(); sound.play('click'); } else sound.play('twist');
   game.gift = why; game.giftUntil = performance.now() + 12000 + (wait ? 4600 : 0);
-  $('giftRows').replaceChildren(...game.S.events.map(e => { const row = twistRow(e); row.classList.toggle('past', e.round < game.S.round); row.classList.toggle('now', e.round === game.S.round); return row; }));
+  $('giftRows').replaceChildren(...(field ? [fieldRow(field)] : []), ...events.map(e => { const row = twistRow(e); row.classList.toggle('past', e.round < game.S.round); row.classList.toggle('now', e.round === game.S.round); return row; }));
   setText($('giftGo'), why === 'start' ? 'Continue' : 'Close'); $('gift').hidden = false; $('giftGo').focus({ preventScroll: true });
 }
 const giftClock = left => setText($('giftGo'), `Continue (${Math.max(1, Math.ceil(left))})`);
@@ -3696,9 +4059,9 @@ function herald(e) {
 }
 // The strip of rounds. Event rounds carry their icon from the first second; all three are among the first eight rounds.
 function refreshTrack() {
-  const { S } = game, list = S?.events ?? [], on = list.length > 0, track = $('track');
+  const { S } = game, list = S?.events ?? [], on = list.length > 0 || !!S?.field, track = $('track');
   track.hidden = !on; if (!on) { $('twist').hidden = true; track.dataset.key = ''; return; }
-  const key = [S.seed, S.round, JSON.stringify(list), !!outcome()].join(), now = twistOf(S), next = S.phase === 'aim' && !outcome() ? list.find(e => e.round === S.round + 1) : null, tag = $('twist'), show = outcome() ? null : now ?? next;
+  const key = [S.seed, S.round, S.field, JSON.stringify(list), !!outcome()].join(), now = twistOf(S), next = S.phase === 'aim' && !outcome() ? list.find(e => e.round === S.round + 1) : null, tag = $('twist'), show = outcome() ? null : now ?? next;
   if (track.dataset.key !== key) {
     track.dataset.key = key;
     track.replaceChildren(...Array.from({ length: Math.max(10, S.round) }, (_, i) => {
@@ -3708,6 +4071,11 @@ function refreshTrack() {
       pip.onpointerenter = pip.onfocus = () => showTwistTip(e, pip); pip.onpointerleave = pip.onblur = hideTip; pip.onclick = ev => { ev.stopPropagation(); if (!game.gift && !game.curtain) openGift('again'); };
       return pip;
     }));
+    if (S.field) {                                                       // the battlefield comes first and is always there
+      const b = make('button', 'pip event ground'); b.append(signCanvas(FIELD_ICONS, S.field, 40)); b.setAttribute('aria-label', `Battlefield: ${FIELDS[S.field].name}. ${FIELDS[S.field].text}`);
+      b.onpointerenter = b.onfocus = () => { const tip = $('tip'); tip.replaceChildren(fieldRow(S.field)); placeTip(tip, b); }; b.onpointerleave = b.onblur = hideTip; b.onclick = ev => { ev.stopPropagation(); if (!game.gift && !game.curtain) openGift('again'); };
+      track.prepend(b);
+    }
   }
   tag.hidden = !show; const k = show ? [S.seed, show.round, show.twist, show.param, show === now].join() : '';
   if (show && tag.dataset.key !== k) { tag.dataset.key = k; tag.className = show === now ? 'on' : 'next'; tag.replaceChildren(twistCanvas(show.twist, 34, show.param), make('b', '', show === now ? TWISTS[show.twist].name : `Next round: ${TWISTS[show.twist].name}`)); if (show.twist === 'crosswind') tag.append(make('span', 'arrow', show.param < 0 ? '\u2190' : '\u2192')); tag.title = TWISTS[show.twist].text + windText(show); }
@@ -3771,33 +4139,46 @@ function openDeck(...list) {                                              // one
   $('deckDialog').showModal(); $('deckDialog').scrollTop = 0;
 }
 
+// A curse, on a dark card. `tag` is 'button' when it can be picked.
+function curseFace(id, tag = 'div') {
+  const el = make(tag, 'card curse'), art = make('span', 'art'), what = make('span', 'what');
+  if (tag === 'button') el.type = 'button';
+  el.dataset.id = id; art.append(signCanvas(CURSE_ICONS, id, 96)); what.append(make('b', '', CURSES[id].name), make('p', '', curseText(id))); el.append(art, what);
+  return el;
+}
+const roundsLeft = n => `${n} round${n === 1 ? '' : 's'}`;
 function refreshDraft() {
-  const box = $('draft'), { S, G, reveal } = game, on = !!G && !$('hud').hidden && game.gift !== 'start' && (reveal || (settled() && S.phase === 'draft' && !game.curtain));
+  const box = $('draft'), { S, G, reveal } = game, on = !!G && !$('hud').hidden && game.gift !== 'start' && (reveal || (settled() && choosing(S) && !game.curtain)), cursing = on && (reveal ? !!reveal.r.cursing : S.phase === 'curse');
   if (box.hidden === !!on) box.hidden = !on;
   if (!on) { box.dataset.key = ''; return; }
-  const me = game.seat, mine = !reveal && answered(me) ? lockedIn(me)?.[1] ?? null : null, cards = $('draftCards'), key = [G.no, game.shown, me, reveal ? 'reveal' : 'pick'].join();
+  const me = game.seat, mine = !reveal && answered(me) ? lockedIn(me)?.[1] ?? null : null, cards = $('draftCards'), key = [G.no, game.shown, me, S.phase, reveal ? 'reveal' : 'pick'].join();
+  box.classList.toggle('dark', !!cursing);
   if (box.dataset.key !== key) {
     box.dataset.key = key; hideTip(); cards.classList.toggle('four', !!reveal && game.duo); box.classList.toggle('all', !!reveal && game.duo);
     if (reveal && game.duo) cards.replaceChildren(...seatsNow().map(seat => { const f = make('figure', 'deal'); f.append(make('figcaption', 'side' + sideNow(seat), seat === me ? 'You took' : `${nameOf(seat)} took`), cardFace(reveal.r.picks[seat], 'div', true)); return f; }));
+    else if (reveal && cursing) cards.replaceChildren(...[0, 1].map(side => {      // side: who casts it
+      const f = make('figure', 'deal'), name = nameOf(1 - side), you = game.mode !== 'local';
+      f.append(make('figcaption', '', you && side === me ? `You cursed ${name} with` : you ? `${nameOf(side)} cursed you with` : `${nameOf(side)} cursed ${name} with`), curseFace(reveal.r.picks[side])); return f;
+    }));
     else if (reveal) cards.replaceChildren(...[0, 1].map(side => { const f = make('figure', 'deal'); f.append(make('figcaption', '', game.mode !== 'local' && side === me ? 'You took' : `${nameOf(side)} took`), cardFace(reveal.r.picks[side])); return f; }));
     else {
-      sound.play('deal');
-      cards.replaceChildren(...offersFor(S, me).map((id, i) => { const f = make('figure', 'deal'), c = cardFace(id, 'button'); c.onclick = () => submit(['p', id]); f.append(c, make('figcaption', 'key', `Press ${i + 1}`)); return f; }));
+      sound.play(cursing ? 'curse' : 'deal');
+      cards.replaceChildren(...optionsNow().map((id, i) => { const f = make('figure', 'deal'), c = cursing ? curseFace(id, 'button') : cardFace(id, 'button'); c.onclick = () => choose(id); f.append(c, make('figcaption', 'key', `Press ${i + 1}`)); return f; }));
     }
   }
-  setText($('draftTitle'), reveal ? 'New cards in play' : game.mode === 'local' ? `${nameOf(me)}, choose a power card` : 'Choose a power card');
+  setText($('draftTitle'), cursing ? reveal ? 'The curses are cast' : game.mode === 'local' ? `${nameOf(me)}, curse your opponent` : 'Curse your opponent' : reveal ? 'New cards in play' : game.mode === 'local' ? `${nameOf(me)}, choose a power card` : 'Choose a power card');
   if (!reveal) for (const c of cards.querySelectorAll('.card')) { c.classList.toggle('picked', c.dataset.id === mine); c.classList.toggle('pale', !!mine && c.dataset.id !== mine); c.disabled = !canAct(); }
   const other = 1 - me;
   if (game.duo) return setText($('draftNote'), reveal ? '' : teamAwayText() || (mine ? `Waiting for the others: ${lockCount()} of 4 have chosen.` : `It works for the rest of the match. Everyone's choice is shown when all four have picked.`));
-  setText($('draftNote'), reveal ? '' : game.mode === 'online' && !net.connected ? `${nameOf(other)} lost connection. Waiting for them to return.` : mine ? `Waiting for ${nameOf(other) === 'Computer' ? 'the computer' : nameOf(other)} to choose...` : game.mode === 'online' && answered(other) ? `${nameOf(other)} has chosen.` : 'It works for the rest of the match. Both choices are shown when you have both picked.');
+  setText($('draftNote'), reveal ? cursing ? `They last for ${roundsLeft(CURSE.lasts)}, this one included.` : '' : game.mode === 'online' && !net.connected ? `${nameOf(other)} lost connection. Waiting for them to return.` : mine ? `Waiting for ${nameOf(other) === 'Computer' ? 'the computer' : nameOf(other)} to choose...` : game.mode === 'online' && answered(other) ? `${nameOf(other)} has chosen.` : cursing ? `It lasts for ${roundsLeft(CURSE.lasts)}. Your opponent is choosing one for you, too.` : 'It works for the rest of the match. Both choices are shown when you have both picked.');
 }
 function showCurtain() {
   const c = game.curtain; $('curtain').hidden = !c; hideTip();
   if (!c) return;
-  const { S, G } = game, draft = S.phase === 'draft';
+  const { S, G } = game, draft = S.phase === 'draft', curse = S.phase === 'curse';
   $('curtain').style.setProperty('--c', FACTIONS[G.f[c.to]].main); $('curtainMark').innerHTML = markSvg(G.f[c.to]);
   setText($('curtainTitle'), `Pass the screen to ${nameOf(c.to)}`);
-  setText($('curtainText'), `${nameOf(1 - c.to)}, please look away. ${nameOf(c.to)} ${draft ? 'chooses a power card' : `aims for round ${S.round}`} in secret.`);
+  setText($('curtainText'), `${nameOf(1 - c.to)}, please look away. ${nameOf(c.to)} ${curse ? 'chooses a curse' : draft ? 'chooses a power card' : `aims for round ${S.round}`} in secret.`);
   setText($('curtainGo'), `I am ${nameOf(c.to)}`); $('curtainGo').focus({ preventScroll: true });
 }
 
@@ -3911,6 +4292,7 @@ function refreshRoom() {
   const four = online && !!team.role;
   $('modes').hidden = !online; $('pair').hidden = four; $('teams').hidden = !four; $('room').classList.toggle('four', four);
   for (const b of $('modes').children) { b.setAttribute('aria-checked', String((b.dataset.mode === '2') === four)); b.disabled = team.role === 'guest' || (!team.role && net.seat !== 0) || net.me.ready === nextNo(); }
+  $('field').hidden = four; $('field').value = net.field; $('field').disabled = online && net.seat !== 0;
   $('time').value = net.time; $('time').disabled = four ? team.role !== 'host' : net.seat !== 0;
   for (const b of $('levels').children) b.setAttribute('aria-checked', String(b.dataset.level === game.level));
   setText($('roomTitle'), four ? 'Choose seats and elements' : online ? 'Choose your element' : 'Choose the elements');
@@ -3961,9 +4343,10 @@ async function copyText(text) {
 // ---- battle controls ---------------------------------------------------------
 const plates = [0, 1].map(side => {
   const root = $('plate' + side);
-  root.innerHTML = `<div class="name"><span style="display:contents"></span><b></b><i class="far"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6 10-6 10 6 10 6-3.600 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.600"/></svg><u></u></i></div><div class="bars">${PARTS.map(() => '<i></i>').join('')}<span></span></div><div class="under"><div class="hand"></div><small><em class="state"></em><em class="boost"></em><span></span></small></div>`;
-  return { root, mark: root.querySelector('.name span'), name: root.querySelector('b'), bars: [...root.querySelectorAll('.bars > i')], total: root.querySelector('.bars > span'), hand: root.querySelector('.hand'), state: root.querySelector('.state'), boost: root.querySelector('.boost'), far: root.querySelector('.far'), wait: root.querySelector('.far u'), note: root.querySelector('small span'), key: '' };
+  root.innerHTML = `<div class="name"><span style="display:contents"></span><b></b><button type="button" class="hex" hidden></button><i class="far"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6 10-6 10 6 10 6-3.600 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.600"/></svg><u></u></i></div><div class="bars">${PARTS.map(() => '<i></i>').join('')}<span></span></div><div class="under"><div class="hand"></div><small><em class="state"></em><em class="boost"></em><span></span></small></div>`;
+  return { root, mark: root.querySelector('.name span'), name: root.querySelector('b'), bars: [...root.querySelectorAll('.bars > i')], total: root.querySelector('.bars > span'), hand: root.querySelector('.hand'), state: root.querySelector('.state'), boost: root.querySelector('.boost'), far: root.querySelector('.far'), wait: root.querySelector('.far u'), note: root.querySelector('small span'), curse: root.querySelector('.hex'), key: '' };
 });
+plates.forEach((p, side) => { const show = () => { const c = game.S?.curse?.[side]; if (!c) return; const tip = $('tip'), face = curseFace(c.id), n = curseLeft(game.S); face.classList.add('row'); face.querySelector('.what').append(make('small', '', `${roundsLeft(n)} left`)); tip.replaceChildren(face); placeTip(tip, p.curse); }; p.curse.onpointerenter = p.curse.onfocus = show; p.curse.onpointerleave = p.curse.onblur = hideTip; p.curse.onclick = e => { e.stopPropagation(); show(); }; });
 const weaponEls = Object.keys(WEAPONS).map((w, i) => {
   const b = make('button', 'weapon');
   b.setAttribute('role', 'radio');
@@ -4013,9 +4396,14 @@ function refreshHud() {
   });
   else plates.forEach((p, i) => {
     if (p.key !== G.f[i]) { p.key = G.f[i]; p.mark.innerHTML = markSvg(G.f[i]); p.root.style.setProperty('--c', FACTIONS[G.f[i]].main); }
+    const spell = S.curse?.[i]?.id ?? '', turns = curseLeft(S);          // the curse on this player, and how long it still lasts
+    if (p.curse.dataset.key !== spell + turns + !!over) {
+      p.curse.dataset.key = spell + turns + !!over; p.curse.hidden = !spell || !!over;
+      if (spell) { p.curse.replaceChildren(signCanvas(CURSE_ICONS, spell, 30), make('b', '', String(turns))); p.curse.setAttribute('aria-label', `Cursed with ${CURSES[spell].name}, ${roundsLeft(turns)} left. ${curseText(spell)}`); }
+    }
     setText(p.name, G.n[i]); p.root.classList.toggle('turn', live && !answered(i));
     fillHand(p.hand, S, i);
-    setText(p.state, !live || away ? '' : answered(i) ? (S.phase === 'draft' ? 'Chosen' : 'Locked in') : S.phase === 'draft' ? 'Choosing' : 'Aiming'); p.state.classList.toggle('locked', live && answered(i));
+    setText(p.state, !live || away ? '' : answered(i) ? (choosing(S) ? 'Chosen' : 'Locked in') : choosing(S) ? 'Choosing' : 'Aiming'); p.state.classList.toggle('locked', live && answered(i));
     const rest = Math.max(0, S.farSightReadyRound[i] - S.round); p.far.classList.toggle('wait', rest > 0); setText(p.wait, rest ? String(rest) : ''); p.far.title = `${G.n[i]}: ${sightText(i)}`; p.far.setAttribute('aria-label', p.far.title);
     setText(p.boost, S.chime[i] && !over ? `+${Math.round(N('chimes').boost * 100)}% next shot` : '');
     setText(p.note, `Score ${S.score[i]}${S.streak[i] > 1 ? `, ${S.streak[i]} hits in a row` : ''}`);
@@ -4024,25 +4412,26 @@ function refreshHud() {
   const fog = foggy(), volley = live && inVolley() && !answered(side);
   const slow = game.mode === 'online' && G.time > 0 && game.left < -15;
   setText($('roundText'), game.duo && live ? `Round ${S.round}: ${lockCount()} / 4 ${S.phase === 'draft' ? 'chosen' : camera.w < 800 ? 'locked' : 'locked in'}` : `Round ${S.round}`);
-  setText($('statusText'), over ? 'Battle over' : net.problem === 'version' && game.mode === 'online' ? 'Refresh this page' : game.duo && live && (away || teamCovered()) ? (away ? 'Waiting for the host' : 'A bot plays for you') : away ? `${nameOf(other)} lost connection` : play ? 'Fire!' : S.phase === 'draft' ? 'Choose a card' : answered(side) ? game.duo ? 'Waiting for the others' : (slow ? `${nameOf(other)} isn't responding` : `Waiting for ${nameOf(other) === 'Computer' ? 'the computer' : nameOf(other)}`) : volley ? `${game.mode === 'local' ? nameOf(side) + ', shot' : 'Shot'} ${game.first ? 2 : 1} of 2` : game.mode === 'local' ? `${nameOf(side)}, aim` : 'Lock in your shot');
+  setText($('statusText'), over ? 'Battle over' : net.problem === 'version' && game.mode === 'online' ? 'Refresh this page' : game.duo && live && (away || teamCovered()) ? (away ? 'Waiting for the host' : 'A bot plays for you') : away ? `${nameOf(other)} lost connection` : play ? 'Fire!' : S.phase === 'draft' ? 'Choose a card' : S.phase === 'curse' ? 'Choose a curse' : answered(side) ? game.duo ? 'Waiting for the others' : (slow ? `${nameOf(other)} isn't responding` : `Waiting for ${nameOf(other) === 'Computer' ? 'the computer' : nameOf(other)}`) : volley ? `${game.mode === 'local' ? nameOf(side) + ', shot' : 'Shot'} ${game.first ? 2 : 1} of 2` : game.mode === 'local' ? `${nameOf(side)}, aim` : 'Lock in your shot');
   $('status').classList.toggle('mine', act);
   for (const el of weaponEls) {
     const used = !usable(side, el.w), chosen = game.weapon[side] === el.w && !used, cards = S.hand[side].filter(id => CARDS[id].cat === el.w);
     drawWeaponIcon(el, G.f[side], cards);
     el.b.classList.toggle('used', used); el.b.disabled = !act || used; el.b.setAttribute('aria-checked', String(chosen));
-    el.b.title = used ? game.first ? 'The second shot needs another size' : 'You fired this size last time' : `${WEAPONS[el.w].name} (${el.i + 1})${cards.length ? ': ' + cards.map(id => CARDS[id].name).join(', ') : ''}`;
+    const curseLock = used && !game.first ? el.w === 'l' && cursed(S, side, 'smallfry') ? 'Small Fry' : cursed(S, side, 'rust') && S.last[side] !== el.w ? 'Rust' : '' : '';
+    el.b.title = curseLock ? curseText(curseLock === 'Rust' ? 'rust' : 'smallfry') : used ? game.first ? 'The second shot needs another size' : 'You fired this size last time' : `${WEAPONS[el.w].name} (${el.i + 1})${cards.length ? ': ' + cards.map(id => CARDS[id].name).join(', ') : ''}`;
     if (el.pips) {                                                         // Relentless Siege: large shots in a row. Charged Air: hits until the next lightning.
       const card = el.w === 'l' ? 'relentless' : 'charged', held = S.hand[side].includes(card), size = el.w === 'l' ? N(card).run : N(card).every, on = el.w === 'l' ? S.largeRun[side] : S.charged[side] % size;
       el.pips.hidden = !held || (el.w === 'l' && used); el.pips.classList.toggle('five', size > 3);
       if (held && el.pips.dataset.n !== String(on)) { el.pips.dataset.n = on; el.pips.replaceChildren(...Array.from({ length: size }, (_, i) => make('i', i < on ? 'on' : ''))); }
       if (held) el.b.title += el.w === 'l' ? `. Relentless Siege: large up to ${size} times in a row` : `. Charged Air: ${size - on} more hits until lightning`;
     }
-    setText(el.label, used ? 'Just used' : WEAPONS[el.w].name); setText(el.n, cards.length ? '+' + cards.length : '');
+    setText(el.label, curseLock || (used ? 'Just used' : WEAPONS[el.w].name)); setText(el.n, cards.length ? '+' + cards.length : '');
     setText(el.nth, volley && chosen ? `${game.first ? 2 : 1} of 2` : '');
   }
   const on = game.sight[side] && S.phase === 'aim', rest = Math.max(0, S.farSightReadyRound[side] - S.round), eye = $('sight');
   eye.disabled = !on && (!act || rest > 0 || fog); eye.setAttribute('aria-pressed', String(on)); eye.classList.toggle('ready', rest === 0);
-  setText($('sightText'), on ? 'On' : fog ? 'Not in fog' : rest ? `Ready in ${rest} round${rest > 1 ? 's' : ''}` : 'Ready'); eye.title = `${on ? 'Far Sight is on' : sightText(side)} (E). It shows where your shot will land.`; eye.setAttribute('aria-label', on ? 'Far Sight is on' : sightText(side));
+  setText($('sightText'), on ? 'On' : fog ? blind() ? 'Blindfolded' : 'Not in fog' : rest ? `Ready in ${rest} round${rest > 1 ? 's' : ''}` : 'Ready'); eye.title = `${on ? 'Far Sight is on' : sightText(side)} (E). It shows where your shot will land.`; eye.setAttribute('aria-label', on ? 'Far Sight is on' : sightText(side));
   $('sightWait').childNodes.forEach((d, i) => d.classList.toggle('on', i < FAR_SIGHT.cooldownRounds - rest));
   const locked = live && S.phase === 'aim' && answered(side);
   $('fire').disabled = !act; $('fire').classList.toggle('held', game.chargeFrom !== null);
@@ -4155,7 +4544,7 @@ function boot() {
   $('roomBack').onclick = toMenu;
   $('ready').onclick = () => {
     sound.play('click');
-    if (game.mode !== 'online') return void startMatch({ no: nextNo(), seed: newSeed(), f: [...setup.f], n: [...setup.n], time: 0, in: [[], []], quit: null });
+    if (game.mode !== 'online') return void startMatch({ no: nextNo(), seed: newSeed(), field: net.field, f: [...setup.f], n: [...setup.n], time: 0, in: [[], []], quit: null });
     net.me.ready = net.me.ready === nextNo() ? 0 : nextNo();
     if (team.role) return teamChanged();
     saveRoom(); sendNews(); refreshRoom(); maybeStart();
@@ -4167,6 +4556,8 @@ function boot() {
     $('copy').dataset.done = '1'; refreshRoom(); setTimeout(() => { delete $('copy').dataset.done; refreshRoom(); }, 1500);
   };
   $('details').onclick = async () => { await copyText(details()); setText($('details'), 'Copied'); setTimeout(() => setText($('details'), 'Copy details'), 1500); };
+  $('field').replaceChildren(...['random', ...FIELD_IDS].map(id => { const o = make('option', '', id === 'random' ? 'Battlefield: Random' : FIELDS[id].name); o.value = id; return o; }));
+  $('field').onchange = () => { net.field = $('field').value; saveRoom(); if (game.mode === 'online') sendNews(); };
   $('time').onchange = () => { net.time = +$('time').value; if (team.role) return teamChanged(); saveRoom(); sendNews(); };
   for (const b of $('modes').children) b.onclick = () => { sound.play('click'); setDuo(b.dataset.mode === '2'); refreshRoom(); };
   for (const level of Object.keys(LEVELS)) {
@@ -4258,7 +4649,7 @@ function boot() {
   let saved = null;
   try { saved = JSON.parse(tabStore.get('room')); } catch { /* start fresh */ }
   const link = cleanCode(location.hash);
-  if (saved?.code && (!link || link === saved.code)) { Object.assign(net.me, saved.me); net.time = TURN_TIMES.includes(saved.time) ? saved.time : 45; game.keepSight = saved.sight; game.keepFirst = saved.first ?? null; teamRestore(saved.team, saved.G?.in ? saved.G : null); if (team.role === 'guest') net.mate = saved.team.host; openRoom(saved.code, saved.seat, saved.G?.in ? saved.G : null); }
+  if (saved?.code && (!link || link === saved.code)) { Object.assign(net.me, saved.me); net.time = TURN_TIMES.includes(saved.time) ? saved.time : 45; net.field = goodField(saved.field) ? saved.field : 'random'; game.keepSight = saved.sight; game.keepFirst = saved.first ?? null; teamRestore(saved.team, saved.G?.in ? saved.G : null); if (team.role === 'guest') net.mate = saved.team.host; openRoom(saved.code, saved.seat, saved.G?.in ? saved.G : null); }
   else if (link.length === 6) goLobby(link);
   else showScreen('menu');
 }

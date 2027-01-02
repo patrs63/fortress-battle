@@ -14,7 +14,9 @@ Free to play. No account and nothing to install.
 
 - [Ways to play](#ways-to-play)
 - [How a match works](#how-a-match-works)
+- [Battlefields](#battlefields)
 - [A gift from the gods?](#a-gift-from-the-gods)
+- [Curses](#curses)
 - [Two against two](#two-against-two)
 - [Ammunition](#ammunition)
 - [Power cards](#power-cards)
@@ -51,6 +53,21 @@ If both fortresses fall in the same round, the higher score wins. If the scores 
 
 In online matches with a time limit, you don't fire that round if your time runs out. If it runs out while you choose a card, you get the first one.
 
+## Battlefields
+
+Every 1 vs 1 match is played on one of six battlefields. Five of them change every round. You see where things are while you aim. The player who makes the room can pick a battlefield or leave it to chance.
+
+| Battlefield | What happens there |
+| --- | --- |
+| **Quiet Valley** | Nothing moves. It is all up to you. |
+| **Drifting Rock** | A floating rock stops every boulder that touches it. |
+| **Moving Bridge** | A stone bridge stops every boulder. Shoot over it, or under it. |
+| **Volcano** | It may erupt while the boulders fly and throws lava at both sides. Nobody knows when, and Far Sight does not show it. |
+| **Frozen Lake** | Boulders slide on across the ice, or vanish in one of two holes. |
+| **Geyser Field** | Two jets of steam throw boulders upward. |
+
+Matches of 2 vs 2 are always played in the Quiet Valley.
+
 ## A gift from the gods?
 
 In every 1 vs 1 match, three rounds bring a twist that counts for both players and only for that round. You see all three before the first card, and the strip of rounds at the top reminds you when the next one comes.
@@ -68,6 +85,27 @@ In every 1 vs 1 match, three rounds bring a twist that counts for both players a
 | **Fury** | All impact damage is doubled. |
 
 There are no twists in 2 vs 2.
+
+## Curses
+
+In round 4 of a 1 vs 1 match, right after the card draft, each player puts a curse on the other. You choose one of two in secret. It lasts for three rounds, and the badge beside a player's name shows it.
+
+| Curse | What it does to the cursed player |
+| --- | --- |
+| **Brittle Boulders** | Everything they fire deals 35% less damage. |
+| **Cracked Walls** | Their fortress takes 35% more damage. |
+| **Rot** | Their strongest part loses 45 health every round. |
+| **Butterfingers** | One shot in five slips and leaves much slower. |
+| **Rust** | They can't fire a size they used in their last two shots. |
+| **Small Fry** | They can't fire large boulders. |
+| **Glass Boulders** | Their boulders lose every clash. |
+| **Backfire** | 35% of the damage their shots do also hits their own fortress. |
+| **Silence** | Their small, medium and large cards do nothing. |
+| **Leech** | The other fortress heals by half of the damage it does to theirs. |
+| **Marked** | Their strongest part takes double damage. |
+| **Blindfold** | No zoom, no look at the other fortress and no Far Sight while they aim. |
+
+There are no curses in 2 vs 2.
 
 ## Two against two
 
